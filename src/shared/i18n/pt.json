@@ -193,5 +193,12 @@
       "tooMany": "Muitos códigos errados. Espere um minuto e tente de novo.",
       "network": "Não foi possível falar com o servidor. Verifique sua conexão."
     }
+  },
+  "board": {
+    "side": "Lado",
+    "scale": "A",
+    "personal": "Monte",
+    "draw": "Comprar",
+    "noCards": "Sem cartas"
   }
 }

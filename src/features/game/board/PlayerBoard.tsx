@@ -1,8 +1,9 @@
-import CardPile from "./CardPile";
 import type { BoardView } from "../../../net";
 import type { CardDropEvent } from "../drag/useDropTarget";
 import { cn } from "../../../shared/lib/cn";
-import { personalPileCards } from "./personalPileCards";
+import { t } from "../../../shared/i18n";
+import { HandFan, SquarePile, StackFan } from "../piles";
+import { personalPile } from "../piles/personalPile";
 
 interface Props {
   board: BoardView;
@@ -18,8 +19,6 @@ export default function PlayerBoard({
   playerName = "You",
 }: Readonly<Props>) {
 
-  const personalPreviewCards = personalPileCards(board);
-
   return (
     <section 
       className={cn(
@@ -32,7 +31,7 @@ export default function PlayerBoard({
       <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10">
         <span className={cn(
           "px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-sm border transition-colors duration-300",
-          isMyTurn ? "bg-brand-primary text-white border-brand-primary" : "bg-background-primary text-foreground-tertiary border-border-primary"
+          isMyTurn ? "bg-brand-primary text-foreground-inverse border-brand-primary" : "bg-background-primary text-foreground-tertiary border-border-primary"
         )}>
           {playerName}
         </span>
@@ -42,30 +41,26 @@ export default function PlayerBoard({
       <div className="flex items-end justify-center gap-1 sm:gap-3 w-full">
         <div className="flex items-end justify-center gap-1 sm:gap-2 flex-1 min-w-0">
           {board.side.map((stack, index) => (
-            <CardPile
+            <StackFan
               key={`side-${index}`}
               cards={stack}
               stackId={`side-${index + 1}`}
-              layout="stack"
-              small // ✅ Makes cards compact on mobile
-              overlap={1.5}
-              scatter
+              emptyLabel={t("board.side")}
+              small
               draggable={isMyTurn}
               onCardDrop={onDrop}
-              allowedSourceIds={["hand", "personal", `side-${index + 1}`]}
+              allowedSourceIds={["hand", "personal"]}
             />
           ))}
         </div>
 
         <div className="flex-shrink-0">
-          <CardPile
-            cards={personalPreviewCards}
-            stackId="personal"
-            layout="stack"
-            small
-            scatter
-            showOnlyTopFace
+          <SquarePile
+            {...personalPile(board)}
             count={board.personal.count}
+            stackId="personal"
+            emptyLabel={t("board.personal")}
+            small
             draggable={isMyTurn}
             onCardDrop={onDrop}
             allowedSourceIds={[]}
@@ -75,12 +70,11 @@ export default function PlayerBoard({
 
       {/* Hand row */}
       <div className="w-full flex justify-center pt-1 sm:pt-3">
-        <CardPile
+        <HandFan
           cards={board.hand}
           stackId="hand"
-          layout="hand"
-          small // ✅ Compact hand cards on mobile
-          overlap={24} // 24px horizontal spacing fits perfectly on mobile
+          emptyLabel={t("board.noCards")}
+          small
           draggable={isMyTurn}
           onCardDrop={onDrop}
           allowedSourceIds={["draw"]}
