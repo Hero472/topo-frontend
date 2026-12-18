@@ -5,7 +5,7 @@ import { useRoomStore } from "./useRoomStore";
 import { useGameStore } from "../game/useGameStore";
 import { type GameSocket } from "./socket/useGameSocket";
 import { gameApi } from "./api/GameApi";
-import { Alert, Card, Button, Input, Modal } from "../../shared/ui";
+import { Alert, Button, Card, CardFooter, CardHeader, Input, Modal, Page, Spinner } from "../../shared/ui";
 import QRCode from "qrcode"; 
 import tutorialVideo from "../../assets/drag_drop_tutorial.mp4";
 
@@ -101,26 +101,25 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
   // Show loading state while validating OR if username is missing
   if (isValidating || !username) {
     return (
-      <div className="min-h-screen w-full max-w-md mx-auto py-12 px-4 flex flex-col items-center justify-center">
-        <Card padding="lg" className="w-full text-center">
-          <div className="animate-pulse text-foreground-tertiary font-medium">
-            {t("waiting.validating") || "Validating game..."}
-          </div>
+      <Page>
+        <Card padding="lg" className="items-center gap-3 text-center font-medium text-foreground-tertiary">
+          <Spinner className="text-2xl text-brand-primary" />
+          {t("waiting.validating") || "Validating game..."}
         </Card>
-      </div>
+      </Page>
     );
   }
 
   if (socket.status === "error") {
     return (
-      <div className="min-h-screen w-full max-w-md mx-auto py-12 px-4 flex flex-col items-center justify-center">
-        <Card padding="lg" className="w-full text-center space-y-4">
+      <Page>
+        <Card padding="lg" className="items-center gap-4 text-center">
           <h1 className="text-xl font-bold text-state-error">{t("waiting.errors.notFound")}</h1>
           <Button variant="secondary" onClick={() => navigate("/join", { replace: true })}>
             {t("waiting.errors.backToJoin") || "Back to Join"}
           </Button>
         </Card>
-      </div>
+      </Page>
     );
   }
 
@@ -169,20 +168,15 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
   const isStarting = startingIn !== null;
 
   return (
-    <div className="min-h-screen w-full max-w-lg mx-auto py-8 px-4 flex flex-col items-center justify-center">
-      <Card padding="lg" className="w-full">
-        
-        {/* Header */}
-        <div className="text-center mb-6">
-          <span className="text-5xl text-brand-primary mb-3 block" aria-hidden="true">♠</span>
-          <h1 className="text-2xl font-bold text-foreground-primary tracking-tight">
-            {isStarting ? t("waiting.starting") : t("waiting.title")}
-          </h1>
-          <p className="text-sm text-foreground-tertiary mt-2 leading-relaxed">
-            {isStarting ? t("waiting.getReady") : t("waiting.subtitle")}
-            {!isStarting && <><br />{t("waiting.invite")}</>}
-          </p>
-        </div>
+    <Page width="md">
+      <Card padding="lg">
+        <CardHeader
+          icon="♠"
+          title={isStarting ? t("waiting.starting") : t("waiting.title")}
+          subtitle={
+            isStarting ? t("waiting.getReady") : <>{t("waiting.subtitle")}<br />{t("waiting.invite")}</>
+          }
+        />
 
         {/* Invite Link & QR Code */}
         {!isStarting && (
@@ -213,7 +207,7 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
                   />
                 ) : (
                   // Loading skeleton while QR generates (takes ~2ms)
-                  <div className="w-[180px] h-[180px] bg-gray-100 animate-pulse rounded-md" />
+                  <div className="size-45 animate-pulse rounded-md bg-background-tertiary" />
                 )}
               </div>
               <p className="text-xs text-foreground-tertiary mt-3 font-medium">
@@ -276,19 +270,14 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
           </p>
         )}
 
-        {/* Footer: Game ID & Leave Button */}
-        <div className="mt-8 pt-6 border-t border-border-primary flex flex-col items-center gap-3">
+        <CardFooter className="flex-col">
           <p className="text-xs font-mono text-foreground-quaternary">
             {t("waiting.gameId")}: <span className="text-foreground-tertiary">{gameId}</span>
           </p>
-          <Button 
-            variant="ghost" 
-            onClick={handleLeave}
-            className="text-state-error hover:bg-state-error/10 hover:text-state-error"
-          >
+          <Button variant="ghost" onClick={handleLeave} className="text-state-error enabled:hover:text-state-error">
             {t("waiting.leaveGame") || "Leave Game"}
           </Button>
-        </div>
+        </CardFooter>
 
       </Card>
 
@@ -317,6 +306,6 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
           />
         </div>
       </Modal>
-    </div>
+    </Page>
   );
 }

@@ -1,7 +1,6 @@
 import CardView from "../game/board/CardView";
 import CardPile from "../game/board/CardPile";
 import type { Card } from "../../protocol/types";
-import "./DebugPage.css";
 import { Button } from "../../shared/ui";
 
 const initialCards: Card[] = [
@@ -17,7 +16,7 @@ const initialCards: Card[] = [
 
 export default function DebugPage() {
   return (
-    <main className="debug-page">
+    <main className="flex w-full flex-col items-start gap-6 overflow-x-hidden">
       <Button variant="primary">button</Button>
       <CardView card={initialCards[0]}/>
       <CardPile cards={initialCards} stackId={""} layout={"stack"}/>

@@ -13,7 +13,7 @@ export default function RootLayout() {
   }, [isDark]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background-primary text-foreground-secondary transition-colors duration-300">
+    <div className="min-h-dvh flex flex-col bg-background-primary text-foreground-secondary transition-colors duration-300">
       
       {/* Header */}
       <header className="sticky top-0 z-50 flex items-center justify-between px-4 sm:px-6 py-4 border-b border-border-primary bg-background-primary/80 backdrop-blur-md transition-colors duration-300">
@@ -48,7 +48,7 @@ export default function RootLayout() {
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 transition-colors duration-300">
+      <main className="flex flex-1 flex-col w-full max-w-7xl mx-auto p-4 sm:p-6">
         {/* <Outlet /> renders the matched child route */}
         <Outlet /> 
       </main>

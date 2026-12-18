@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { t, useLanguage } from "../../shared/i18n";
-import { Button, Card, CardHeader, CardFooter, Badge } from "../../shared/ui";
+import { Badge, Button, Card, CardFooter, CardHeader, Page } from "../../shared/ui";
 
 export default function MainMenuPage() {
   const navigate = useNavigate();
@@ -18,8 +18,8 @@ export default function MainMenuPage() {
   );
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-background-primary">
-      <Card className="w-full max-w-md">
+    <Page>
+      <Card>
         
         {/* Header with Logo, Title, Subtitle, and Language Selector */}
         <CardHeader 
@@ -65,6 +65,6 @@ export default function MainMenuPage() {
         </CardFooter>
 
       </Card>
-    </div>
+    </Page>
   );
 }

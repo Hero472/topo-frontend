@@ -7,7 +7,7 @@ import { type GameSocket } from "../room/socket/useGameSocket";
 import GameBoard from "./board/GameBoard";
 import DragOverlay from "./drag/DragOverlay";
 import ConnectionStatusOverlay from "../room/ConnectionStatusOverlay";
-import { Modal, Button } from "../../shared/ui";
+import { Button, Modal, Spinner } from "../../shared/ui";
 import { t, useLanguage } from "../../shared/i18n";
 
 export default function GamePage({ socket }: Readonly<{ socket: GameSocket }>) {
@@ -42,7 +42,6 @@ export default function GamePage({ socket }: Readonly<{ socket: GameSocket }>) {
   if (!fullState) {
     const isConnecting = socket.status === "connecting" || socket.status === "reconnecting";
     return (
-      // ✅ Also updated loading state to use h-dvh for consistency
       <div className="w-full h-dvh flex flex-col items-center justify-center p-4 bg-background-primary">
         <div className="text-center space-y-4 animate-pulse">
           <div className="text-6xl" aria-hidden="true">{isConnecting ? "🃏" : "♠"}</div>
@@ -78,8 +77,6 @@ export default function GamePage({ socket }: Readonly<{ socket: GameSocket }>) {
     disconnected !== null && disconnected.playerId !== fullState.player_id;
 
   return (
-    // ✅ FIX: Changed to h-dvh and removed justify-center/items-center.
-    // This forces the container to perfectly fill the mobile screen top-to-bottom.
     <div className="w-full h-dvh flex flex-col relative overflow-hidden bg-background-primary">
       
       {/* GameBoard has flex-1, so it will naturally expand to fill this entire space */}
@@ -90,10 +87,7 @@ export default function GamePage({ socket }: Readonly<{ socket: GameSocket }>) {
       {/* Opponent Reconnect Banner (Floating Pill) */}
       {isOpponentReconnecting && (
         <div className="fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-4 py-2 rounded-full bg-state-warning-bg text-state-warning border border-state-warning/30 shadow-md animate-pulse">
-          <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="12" cy="12" r="10" opacity="0.25" />
-            <path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round" />
-          </svg>
+          <Spinner />
           <span className="text-sm font-medium">{t("game.reconnecting.opponent")}</span>
         </div>
       )}
@@ -130,7 +124,7 @@ export default function GamePage({ socket }: Readonly<{ socket: GameSocket }>) {
               <Button variant="secondary" fullWidth onClick={handleCreateNew}>
                 {t("game.over.createNewGame") || "Create New Game"}
               </Button>
-              <Button variant="ghost" fullWidth onClick={handleLeave} className="text-state-error hover:bg-state-error/10">
+              <Button variant="ghost" fullWidth onClick={handleLeave} className="text-state-error">
                 {t("game.leave.button")}
               </Button>
             </div>
@@ -174,10 +168,7 @@ export default function GamePage({ socket }: Readonly<{ socket: GameSocket }>) {
           title={t("game.reconnecting.title")}
         >
           <div className="flex flex-col items-center gap-4 py-4">
-            <svg className="w-12 h-12 text-brand-primary animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="12" r="10" opacity="0.25" />
-              <path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round" />
-            </svg>
+            <Spinner className="text-5xl text-brand-primary" />
             <p className="text-foreground-secondary text-center">{t("game.reconnecting.message")}</p>
           </div>
         </Modal>
