@@ -193,5 +193,60 @@
       "empty": "No hay mesas abiertas ahora. Empieza una partida rápida y el próximo jugador te encontrará.",
       "error": "No se pudieron cargar las mesas. Revisa tu conexión."
     }
+  },
+  "table": {
+    "connecting": "Entrando a la mesa…",
+    "cancel": "Cancelar",
+    "leave": "Salir de la mesa",
+    "backToMenu": "Volver al menú",
+    "reconnecting": "Se perdió la conexión. Reconectando…",
+    "turnTime": "Turno:",
+    "spectating": "Estás mirando esta mesa",
+    "knocking": {
+      "title": "Esperando al anfitrión",
+      "text": "El anfitrión tiene que dejarte entrar."
+    },
+    "searching": {
+      "title": "Buscando un rival…",
+      "text": "Te sentarás en cuanto alguien elija el mismo tiempo de turno."
+    },
+    "invite": {
+      "title": "Invita a un amigo",
+      "copy": "Copiar enlace",
+      "copied": "¡Copiado!",
+      "share": "Compartir",
+      "shareText": "Juega Topo conmigo",
+      "qrAlt": "Código QR con el enlace de invitación",
+      "orCode": "O dale el código"
+    },
+    "knock": {
+      "wants": "quiere entrar",
+      "letIn": "Dejar entrar",
+      "no": "No"
+    },
+    "found": {
+      "title": "Rival encontrado",
+      "ready": "Estoy listo",
+      "notReady": "Aún no estoy listo",
+      "starting": "Empieza en",
+      "started": "La partida empezó",
+      "tableSoon": "La nueva mesa viene en camino. Por ahora llega hasta aquí."
+    },
+    "seat": {
+      "you": "tú",
+      "ready": "Listo",
+      "notReady": "No listo",
+      "away": "Ausente"
+    },
+    "closed": {
+      "title": "No estás en la mesa",
+      "roomClosed": "Esta mesa se cerró.",
+      "roomFull": "Alguien tomó el asiento primero. Prueba otra mesa.",
+      "removed": "El anfitrión no te dejó entrar.",
+      "needsInvite": "Esta mesa es privada y su anfitrión no está. Pide el enlace de invitación.",
+      "otherTab": "Esta mesa está abierta en otra pestaña.",
+      "wrongVersion": "Hay una nueva versión de Topo. Recarga la página.",
+      "dropped": "Se perdió la conexión."
+    }
   }
 }

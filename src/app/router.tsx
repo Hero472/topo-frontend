@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import HomePage from "../features/home/HomePage";
+import TablePage from "../features/table/TablePage";
 import DebugPage from "../features/debug/DebugPage";
 import { JoinPage } from "../features/menu/JoinPage";
 import GameSession from "../features/room/GameSession";
@@ -15,8 +16,8 @@ export const router = createBrowserRouter([
     children: [
       { path: "/", element: <HomePage /> },
       { path: "/join", element: <Navigate to="/" replace /> },
-      // The waiting screen and the invite preview come in the next PRs.
-      { path: "/table/:code", element: <ComingSoonPage title="nav.play" /> },
+      { path: "/table/:code", element: <TablePage /> },
+      // The invite preview comes in the next PR.
       { path: "/join/:code", element: <ComingSoonPage title="nav.play" /> },
       { path: "/game/:gameId/join", element: <JoinPage /> },
       { path: "/learn", element: <TutorialPage /> },
