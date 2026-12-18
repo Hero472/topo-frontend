@@ -1,10 +1,10 @@
 import { create } from "zustand";
-import type { Card } from "../../../protocol/types";
+import type { CardView } from "../../../net";
 
 interface DragState {
   dragging: boolean;
 
-  card: Card | null;
+  card: CardView | null;
 
   sourceStackId: string | null;
 
@@ -14,7 +14,7 @@ interface DragState {
   hoverStackId: string | null;
 
   startDrag(
-    card: Card,
+    card: CardView,
     stackId: string,
     x: number,
     y: number

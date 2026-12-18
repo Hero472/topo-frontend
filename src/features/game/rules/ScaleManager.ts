@@ -1,4 +1,4 @@
-import type { Card } from "../../../protocol/types";
+import type { Card } from "../../../net";
 
 export class ScaleManager {
   /**

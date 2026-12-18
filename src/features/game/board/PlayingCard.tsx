@@ -1,8 +1,9 @@
 import { getCardImageUrl, getCardBackUrl } from "../cards/cardAssets";
-import type { Card } from "../../../protocol/types";
+import { isFaceUp, type Card, type CardView } from "../../../net";
 
 interface Props {
-  card: Card;
+  /** A card face up, or only its deck when it is face down. */
+  card: CardView;
   small?: boolean;
   showBack?: boolean;
   resolution?: "x1" | "x2";
@@ -32,7 +33,7 @@ const deckBackgrounds: Record<string, string> = {
   white: "bg-white dark:bg-gray-900",
 };
 
-export default function CardView({
+export default function PlayingCard({
   card,
   small = false,
   showBack = false,
@@ -40,11 +41,9 @@ export default function CardView({
   className = "",
   style,
 }: Readonly<Props>) {
-  const imageUrl = showBack
-    ? getCardBackUrl(card.deck, resolution)
-    : getCardImageUrl(card, resolution);
+  const face = !showBack && isFaceUp(card) ? card : null;
+  const imageUrl = face ? getCardImageUrl(face, resolution) : getCardBackUrl(card.deck, resolution);
 
-  const suit = suitInfo[card.suit];
   const bgClass = deckBackgrounds[card.deck] ?? "bg-gray-50 dark:bg-gray-900";
   
   // ✅ COMPACT SIZING: Perfect for fitting 4-5 cards horizontally on mobile
@@ -61,7 +60,7 @@ export default function CardView({
       >
         <img
           src={imageUrl}
-          alt={showBack ? "Card back" : `${getDisplayValue(card.value)} of ${card.suit}`}
+          alt={face ? `${getDisplayValue(face.value)} of ${face.suit}` : "Card back"}
           loading="lazy"
           draggable={false}
           className="w-full h-full object-contain rounded-xl pointer-events-none"
@@ -77,20 +76,20 @@ export default function CardView({
       style={style}
       draggable={false}
     >
-      {showBack ? (
+      {!face ? (
         <span className="absolute inset-0 flex items-center justify-center text-3xl sm:text-4xl text-blue-800 dark:text-blue-400">
           🂠
         </span>
       ) : (
         <>
-          <span className={`absolute top-1 left-1 text-[9px] sm:text-[10px] font-bold leading-none ${suit.colorClass}`}>
-            {getDisplayValue(card.value)}<br />{suit.symbol}
+          <span className={`absolute top-1 left-1 text-[9px] sm:text-[10px] font-bold leading-none ${suitInfo[face.suit].colorClass}`}>
+            {getDisplayValue(face.value)}<br />{suitInfo[face.suit].symbol}
           </span>
-          <span className={`absolute bottom-1 right-1 text-[9px] sm:text-[10px] font-bold leading-none rotate-180 ${suit.colorClass}`}>
-            {getDisplayValue(card.value)}<br />{suit.symbol}
+          <span className={`absolute bottom-1 right-1 text-[9px] sm:text-[10px] font-bold leading-none rotate-180 ${suitInfo[face.suit].colorClass}`}>
+            {getDisplayValue(face.value)}<br />{suitInfo[face.suit].symbol}
           </span>
-          <span className={`absolute inset-0 flex items-center justify-center text-xl sm:text-3xl ${suit.colorClass}`}>
-            {suit.symbol}
+          <span className={`absolute inset-0 flex items-center justify-center text-xl sm:text-3xl ${suitInfo[face.suit].colorClass}`}>
+            {suitInfo[face.suit].symbol}
           </span>
         </>
       )}

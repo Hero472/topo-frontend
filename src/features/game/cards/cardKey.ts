@@ -1,5 +1,6 @@
-import type { Card } from "../../../protocol/types";
+import { isFaceUp, type CardView } from "../../../net";
 
-export function cardKey(card: Card): string {
-  return `${card.deck}-${card.suit}-${card.value}`;
+/** A name for a card: its face, or only its deck for a card face down. */
+export function cardKey(card: CardView): string {
+  return isFaceUp(card) ? `${card.deck}-${card.suit}-${card.value}` : `${card.deck}-back`;
 }

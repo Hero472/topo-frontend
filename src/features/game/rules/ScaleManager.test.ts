@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ScaleManager } from "./ScaleManager";
-import type { Card } from "../../../protocol/types";
+import type { Card } from "../../../net";
 
 const card = (value: number): Card => ({ suit: "hearts", value, deck: "red" });
 const scale = (...values: number[]): Card[] => values.map(card);

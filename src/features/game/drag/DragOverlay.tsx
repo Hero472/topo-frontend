@@ -1,5 +1,5 @@
 import { useDragStore } from "./useDragStore";
-import CardView from "../board/CardView";
+import PlayingCard from "../board/PlayingCard";
 
 export default function DragOverlay() {
   const { dragging, card, x, y } = useDragStore();
@@ -17,7 +17,7 @@ export default function DragOverlay() {
         zIndex: 99999,
       }}
     >
-      <CardView card={card} />
+      <PlayingCard card={card} />
     </div>
   );
 }
