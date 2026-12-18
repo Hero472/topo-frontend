@@ -162,5 +162,23 @@
       "title": "Cómo ganar",
       "text": "Sigue colocando cartas de tu pila personal en las escalas centrales. ¡El primer jugador que vacíe completamente su pila personal de 13 cartas y termine el turno con su última carta en la mano gana!"
     }
+  },
+  "nav": {
+    "main": "Principal",
+    "play": "Jugar",
+    "friends": "Amigos",
+    "leaderboard": "Clasificación",
+    "learn": "Aprender",
+    "profile": "Perfil",
+    "playNow": "Jugar ahora",
+    "guest": "Invitado",
+    "signInSoon": "Cuentas muy pronto",
+    "soon": "Pronto",
+    "language": "Idioma"
+  },
+  "comingSoon": {
+    "title": "Muy pronto",
+    "text": "Esta parte de Topo necesita cuentas de jugador, que vienen en camino. Por ahora puedes jugar con un enlace de sala.",
+    "cta": "Jugar una partida"
   }
 }
