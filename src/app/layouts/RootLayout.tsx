@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Outlet, Link } from "react-router-dom"; // <-- Import Link
+import { useEffect, useState } from "react";
+import { Outlet, Link } from "react-router-dom";
 import { Switch } from "../../shared/ui/Switch";
 import DragOverlay from "../../features/game/drag/DragOverlay";
 import LanguageSelector from "../../shared/i18n/LanguageSelector";
@@ -7,9 +7,13 @@ import LanguageSelector from "../../shared/i18n/LanguageSelector";
 export default function RootLayout() {
   const [isDark, setIsDark] = useState(true);
 
+  // The theme class lives on <html> so portals (modals, dropdowns) follow it too.
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDark);
+  }, [isDark]);
+
   return (
-    // The 'dark' class here triggers all dark: variants in Tailwind v4
-    <div className={`min-h-screen flex flex-col bg-background-primary text-foreground-secondary transition-colors duration-300 ${isDark ? "dark" : ""}`}>
+    <div className="min-h-screen flex flex-col bg-background-primary text-foreground-secondary transition-colors duration-300">
       
       {/* Header */}
       <header className="sticky top-0 z-50 flex items-center justify-between px-4 sm:px-6 py-4 border-b border-border-primary bg-background-primary/80 backdrop-blur-md transition-colors duration-300">
