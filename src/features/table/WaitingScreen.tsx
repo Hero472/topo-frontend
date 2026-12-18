@@ -199,9 +199,9 @@ function SeatRow({ seat, you = false }: Readonly<{ seat: SeatView; you?: boolean
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-border-secondary font-bold text-foreground-primary" aria-hidden="true">
         {seat.name.charAt(0).toUpperCase()}
       </span>
-      <span className="min-w-0 flex-1 truncate font-semibold text-foreground-primary">
-        {seat.name}
-        {you && <span className="font-normal text-foreground-tertiary"> ({t("table.seat.you")})</span>}
+      <span className="flex min-w-0 flex-1 items-baseline gap-1 font-semibold text-foreground-primary">
+        <span className="truncate">{seat.name}</span>
+        {you && <span className="shrink-0 font-normal text-foreground-tertiary">({t("table.seat.you")})</span>}
       </span>
       {badge}
     </li>
