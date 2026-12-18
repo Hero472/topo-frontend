@@ -3,12 +3,9 @@ import HomePage from "../features/home/HomePage";
 import TablePage from "../features/table/TablePage";
 import InvitePage from "../features/invite/InvitePage";
 import DebugPage from "../features/debug/DebugPage";
-import { JoinPage } from "../features/menu/JoinPage";
-import GameSession from "../features/room/GameSession";
 import TutorialPage from "../features/menu/TutorialPage";
 import ComingSoonPage from "../features/placeholder/ComingSoonPage";
 import AppShell from "./shell/AppShell";
-import GameShell from "./shell/GameShell";
 
 export const router = createBrowserRouter([
   {
@@ -19,18 +16,14 @@ export const router = createBrowserRouter([
       { path: "/join", element: <Navigate to="/" replace /> },
       { path: "/table/:code", element: <TablePage /> },
       { path: "/join/:code", element: <InvitePage /> },
-      { path: "/game/:gameId/join", element: <JoinPage /> },
       { path: "/learn", element: <TutorialPage /> },
       { path: "/tutorial", element: <Navigate to="/learn" replace /> },
       { path: "/friends", element: <ComingSoonPage title="nav.friends" /> },
       { path: "/leaderboard", element: <ComingSoonPage title="nav.leaderboard" /> },
       { path: "/profile", element: <ComingSoonPage title="nav.profile" /> },
       { path: "/debug", element: <DebugPage /> },
+      // Links from the old app: those games no longer exist.
+      { path: "/game/*", element: <Navigate to="/" replace /> },
     ],
-  },
-  {
-    // Inside a room: the table takes the screen.
-    element: <GameShell />,
-    children: [{ path: "/game/:gameId/*", element: <GameSession /> }],
   },
 ]);
