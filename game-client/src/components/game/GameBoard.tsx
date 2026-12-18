@@ -24,16 +24,17 @@ export default function GameBoard({ sendAction }: Readonly<Props>) {
   // Keep screen awake while the game state is loaded
   useWakeLock(!!fullState);
 
-  const wasMyTurnRef = useRef(fullState?.your_turn ?? false);
+  const yourTurn = fullState?.your_turn;
+  const wasMyTurnRef = useRef(yourTurn ?? false);
 
+  // A long buzz when my turn passes to the opponent.
   useEffect(() => {
-    if (fullState) {
-      if (wasMyTurnRef.current === true && fullState.your_turn === false) {
-        vibrateLong();
-      }
-      wasMyTurnRef.current = fullState.your_turn;
+    if (yourTurn === undefined) return;
+    if (wasMyTurnRef.current && !yourTurn) {
+      vibrateLong();
     }
-  }, [fullState?.your_turn, vibrateLong]);
+    wasMyTurnRef.current = yourTurn;
+  }, [yourTurn, vibrateLong]);
 
   function handleDrop(event: CardDropEvent) {
     if (!fullState) return;

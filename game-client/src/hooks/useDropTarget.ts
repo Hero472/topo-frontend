@@ -29,13 +29,13 @@ export function useDropTarget({
   // Only subscribe to `dragging` to trigger the effect setup/teardown
   const dragging = useDragStore((s) => s.dragging);
 
-  function canDrop(source: string) {
-    if (allowedSourceIds && !allowedSourceIds.includes(source)) return false;
-    if (!allowSelfDrop && source === stackId) return false;
-    return true;
-  }
-
   useEffect(() => {
+    function canDrop(source: string) {
+      if (allowedSourceIds && !allowedSourceIds.includes(source)) return false;
+      if (!allowSelfDrop && source === stackId) return false;
+      return true;
+    }
+
     // If not dragging, ensure states are clean and exit
     if (!dragging) {
       if (dragOverRef.current) {

@@ -1,4 +1,12 @@
-export async function onRequest(context: any) {
+// The fields of the Pages Functions context this proxy reads. Note: Pages puts the
+// catch-all segments in `context.params.path`, so `path` here is always undefined and
+// every request goes to /api/ — kept as is; see the PR that may delete this file.
+interface ProxyContext {
+  path?: string[];
+  request: Request;
+}
+
+export async function onRequest(context: ProxyContext) {
   const { path, request } = context;
   
   // Reconstruct the path (e.g., ["games"] becomes "games")
