@@ -191,7 +191,8 @@
       "tooShort": "Mínimo 2 caracteres.",
       "tooLong": "Máximo 20 caracteres.",
       "invalid": "Ese nombre no se puede usar. Prueba otro.",
-      "network": "No se pudo guardar. Revisa tu conexión."
+      "network": "No se pudo guardar. Revisa tu conexión.",
+      "tooOften": "Demasiados cambios. Inténtalo en unos minutos."
     }
   },
   "turnTime": {

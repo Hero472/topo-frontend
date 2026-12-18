@@ -38,8 +38,8 @@ export function NameEditor() {
       await renamePlayer(api, draft);
       close();
     } catch (failure) {
-      const invalid = failure instanceof ApiError && failure.status === 400;
-      setError(t(invalid ? "player.errors.invalid" : "player.errors.network"));
+      const status = failure instanceof ApiError ? failure.status : 0;
+      setError(t(status === 400 ? "player.errors.invalid" : status === 429 ? "player.errors.tooOften" : "player.errors.network"));
     } finally {
       setSaving(false);
     }

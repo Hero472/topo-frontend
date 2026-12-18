@@ -191,7 +191,8 @@
       "tooShort": "At least 2 characters.",
       "tooLong": "20 characters at most.",
       "invalid": "That name can't be used. Try another.",
-      "network": "Could not save. Check your connection."
+      "network": "Could not save. Check your connection.",
+      "tooOften": "Too many changes. Try again in a few minutes."
     }
   },
   "turnTime": {
