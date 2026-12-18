@@ -3,6 +3,7 @@ import { t, useLanguage } from "../../shared/i18n";
 import LanguageSelector from "../../shared/i18n/LanguageSelector";
 import { cn } from "../../shared/lib/cn";
 import { buttonClasses } from "../../shared/ui";
+import { usePlayerName } from "../../features/player/playerName";
 import { navItems } from "./navItems";
 
 interface SidebarProps {
@@ -16,6 +17,7 @@ const itemBase =
 /** Desktop navigation: the wooden frame on the left. */
 export default function Sidebar({ collapsed = false }: Readonly<SidebarProps>) {
   useLanguage();
+  const name = usePlayerName();
 
   return (
     <nav
@@ -86,11 +88,11 @@ export default function Sidebar({ collapsed = false }: Readonly<SidebarProps>) {
           }
         >
           <span className="flex size-9.5 items-center justify-center rounded-xl bg-border-secondary text-base font-bold" aria-hidden="true">
-            ?
+            {name ? name.charAt(0).toUpperCase() : "?"}
           </span>
           {!collapsed && (
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold">{t("nav.guest")}</span>
+              <span className="block truncate text-sm font-semibold">{name ?? t("nav.guest")}</span>
               <span className="block text-xs text-wood-muted">{t("nav.signInSoon")}</span>
             </span>
           )}

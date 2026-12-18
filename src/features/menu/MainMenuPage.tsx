@@ -1,9 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { t, useLanguage } from "../../shared/i18n";
 import { Badge, Button, Card, CardFooter, CardHeader, Page } from "../../shared/ui";
+import { NameEditor } from "../player/NameEditor";
+import { TurnTimePicker } from "../player/TurnTimePicker";
+import { useTurnSeconds } from "../player/turnTime";
 
 export default function MainMenuPage() {
   const navigate = useNavigate();
+  const [turnSeconds, setTurnSeconds] = useTurnSeconds();
   useLanguage();
 
   const GameLogoIcon = (
@@ -27,6 +31,11 @@ export default function MainMenuPage() {
           title={t("menu.title")}
           subtitle={t("menu.subtitle")}
         />
+
+        <div className="mb-6 flex flex-col gap-4">
+          <NameEditor />
+          <TurnTimePicker value={turnSeconds} onChange={setTurnSeconds} />
+        </div>
 
         {/* Main Action Buttons */}
         <div className="flex flex-col gap-3">
