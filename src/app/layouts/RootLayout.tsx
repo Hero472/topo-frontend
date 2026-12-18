@@ -1,17 +1,9 @@
-import { useEffect, useState } from "react";
 import { Outlet, Link } from "react-router-dom";
-import { Switch } from "../../shared/ui";
 import DragOverlay from "../../features/game/drag/DragOverlay";
 import LanguageSelector from "../../shared/i18n/LanguageSelector";
+import ThemeToggle from "../../shared/theme/ThemeToggle";
 
 export default function RootLayout() {
-  const [isDark, setIsDark] = useState(true);
-
-  // The theme class lives on <html> so portals (modals, dropdowns) follow it too.
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-  }, [isDark]);
-
   return (
     <div className="min-h-dvh flex flex-col bg-background-primary text-foreground-secondary transition-colors duration-300">
       
@@ -33,17 +25,7 @@ export default function RootLayout() {
           {/* Subtle vertical divider (hidden on mobile to save space) */}
           <div className="hidden sm:block h-6 w-px bg-border-primary" />
           
-          {/* Theme Toggle */}
-          <Switch 
-            checked={isDark} 
-            onCheckedChange={setIsDark} 
-            aria-label="Dark mode"
-            label={
-              <span className="hidden sm:inline text-sm font-medium text-foreground-secondary select-none">
-                {isDark ? "Dark" : "Light"}
-              </span>
-            }
-          />
+          <ThemeToggle />
         </div>
       </header>
 
