@@ -96,7 +96,7 @@ export default function GamePage({ socket }: Readonly<{ socket: GameSocket }>) {
       <Button 
         variant="ghost" 
         size="sm"
-        className="fixed top-4 sm:top-20 right-4 z-30"
+        className="fixed top-4 right-4 z-30"
         onClick={() => setShowLeaveConfirm(true)}
       >
         {t("game.leave.button")}

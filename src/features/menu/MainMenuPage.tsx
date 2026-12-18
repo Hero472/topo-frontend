@@ -51,7 +51,7 @@ export default function MainMenuPage() {
             fullWidth 
             variant="secondary" 
             size="lg" 
-            onClick={() => navigate("/tutorial")}
+            onClick={() => navigate("/learn")}
           >
             {t("menu.tutorial")}
           </Button>

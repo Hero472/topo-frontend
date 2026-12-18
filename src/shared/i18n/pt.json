@@ -162,5 +162,23 @@
       "title": "Como vencer",
       "text": "Continue colocando cartas da sua pilha pessoal nas sequências centrais. O primeiro jogador a esvaziar completamente sua pilha pessoal de 13 cartas e terminar o turno com sua última carta na mão vence!"
     }
+  },
+  "nav": {
+    "main": "Principal",
+    "play": "Jogar",
+    "friends": "Amigos",
+    "leaderboard": "Classificação",
+    "learn": "Aprender",
+    "profile": "Perfil",
+    "playNow": "Jogar agora",
+    "guest": "Convidado",
+    "signInSoon": "Contas em breve",
+    "soon": "Em breve",
+    "language": "Idioma"
+  },
+  "comingSoon": {
+    "title": "Em breve",
+    "text": "Esta parte do Topo precisa de contas de jogador, que estão a caminho. Por enquanto você pode jogar com um link de sala.",
+    "cta": "Jogar uma partida"
   }
 }
