@@ -2,6 +2,7 @@ import { useId } from "react";
 import { isFaceUp, type Card, type CardView, type DeckColor } from "../../../net";
 import { CARD_HEIGHT, CARD_WIDTH, isUpsideDown, pipLayout } from "../cards/pipLayout";
 import { SuitShape } from "../cards/SuitShape";
+import { cardWidth } from "../cards/cardWidth";
 
 interface Props {
   /** A card face up, or only its deck when it is face down. */
@@ -145,9 +146,7 @@ function Back({ deck }: Readonly<{ deck: DeckColor }>) {
 export default function PlayingCard({ card, small = false, showBack = false, className = "", style }: Readonly<Props>) {
   const face = !showBack && isFaceUp(card) ? card : null;
 
-  const sizeClasses = small
-    ? "w-14 sm:w-16 md:w-20" // 56px -> 64px -> 80px
-    : "w-16 sm:w-20 md:w-24 lg:w-28"; // 64px -> 80px -> 96px -> 112px
+  const sizeClasses = cardWidth(small);
 
   const label = face ? `${rankNames[face.value] ?? face.value} of ${face.suit}` : `Card back, ${card.deck} deck`;
 

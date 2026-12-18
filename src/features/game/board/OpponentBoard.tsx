@@ -1,7 +1,8 @@
-import CardPile from "./CardPile";
 import type { BoardView } from "../../../net";
 import { cn } from "../../../shared/lib/cn";
-import { personalPileCards } from "./personalPileCards";
+import { t } from "../../../shared/i18n";
+import { HandFan, SquarePile, StackFan } from "../piles";
+import { personalPile } from "../piles/personalPile";
 
 interface Props {
   board: BoardView;
@@ -23,7 +24,7 @@ export default function OpponentBoard({ board, name, isMyTurn }: Readonly<Props>
       <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10">
         <span className={cn(
           "px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-sm border transition-colors duration-300",
-          isMyTurn ? "bg-brand-primary text-white border-brand-primary" : "bg-background-primary text-foreground-tertiary border-border-primary"
+          isMyTurn ? "bg-brand-primary text-foreground-inverse border-brand-primary" : "bg-background-primary text-foreground-tertiary border-border-primary"
         )}>
           {name}
         </span>
@@ -31,43 +32,30 @@ export default function OpponentBoard({ board, name, isMyTurn }: Readonly<Props>
 
       {/* Opponent's Hand (Top) */}
       <div className="w-full flex justify-center pt-1 sm:pt-3">
-        <CardPile
-          cards={board.hand}
-          stackId="opponent-hand"
-          layout="hand"
-          small
-          overlap={24}
-          draggable={false}
-        />
+        <HandFan cards={board.hand} stackId="opponent-hand" emptyLabel={t("board.noCards")} small />
       </div>
 
       {/* Bottom Row: Strictly horizontal */}
       <div className="flex items-end justify-center gap-1 sm:gap-3 w-full">
         <div className="flex items-end justify-center gap-1 sm:gap-2 flex-1 min-w-0">
           {board.side.map((stack, index) => (
-            <CardPile
+            <StackFan
               key={`side-${index}`}
               cards={stack}
               stackId={`opponent-side-${index + 1}`}
-              layout="stack"
+              emptyLabel={t("board.side")}
               small
-              overlap={1.5}
-              scatter
-              draggable={false}
             />
           ))}
         </div>
 
         <div className="flex-shrink-0">
-          <CardPile
-            cards={personalPileCards(board)}
-            stackId="opponent-personal"
-            layout="stack"
-            small
-            scatter
-            showOnlyTopFace
+          <SquarePile
+            {...personalPile(board)}
             count={board.personal.count}
-            draggable={false}
+            stackId="opponent-personal"
+            emptyLabel={t("board.personal")}
+            small
           />
         </div>
       </div>

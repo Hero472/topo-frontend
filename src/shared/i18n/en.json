@@ -193,5 +193,12 @@
       "tooMany": "Too many wrong codes. Wait a minute and try again.",
       "network": "Could not reach the server. Check your connection."
     }
+  },
+  "board": {
+    "side": "Side",
+    "scale": "A",
+    "personal": "Pile",
+    "draw": "Draw",
+    "noCards": "No cards"
   }
 }

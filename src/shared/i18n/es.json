@@ -193,5 +193,12 @@
       "tooMany": "Demasiados códigos incorrectos. Espera un minuto e inténtalo de nuevo.",
       "network": "No se pudo conectar con el servidor. Revisa tu conexión."
     }
+  },
+  "board": {
+    "side": "Lado",
+    "scale": "A",
+    "personal": "Mazo",
+    "draw": "Robar",
+    "noCards": "Sin cartas"
   }
 }

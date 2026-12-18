@@ -1,10 +1,10 @@
 import PlayingCard from "../game/board/PlayingCard";
-import CardPile from "../game/board/CardPile";
 import CenterBoard from "../game/board/CenterBoard";
 import OpponentBoard from "../game/board/OpponentBoard";
 import PlayerBoard from "../game/board/PlayerBoard";
 import type { Card, DeckColor, GameView, Suit } from "../../net";
 import { Button } from "../../shared/ui";
+import { HandFan, SquarePile, StackFan } from "../game/piles";
 
 const initialCards: Card[] = [
   { suit: "hearts", value: 1, deck: "red" },
@@ -48,18 +48,10 @@ const suits: Suit[] = ["spades", "hearts", "clubs", "diamonds"];
 const decks: DeckColor[] = ["red", "blue", "black", "white"];
 const values = Array.from({ length: 13 }, (_, i) => i + 1);
 
-/** Cards overlapped as on a side stack: only the top strip of each shows, then the last in full. */
-function Cascade({ cards }: Readonly<{ cards: Card[] }>) {
-  return (
-    <div className="flex flex-col">
-      {cards.map((card, i) => (
-        <div key={i} className={i === cards.length - 1 ? "" : "h-6 sm:h-7 md:h-8"}>
-          <PlayingCard card={card} small />
-        </div>
-      ))}
-    </div>
-  );
-}
+/** Ace up to `length`, as a scale builds. */
+const run = (suit: Suit, deck: DeckColor, length: number): Card[] =>
+  values.slice(0, length).map((value) => ({ suit, value, deck }));
+
 
 /** Sandbox for the card and board pieces. */
 export default function DebugPage() {
@@ -84,12 +76,20 @@ export default function DebugPage() {
           ))}
         </div>
       </section>
-      <section className="flex gap-3">
-        <Cascade cards={values.slice(0, 7).map((value) => ({ suit: "hearts", value, deck: "red" }))} />
-        <Cascade cards={values.slice(0, 5).map((value) => ({ suit: "spades", value, deck: "blue" }))} />
-        <Cascade cards={[{ suit: "clubs", value: 13, deck: "red" }, { suit: "diamonds", value: 10, deck: "red" }]} />
+      <section className="flex flex-wrap items-start gap-3">
+        <StackFan cards={[]} stackId="d-empty" emptyLabel="Side" small />
+        <StackFan cards={run("hearts", "red", 2)} stackId="d-2" emptyLabel="" small />
+        <StackFan cards={run("spades", "blue", 5)} stackId="d-5" emptyLabel="" small />
+        <StackFan cards={run("diamonds", "red", 8)} stackId="d-8" emptyLabel="" small />
+        <StackFan cards={run("clubs", "black", 12)} stackId="d-12" emptyLabel="" small />
       </section>
-      <CardPile cards={initialCards} stackId="debug" layout="stack" />
+      <section className="flex flex-wrap items-start gap-4">
+        <SquarePile top={{ suit: "spades", value: 13, deck: "red" }} under={["blue", "red", "white"]} count={13} stackId="d-p" emptyLabel="" small />
+        <SquarePile top={{ deck: "blue" }} under={["red", "blue"]} count={68} stackId="d-draw" emptyLabel="" small />
+        <SquarePile top={null} under={[]} count={0} stackId="d-none" emptyLabel="Draw" small />
+      </section>
+      <HandFan cards={run("hearts", "red", 6).reverse()} stackId="d-hand" emptyLabel="" small draggable />
+      <HandFan cards={[{ deck: "blue" }, { deck: "red" }, { deck: "blue" }, { deck: "black" }, { deck: "white" }]} stackId="d-opp" emptyLabel="" small />
       <div className="flex w-full flex-col gap-4">
         <OpponentBoard board={game.boards[1]} name="Bob" isMyTurn={false} />
         <CenterBoard scales={game.scales} dealer={game.dealer} onDrop={ignoreDrop} />
