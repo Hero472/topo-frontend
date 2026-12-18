@@ -2,10 +2,16 @@ import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { gameApi } from "../room/api/GameApi";
 import { t, useLanguage } from "../../shared/i18n";
-import { Card } from "../../shared/ui/Card";
-import { Button } from "../../shared/ui/Button";
-import { Input } from "../../shared/ui/Input";
-import { Select, SelectItem } from "../../shared/ui/Select";
+import { Card, Button, Input, Select } from "../../shared/ui";
+
+const DURATION_OPTIONS = [
+  { value: "30", label: "30 seconds" },
+  { value: "60", label: "1 minute" },
+  { value: "120", label: "2 minutes" },
+  { value: "180", label: "3 minutes" },
+  { value: "240", label: "4 minutes" },
+  { value: "300", label: "5 minutes" },
+];
 
 export default function CreateGamePage() {
   const [username, setUsername] = useState("");
@@ -114,7 +120,7 @@ export default function CreateGamePage() {
       </Button>
 
       {/* Main Card */}
-      <Card variant="elevated" padding="lg" className="w-full">
+      <Card padding="lg" className="w-full">
         
         {/* Header Section */}
         <div className="text-center mb-8">
@@ -142,20 +148,13 @@ export default function CreateGamePage() {
             autoFocus
           />
 
-          {/* Radix Select with SelectItem for perfect dark/light mode dropdowns */}
           <Select
             label={t("create.duration.label")}
-            value={String(duration)} // Radix requires string values
+            value={String(duration)}
             onValueChange={(val) => setDuration(Number(val))}
+            options={DURATION_OPTIONS}
             disabled={isCreating}
-          >
-            <SelectItem value="30">30 seconds</SelectItem>
-            <SelectItem value="60">1 minute</SelectItem>
-            <SelectItem value="120">2 minutes</SelectItem>
-            <SelectItem value="180">3 minutes</SelectItem>
-            <SelectItem value="240">4 minutes</SelectItem>
-            <SelectItem value="300">5 minutes</SelectItem>
-          </Select>
+          />
 
           <Button 
             type="submit" 

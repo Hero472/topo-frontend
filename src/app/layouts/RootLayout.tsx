@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Outlet, Link } from "react-router-dom";
-import { Switch } from "../../shared/ui/Switch";
+import { Switch } from "../../shared/ui";
 import DragOverlay from "../../features/game/drag/DragOverlay";
 import LanguageSelector from "../../shared/i18n/LanguageSelector";
 
@@ -37,6 +37,7 @@ export default function RootLayout() {
           <Switch 
             checked={isDark} 
             onCheckedChange={setIsDark} 
+            aria-label="Dark mode"
             label={
               <span className="hidden sm:inline text-sm font-medium text-foreground-secondary select-none">
                 {isDark ? "Dark" : "Light"}

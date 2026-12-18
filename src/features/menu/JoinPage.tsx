@@ -1,9 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { t, useLanguage } from "../../shared/i18n";
-import { Card } from "../../shared/ui/Card";
-import { Button } from "../../shared/ui/Button";
-import { Input } from "../../shared/ui/Input";
+import { Card, Button, Input } from "../../shared/ui";
 
 export function JoinPage() {
   const [username, setUsername] = useState("");
@@ -41,7 +39,7 @@ export function JoinPage() {
     <div className="min-h-screen w-full max-w-md mx-auto py-12 px-4 flex flex-col items-center justify-center">
       
       {/* Main Card */}
-      <Card variant="elevated" padding="lg" className="w-full relative">
+      <Card padding="lg" className="w-full relative">
 
         {/* Header Section */}
         <div className="text-center mb-8 pt-2">
@@ -66,7 +64,6 @@ export function JoinPage() {
             }}
             error={error}
             autoFocus
-            size="lg"
           />
 
           <Button 

@@ -1,63 +1,53 @@
-import React, { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { cn } from "../lib/cn";
+import { focusRing } from "./styles";
 
-interface SwitchProps {
+export interface SwitchProps {
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
-  /** 
-   * Can be a string, JSX, or any React node. 
-   * Allows for rich labels like: label={<span className="...">Dark Mode 🌙</span>}
-   */
-  label?: React.ReactNode;
+  /** Visible label. Without one, pass `aria-label`. */
+  label?: ReactNode;
+  "aria-label"?: string;
   disabled?: boolean;
   className?: string;
 }
 
-export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
-  ({ checked, onCheckedChange, label, disabled, className }, ref) => {
-    const id = useId();
+/** An on/off toggle. Its tap area is 44px even though the track is smaller. */
+export function Switch({ checked, onCheckedChange, label, disabled, className, ...aria }: Readonly<SwitchProps>) {
+  const id = useId();
 
-    return (
-      <div className={cn("flex items-center gap-3", className)}>
-        <button
-          ref={ref}
-          id={id}
-          type="button"
-          role="switch"
-          aria-checked={checked}
-          disabled={disabled}
-          onClick={() => !disabled && onCheckedChange(!checked)}
-          className={cn(
-            "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-primary",
-            "disabled:cursor-not-allowed disabled:opacity-50",
-            checked ? "bg-brand-primary" : "bg-background-tertiary"
-          )}
-        >
-          <span
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition-transform duration-200 ease-in-out",
-              checked ? "translate-x-5" : "translate-x-0"
-            )}
-          />
-        </button>
-        
-        {label && (
-          <label 
-            htmlFor={id} 
-            className={cn(
-              "text-sm font-medium text-foreground-secondary cursor-pointer select-none",
-              "transition-colors duration-200 hover:text-foreground-primary",
-              disabled && "opacity-50 cursor-not-allowed hover:text-foreground-secondary"
-            )}
-          >
-            {label}
-          </label>
+  return (
+    <div className={cn("inline-flex items-center gap-3", className)}>
+      <button
+        id={id}
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        aria-label={aria["aria-label"]}
+        disabled={disabled}
+        onClick={() => onCheckedChange(!checked)}
+        className={cn(
+          "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5",
+          "transition-colors duration-200 ease-standard",
+          "after:absolute after:-inset-2.5 after:content-['']",
+          "disabled:cursor-not-allowed disabled:opacity-50",
+          checked ? "bg-brand-primary" : "bg-border-secondary",
+          focusRing,
         )}
-      </div>
-    );
-  }
-);
-
-Switch.displayName = "Switch";
+      >
+        <span
+          aria-hidden="true"
+          className={cn(
+            "size-5 rounded-full bg-white shadow-sm transition-transform duration-200 ease-standard motion-reduce:transition-none",
+            checked && "translate-x-5",
+          )}
+        />
+      </button>
+      {label && (
+        <label htmlFor={id} className="cursor-pointer select-none text-sm font-medium text-foreground-secondary">
+          {label}
+        </label>
+      )}
+    </div>
+  );
+}

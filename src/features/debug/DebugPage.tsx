@@ -2,7 +2,7 @@ import CardView from "../game/board/CardView";
 import CardPile from "../game/board/CardPile";
 import type { Card } from "../../protocol/types";
 import "./DebugPage.css";
-import { Button } from "../../shared/ui/Button";
+import { Button } from "../../shared/ui";
 
 const initialCards: Card[] = [
   { suit: "hearts", value: 1, deck: "red" },

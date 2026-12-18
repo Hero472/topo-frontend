@@ -1,8 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { t, useLanguage } from "../../shared/i18n";
-import { Button } from "../../shared/ui/Button";
-import { Card, CardHeader, CardContent, CardFooter } from "../../shared/ui/Card";
-import { Badge } from "../../shared/ui/Badge";
+import { Button, Card, CardHeader, CardFooter, Badge } from "../../shared/ui";
 
 export default function MainMenuPage() {
   const navigate = useNavigate();
@@ -21,7 +19,7 @@ export default function MainMenuPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-background-primary">
-      <Card variant="elevated" className="w-full max-w-md">
+      <Card className="w-full max-w-md">
         
         {/* Header with Logo, Title, Subtitle, and Language Selector */}
         <CardHeader 
@@ -31,7 +29,7 @@ export default function MainMenuPage() {
         />
 
         {/* Main Action Buttons */}
-        <CardContent className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3">
           <Button 
             fullWidth 
             variant="primary" 
@@ -44,20 +42,20 @@ export default function MainMenuPage() {
           <Button fullWidth variant="secondary" size="lg" disabled>
             {t("menu.playCpu")}
             {/* Using the Badge component for the "Coming Soon" tag! */}
-            <Badge variant="warning" className="ml-2">
+            <Badge tone="warning" className="ml-2">
               {t("menu.comingSoon")}
             </Badge>
           </Button>
 
           <Button 
             fullWidth 
-            variant="outline" 
+            variant="secondary" 
             size="lg" 
             onClick={() => navigate("/tutorial")}
           >
             {t("menu.tutorial")}
           </Button>
-        </CardContent>
+        </div>
 
         {/* Footer with Version Info */}
         <CardFooter className="justify-center text-sm text-foreground-tertiary">
