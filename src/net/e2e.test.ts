@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 import { createApi, type Session } from "./api";
 import { RoomClient } from "./RoomClient";
 import type { RoomState } from "./roomReducer";
-import { canPlaceOnScale, isFaceUp } from "./rules";
+import { scaleAccepts, isFaceUp } from "./rules";
 import { boardOf, currentGame, mySeat } from "./selectors";
 
 const baseUrl: string | undefined = import.meta.env.TOPO_E2E_URL;
@@ -52,7 +52,7 @@ async function playWhatFits(client: RoomClient): Promise<number> {
     hand.forEach((card, h) => {
       if (move || !isFaceUp(card)) return;
       game.scales.forEach((scale, s) => {
-        if (move || !canPlaceOnScale(scale, card)) return;
+        if (move || !scaleAccepts(scale, card)) return;
         move = scale ? () => client.playHand(h, s) : () => client.openScale(h);
       });
     });
