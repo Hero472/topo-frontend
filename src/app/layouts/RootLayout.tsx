@@ -1,7 +1,6 @@
 import { Outlet, Link } from "react-router-dom";
 import DragOverlay from "../../features/game/drag/DragOverlay";
 import LanguageSelector from "../../shared/i18n/LanguageSelector";
-import ThemeToggle from "../../shared/theme/ThemeToggle";
 
 export default function RootLayout() {
   return (
@@ -22,10 +21,6 @@ export default function RootLayout() {
         <div className="flex items-center gap-3 sm:gap-5">
           <LanguageSelector />
           
-          {/* Subtle vertical divider (hidden on mobile to save space) */}
-          <div className="hidden sm:block h-6 w-px bg-border-primary" />
-          
-          <ThemeToggle />
         </div>
       </header>
 

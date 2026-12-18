@@ -124,7 +124,7 @@ export default function GamePage({ socket }: Readonly<{ socket: GameSocket }>) {
               <Button variant="secondary" fullWidth onClick={handleCreateNew}>
                 {t("game.over.createNewGame") || "Create New Game"}
               </Button>
-              <Button variant="ghost" fullWidth onClick={handleLeave} className="text-state-error">
+              <Button variant="danger" fullWidth onClick={handleLeave}>
                 {t("game.leave.button")}
               </Button>
             </div>

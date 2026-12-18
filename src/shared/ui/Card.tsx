@@ -18,7 +18,7 @@ export function Card({ padding = "md", className, ...rest }: CardProps) {
   return (
     <div
       className={cn(
-        "flex flex-col rounded-xl border border-border-primary bg-background-secondary shadow-md",
+        "flex flex-col rounded-2xl border border-border-primary bg-background-secondary",
         paddings[padding],
         className,
       )}
@@ -38,7 +38,7 @@ export function CardHeader({ icon, title, subtitle, className, ...rest }: CardHe
   return (
     <div className={cn("mb-6 flex flex-col items-center gap-2 text-center", className)} {...rest}>
       {icon && <div className="mb-1 text-5xl text-brand-primary">{icon}</div>}
-      <h1 className="text-2xl font-bold tracking-tight text-foreground-primary">{title}</h1>
+      <h1 className="font-display text-4xl leading-tight text-foreground-primary">{title}</h1>
       {subtitle && <p className="text-sm leading-relaxed text-foreground-tertiary">{subtitle}</p>}
     </div>
   );
