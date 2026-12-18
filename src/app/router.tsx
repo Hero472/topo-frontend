@@ -1,7 +1,6 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
-import MainMenuPage from "../features/menu/MainMenuPage";
+import HomePage from "../features/home/HomePage";
 import DebugPage from "../features/debug/DebugPage";
-import CreateGamePage from "../features/menu/CreateGamePage";
 import { JoinPage } from "../features/menu/JoinPage";
 import GameSession from "../features/room/GameSession";
 import TutorialPage from "../features/menu/TutorialPage";
@@ -14,8 +13,11 @@ export const router = createBrowserRouter([
     // Menus, learning and (later) account pages: sidebar or bottom tabs.
     element: <AppShell />,
     children: [
-      { path: "/", element: <MainMenuPage /> },
-      { path: "/join", element: <CreateGamePage /> },
+      { path: "/", element: <HomePage /> },
+      { path: "/join", element: <Navigate to="/" replace /> },
+      // The waiting screen and the invite preview come in the next PRs.
+      { path: "/table/:code", element: <ComingSoonPage title="nav.play" /> },
+      { path: "/join/:code", element: <ComingSoonPage title="nav.play" /> },
       { path: "/game/:gameId/join", element: <JoinPage /> },
       { path: "/learn", element: <TutorialPage /> },
       { path: "/tutorial", element: <Navigate to="/learn" replace /> },

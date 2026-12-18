@@ -2,34 +2,6 @@
   "common": {
     "back": "Atrás"
   },
-  "menu": {
-    "title": "Topo",
-    "subtitle": "Juego de Cartas Online",
-    "multiplayer": "Multijugador",
-    "playCpu": "Jugar contra la CPU",
-    "tutorial": "Tutorial",
-    "comingSoon": "Próximamente",
-    "version": "Versión"
-  },
-  "create": {
-    "title": "Crear partida",
-    "subtitle": "Elige tu nombre de usuario para crear una partida.",
-    "button": "Crear partida",
-    "creating": "Creando...",
-    "duration": {
-      "label": "Tiempo por turno",
-      "seconds30": "30 segundos",
-      "minute1": "1 minuto",
-      "minutes2": "2 minutos",
-      "minutes3": "3 minutos",
-      "minutes4": "4 minutos",
-      "minutes5": "5 minutos"
-    },
-    "note": "Crea una partida e invita a otro jugador con un enlace para compartir.",
-    "errors": {
-      "createFailed": "No se pudo crear la partida"
-    }
-  },
   "waiting": {
     "title": "Esperando a un oponente",
     "subtitle": "Tu partida está lista.",
@@ -197,5 +169,29 @@
   },
   "turnTime": {
     "label": "Tiempo por turno"
+  },
+  "home": {
+    "title": "Jugar",
+    "quickMatch": "Partida rápida",
+    "playFriend": "Jugar con un amigo",
+    "startFailed": "No se pudo iniciar la partida. Revisa tu conexión e inténtalo de nuevo.",
+    "learn": "¿Nuevo en Topo? Aprende las reglas",
+    "rejoin": {
+      "text": "Todavía tienes un asiento en una mesa.",
+      "button": "Volver"
+    },
+    "join": {
+      "label": "Unirse con un código",
+      "placeholder": "XK7 M2P o un enlace de invitación",
+      "button": "Unirse",
+      "invalid": "Eso no parece un código de mesa."
+    },
+    "tables": {
+      "title": "Mesas abiertas",
+      "refresh": "Actualizar",
+      "sit": "Sentarse",
+      "empty": "No hay mesas abiertas ahora. Empieza una partida rápida y el próximo jugador te encontrará.",
+      "error": "No se pudieron cargar las mesas. Revisa tu conexión."
+    }
   }
 }

@@ -49,7 +49,7 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
 
     const validateGame = async () => {
       if (!gameId) {
-        if (isMounted) navigate("/join", { replace: true });
+        if (isMounted) navigate("/", { replace: true });
         return;
       }
 
@@ -75,7 +75,7 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
       if (!isMounted) return;
 
       if (!exists) {
-        navigate("/join", { 
+        navigate("/", { 
           replace: true,
           state: { error: t("waiting.errors.notFound") } 
         });
@@ -94,7 +94,7 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
   // ✅ FIX 2: Prevent "render-phase navigation" anti-pattern.
   useEffect(() => {
     if (!username && !isValidating) {
-      navigate("/join", { replace: true });
+      navigate("/", { replace: true });
     }
   }, [username, isValidating, navigate]);
 
@@ -115,7 +115,7 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
       <Page>
         <Card padding="lg" className="items-center gap-4 text-center">
           <h1 className="text-xl font-bold text-state-error">{t("waiting.errors.notFound")}</h1>
-          <Button variant="secondary" onClick={() => navigate("/join", { replace: true })}>
+          <Button variant="secondary" onClick={() => navigate("/", { replace: true })}>
             {t("waiting.errors.backToJoin") || "Back to Join"}
           </Button>
         </Card>
