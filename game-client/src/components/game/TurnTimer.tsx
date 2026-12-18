@@ -6,16 +6,13 @@ interface Props {
   isMyTurn: boolean;
 }
 
+// The parent gives this a `key` built from the turn and its seconds, so a new turn
+// mounts a fresh timer and the starting value comes from useState alone.
 export default function TurnTimer({ initialSeconds, isMyTurn }: Readonly<Props>) {
-  const [timeLeft, setTimeLeft] = useState(initialSeconds);
+  const [timeLeft, setTimeLeft] = useState(isMyTurn ? initialSeconds : 0);
 
   useEffect(() => {
-    if (!isMyTurn) {
-      setTimeLeft(0);
-      return;
-    }
-
-    setTimeLeft(initialSeconds);
+    if (!isMyTurn) return;
 
     const id = setInterval(() => {
       setTimeLeft((prev) => {
