@@ -1,9 +1,9 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { api } from "../../app/api";
 import { ApiError } from "../../net";
 import { t, useLanguage } from "../../shared/i18n";
 import { Button, Input, PencilIcon } from "../../shared/ui";
-import { checkName, loadPlayerName, NAME_MAX, renamePlayer, usePlayerName } from "./playerName";
+import { checkName, NAME_MAX, renamePlayer, usePlayerName } from "./playerName";
 
 /** "Playing as Alice ✎": the name everyone sees, editable in place. */
 export function NameEditor() {
@@ -12,11 +12,6 @@ export function NameEditor() {
   const [draft, setDraft] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
-
-  // First visit: get a session so the guest name shows. Offline is fine: it says "Guest".
-  useEffect(() => {
-    if (name === null) loadPlayerName(api).catch(() => {});
-  }, [name]);
 
   const close = () => {
     setDraft(null);
