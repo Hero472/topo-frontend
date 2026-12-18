@@ -1,73 +1,36 @@
-# React + TypeScript + Vite
+# Topo game client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + Vite + Tailwind v4 + Zustand. Installs with **pnpm**.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+pnpm install
+pnpm dev          # http://localhost:5173, proxies /api and /ws to localhost:8080
+pnpm test         # Vitest
+pnpm lint
+pnpm build        # typecheck + production build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Folders
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├─ app/         entry point, router and page layouts
+├─ protocol/    the messages exchanged with the backend
+├─ shared/      code with no game knowledge, used by every feature
+│  ├─ ui/       Button, Input, Modal, Select, Switch, Card, Badge
+│  ├─ styles/   global CSS and design tokens
+│  ├─ i18n/     translations (en, es, pt) and the language selector
+│  ├─ hooks/    generic hooks (wake lock, haptics)
+│  └─ lib/      small helpers (cn)
+├─ features/
+│  ├─ menu/     main menu, create game, join, tutorial
+│  ├─ room/     connection (HTTP API, WebSocket), room state, waiting room
+│  ├─ game/     game page, board, cards, drag and drop, rules
+│  └─ debug/    /debug page
+└─ assets/      card images and the tutorial video
+```
+
+Rules of thumb:
+- A feature owns its pages, components, state and logic. Put new code in the feature it belongs to.
+- `shared/` never imports from `features/`, and `features/` don't reach into each other's internals unless they have to.
+- Tests sit next to the code they test (`ScaleManager.test.ts`).
