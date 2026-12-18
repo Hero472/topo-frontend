@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { t, useLanguage } from "../../shared/i18n";
-import { Card, CardContent } from "../../shared/ui/Card";
-import { Button } from "../../shared/ui/Button";
+import { Card, Button } from "../../shared/ui";
 
 export default function TutorialPage() {
   const navigate = useNavigate();
@@ -10,7 +9,7 @@ export default function TutorialPage() {
   return (
     // Page wrapper: centers the card, adds max-width for readability, and provides mobile padding
     <div className="min-h-screen w-full max-w-3xl mx-auto py-8 px-4">
-      <Card variant="elevated" padding="lg" className="w-full">
+      <Card padding="lg" className="w-full">
         
         {/* Header with Back Button and Title */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8 pb-6 border-b border-border-primary">
@@ -43,7 +42,7 @@ export default function TutorialPage() {
         </div>
 
         {/* Main Content Area */}
-        <CardContent className="space-y-10 text-foreground-secondary [&_p]:leading-relaxed [&_p]:mb-3">
+        <div className="space-y-10 text-foreground-secondary [&_p]:leading-relaxed [&_p]:mb-3">
           
           {/* Section 1 */}
           <section className="space-y-3">
@@ -130,7 +129,7 @@ export default function TutorialPage() {
             <p>{t("tutorial.winning.text")}</p>
           </section>
 
-        </CardContent>
+        </div>
       </Card>
     </div>
   );

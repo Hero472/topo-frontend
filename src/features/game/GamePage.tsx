@@ -7,8 +7,7 @@ import { type GameSocket } from "../room/socket/useGameSocket";
 import GameBoard from "./board/GameBoard";
 import DragOverlay from "./drag/DragOverlay";
 import ConnectionStatusOverlay from "../room/ConnectionStatusOverlay";
-import { Modal } from "../../shared/ui/Modal";
-import { Button } from "../../shared/ui/Button";
+import { Modal, Button } from "../../shared/ui";
 import { t, useLanguage } from "../../shared/i18n";
 
 export default function GamePage({ socket }: Readonly<{ socket: GameSocket }>) {

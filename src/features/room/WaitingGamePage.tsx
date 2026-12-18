@@ -5,10 +5,7 @@ import { useRoomStore } from "./useRoomStore";
 import { useGameStore } from "../game/useGameStore";
 import { type GameSocket } from "./socket/useGameSocket";
 import { gameApi } from "./api/GameApi";
-import { Card } from "../../shared/ui/Card";
-import { Button } from "../../shared/ui/Button";
-import { Input } from "../../shared/ui/Input";
-import { Modal } from "../../shared/ui/Modal";
+import { Alert, Card, Button, Input, Modal } from "../../shared/ui";
 import QRCode from "qrcode"; 
 import tutorialVideo from "../../assets/drag_drop_tutorial.mp4";
 
@@ -105,7 +102,7 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
   if (isValidating || !username) {
     return (
       <div className="min-h-screen w-full max-w-md mx-auto py-12 px-4 flex flex-col items-center justify-center">
-        <Card variant="elevated" padding="lg" className="w-full text-center">
+        <Card padding="lg" className="w-full text-center">
           <div className="animate-pulse text-foreground-tertiary font-medium">
             {t("waiting.validating") || "Validating game..."}
           </div>
@@ -117,7 +114,7 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
   if (socket.status === "error") {
     return (
       <div className="min-h-screen w-full max-w-md mx-auto py-12 px-4 flex flex-col items-center justify-center">
-        <Card variant="elevated" padding="lg" className="w-full text-center space-y-4">
+        <Card padding="lg" className="w-full text-center space-y-4">
           <h1 className="text-xl font-bold text-state-error">{t("waiting.errors.notFound")}</h1>
           <Button variant="secondary" onClick={() => navigate("/join", { replace: true })}>
             {t("waiting.errors.backToJoin") || "Back to Join"}
@@ -173,7 +170,7 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
 
   return (
     <div className="min-h-screen w-full max-w-lg mx-auto py-8 px-4 flex flex-col items-center justify-center">
-      <Card variant="elevated" padding="lg" className="w-full">
+      <Card padding="lg" className="w-full">
         
         {/* Header */}
         <div className="text-center mb-6">
@@ -195,7 +192,8 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
                 value={inviteUrl}
                 readOnly
                 aria-label="Game invite link"
-                className="flex-1 font-mono text-sm"
+                className="flex-1"
+                inputClassName="font-mono text-sm"
               />
               <Button variant="primary" onClick={handleCopy} className="shrink-0">
                 {copied ? t("waiting.copied") : t("waiting.copy")}
@@ -227,14 +225,9 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
 
         {/* Notice */}
         {notice && (
-          <Card 
-            variant="outlined" 
-            clickable 
-            onClick={clearNotice} 
-            className="mt-4 cursor-pointer hover:bg-background-tertiary transition-colors text-center text-sm text-foreground-secondary"
-          >
+          <Alert onDismiss={clearNotice} className="mt-4">
             {notice}
-          </Card>
+          </Alert>
         )}
 
         {/* Player Roster */}
