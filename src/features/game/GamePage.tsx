@@ -35,7 +35,7 @@ export default function GamePage({ socket }: Readonly<{ socket: GameSocket }>) {
     useRoomStore.getState().reset();
     useGameStore.getState().reset();
     socket.leaveGame();
-    navigate("/join", { replace: true });
+    navigate("/", { replace: true });
   };
 
   // --- Loading State ---

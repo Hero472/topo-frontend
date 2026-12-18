@@ -70,7 +70,7 @@ export default function Sidebar({ collapsed = false }: Readonly<SidebarProps>) {
         ))}
 
       {!collapsed && (
-        <Link to="/join" className={buttonClasses({ variant: "primary", className: "mx-1 mt-3.5" })}>
+        <Link to="/" className={buttonClasses({ variant: "primary", className: "mx-1 mt-3.5" })}>
           {t("nav.playNow")}
         </Link>
       )}

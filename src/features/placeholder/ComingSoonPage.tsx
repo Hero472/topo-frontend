@@ -10,7 +10,7 @@ export default function ComingSoonPage({ title }: Readonly<{ title: TranslationK
     <Page>
       <Card padding="lg" className="items-center text-center">
         <CardHeader icon="♣" title={t(title)} subtitle={t("comingSoon.text")} />
-        <Link to="/join" className={buttonClasses({ variant: "primary", size: "lg", fullWidth: true })}>
+        <Link to="/" className={buttonClasses({ variant: "primary", size: "lg", fullWidth: true })}>
           {t("comingSoon.cta")}
         </Link>
       </Card>

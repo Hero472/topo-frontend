@@ -108,6 +108,8 @@
 
   body {
     @apply bg-background-primary text-foreground-secondary font-sans antialiased;
+    /* Inter turns "3x8" into "3×8"; names like guest-da3x8 must show as typed. */
+    font-variant-ligatures: no-contextual;
   }
 
   h1,

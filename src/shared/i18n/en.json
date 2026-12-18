@@ -2,34 +2,6 @@
   "common": {
     "back": "back"
   },
-  "menu": {
-    "title": "Topo",
-    "subtitle": "Online Card Game",
-    "multiplayer": "Multiplayer",
-    "playCpu": "Play vs CPU",
-    "tutorial": "Tutorial",
-    "comingSoon": "Coming Soon",
-    "version": "Version"
-  },
-  "create": {
-    "title": "Create Game",
-    "subtitle": "Choose your username to create a game.",
-    "button": "Create Game",
-    "creating": "Creating...",
-    "duration": {
-      "label": "Turn duration",
-      "seconds30": "30 seconds",
-      "minute1": "1 minute",
-      "minutes2": "2 minutes",
-      "minutes3": "3 minutes",
-      "minutes4": "4 minutes",
-      "minutes5": "5 minutes"
-    },
-    "note": "Create a game and invite another player with a shareable link.",
-    "errors": {
-      "createFailed": "Could not create game"
-    }
-  },
   "waiting": {
     "title": "Waiting for an opponent",
     "subtitle": "Your game is ready.",
@@ -197,5 +169,29 @@
   },
   "turnTime": {
     "label": "Time per turn"
+  },
+  "home": {
+    "title": "Play",
+    "quickMatch": "Quick match",
+    "playFriend": "Play with a friend",
+    "startFailed": "Could not start a game. Check your connection and try again.",
+    "learn": "New to Topo? Learn the rules",
+    "rejoin": {
+      "text": "You still have a seat at a table.",
+      "button": "Rejoin"
+    },
+    "join": {
+      "label": "Join with a code",
+      "placeholder": "XK7 M2P or an invite link",
+      "button": "Join",
+      "invalid": "That does not look like a table code."
+    },
+    "tables": {
+      "title": "Open tables",
+      "refresh": "Refresh",
+      "sit": "Sit down",
+      "empty": "No open tables right now. Start a quick match and the next player will find you.",
+      "error": "Could not load the tables. Check your connection."
+    }
   }
 }
