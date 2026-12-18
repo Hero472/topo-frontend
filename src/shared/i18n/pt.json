@@ -193,5 +193,60 @@
       "empty": "Nenhuma mesa aberta agora. Comece uma partida rápida e o próximo jogador vai te encontrar.",
       "error": "Não foi possível carregar as mesas. Verifique sua conexão."
     }
+  },
+  "table": {
+    "connecting": "Entrando na mesa…",
+    "cancel": "Cancelar",
+    "leave": "Sair da mesa",
+    "backToMenu": "Voltar ao menu",
+    "reconnecting": "Conexão perdida. Reconectando…",
+    "turnTime": "Turno:",
+    "spectating": "Você está assistindo esta mesa",
+    "knocking": {
+      "title": "Esperando o anfitrião",
+      "text": "O anfitrião precisa deixar você entrar."
+    },
+    "searching": {
+      "title": "Procurando um adversário…",
+      "text": "Você vai sentar assim que alguém escolher o mesmo tempo de turno."
+    },
+    "invite": {
+      "title": "Convide um amigo",
+      "copy": "Copiar link",
+      "copied": "Copiado!",
+      "share": "Compartilhar",
+      "shareText": "Jogue Topo comigo",
+      "qrAlt": "Código QR com o link de convite",
+      "orCode": "Ou passe o código"
+    },
+    "knock": {
+      "wants": "quer entrar",
+      "letIn": "Deixar entrar",
+      "no": "Não"
+    },
+    "found": {
+      "title": "Adversário encontrado",
+      "ready": "Estou pronto",
+      "notReady": "Ainda não",
+      "starting": "Começa em",
+      "started": "A partida começou",
+      "tableSoon": "A nova mesa está a caminho. Por enquanto vai até aqui."
+    },
+    "seat": {
+      "you": "você",
+      "ready": "Pronto",
+      "notReady": "Não pronto",
+      "away": "Ausente"
+    },
+    "closed": {
+      "title": "Você não está na mesa",
+      "roomClosed": "Esta mesa foi fechada.",
+      "roomFull": "Alguém pegou o lugar primeiro. Tente outra mesa.",
+      "removed": "O anfitrião não deixou você entrar.",
+      "needsInvite": "Esta mesa é privada e o anfitrião não está. Peça o link de convite.",
+      "otherTab": "Esta mesa está aberta em outra aba.",
+      "wrongVersion": "Há uma nova versão do Topo. Recarregue a página.",
+      "dropped": "A conexão foi perdida."
+    }
   }
 }
