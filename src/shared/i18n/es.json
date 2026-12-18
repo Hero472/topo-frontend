@@ -180,5 +180,22 @@
     "title": "Muy pronto",
     "text": "Esta parte de Topo necesita cuentas de jugador, que vienen en camino. Por ahora puedes jugar con un enlace de sala.",
     "cta": "Jugar una partida"
+  },
+  "player": {
+    "playingAs": "Juegas como",
+    "edit": "Cambiar tu nombre",
+    "nameLabel": "Tu nombre",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "errors": {
+      "tooShort": "Mínimo 2 caracteres.",
+      "tooLong": "Máximo 20 caracteres.",
+      "invalid": "Ese nombre no se puede usar. Prueba otro.",
+      "network": "No se pudo guardar. Revisa tu conexión.",
+      "tooOften": "Demasiados cambios. Inténtalo en unos minutos."
+    }
+  },
+  "turnTime": {
+    "label": "Tiempo por turno"
   }
 }
