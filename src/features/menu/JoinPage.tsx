@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { t, useLanguage } from "../../shared/i18n";
-import { Card, Button, Input } from "../../shared/ui";
+import { Button, Card, CardHeader, Input, Page } from "../../shared/ui";
 
 export function JoinPage() {
   const [username, setUsername] = useState("");
@@ -36,21 +36,10 @@ export function JoinPage() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-md mx-auto py-12 px-4 flex flex-col items-center justify-center">
+    <Page>
       
-      {/* Main Card */}
-      <Card padding="lg" className="w-full relative">
-
-        {/* Header Section */}
-        <div className="text-center mb-8 pt-2">
-          <span className="text-5xl text-brand-primary mb-3 block" aria-hidden="true">♠</span>
-          <h1 className="text-2xl font-bold text-foreground-primary tracking-tight">
-            {t("join.title")}
-          </h1>
-          <p className="text-sm text-foreground-tertiary mt-2">
-            {t("join.subtitle")}
-          </p>
-        </div>
+      <Card padding="lg">
+        <CardHeader icon="♠" title={t("join.title")} subtitle={t("join.subtitle")} />
 
         {/* Form Section */}
         <form onSubmit={handleJoin} className="space-y-5">
@@ -78,6 +67,6 @@ export function JoinPage() {
         </form>
 
       </Card>
-    </div>
+    </Page>
   );
 }

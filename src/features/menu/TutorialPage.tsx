@@ -1,38 +1,24 @@
 import { useNavigate } from "react-router-dom";
 import { t, useLanguage } from "../../shared/i18n";
-import { Card, Button } from "../../shared/ui";
+import { Button, Card, ChevronLeftIcon, Page } from "../../shared/ui";
 
 export default function TutorialPage() {
   const navigate = useNavigate();
   useLanguage();
 
   return (
-    // Page wrapper: centers the card, adds max-width for readability, and provides mobile padding
-    <div className="min-h-screen w-full max-w-3xl mx-auto py-8 px-4">
-      <Card padding="lg" className="w-full">
+    <Page width="lg" center={false}>
+      <Card padding="lg">
         
         {/* Header with Back Button and Title */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8 pb-6 border-b border-border-primary">
-          <Button 
-            variant="ghost" 
-            size="sm" 
+          <Button
+            variant="ghost"
+            size="sm"
+            icon={<ChevronLeftIcon />}
             onClick={() => navigate("/")}
+            className="self-start -ml-2"
           >
-            {/* Clean SVG chevron instead of the raw text "←" */}
-            <svg 
-              xmlns="http://www.w3.org/2000/svg" 
-              width="16" 
-              height="16" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              stroke="currentColor" 
-              strokeWidth="2" 
-              strokeLinecap="round" 
-              strokeLinejoin="round"
-              className="mr-1"
-            >
-              <path d="m15 18-6-6 6-6"/>
-            </svg>
             {t("common.back")}
           </Button>
           
@@ -131,6 +117,6 @@ export default function TutorialPage() {
 
         </div>
       </Card>
-    </div>
+    </Page>
   );
 }

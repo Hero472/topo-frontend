@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { gameApi } from "../room/api/GameApi";
 import { t, useLanguage } from "../../shared/i18n";
-import { Card, Button, Input, Select } from "../../shared/ui";
+import { Button, Card, CardHeader, ChevronLeftIcon, Input, Page, Select } from "../../shared/ui";
 
 const DURATION_OPTIONS = [
   { value: "30", label: "30 seconds" },
@@ -93,45 +93,20 @@ export default function CreateGamePage() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-md mx-auto py-12 px-4 flex flex-col items-center justify-center">
+    <Page>
       
-      {/* Back Button */}
-      <Button 
-        variant="ghost" 
-        size="sm" 
+      <Button
+        variant="ghost"
+        size="sm"
+        icon={<ChevronLeftIcon />}
         onClick={() => navigate("/")}
-        className="self-start mb-4 -ml-2"
+        className="self-start -ml-2"
       >
-        <svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          width="16" 
-          height="16" 
-          viewBox="0 0 24 24" 
-          fill="none" 
-          stroke="currentColor" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          className="mr-1"
-        >
-          <path d="m15 18-6-6 6-6"/>
-        </svg>
         {t("common.back")}
       </Button>
 
-      {/* Main Card */}
-      <Card padding="lg" className="w-full">
-        
-        {/* Header Section */}
-        <div className="text-center mb-8">
-          <span className="text-5xl text-brand-primary mb-3 block" aria-hidden="true">♠</span>
-          <h1 className="text-2xl font-bold text-foreground-primary tracking-tight">
-            {t("create.title")}
-          </h1>
-          <p className="text-sm text-foreground-tertiary mt-2">
-            {t("create.subtitle")}
-          </p>
-        </div>
+      <Card padding="lg">
+        <CardHeader icon="♠" title={t("create.title")} subtitle={t("create.subtitle")} />
 
         {/* Form Section */}
         <form onSubmit={handleCreateGame} className="space-y-5">
@@ -174,6 +149,6 @@ export default function CreateGamePage() {
         </div>
 
       </Card>
-    </div>
+    </Page>
   );
 }
