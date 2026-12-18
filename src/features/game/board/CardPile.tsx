@@ -18,7 +18,6 @@ interface CardPileProps {
   faceDown?: boolean;
   showOnlyTopFace?: boolean;
   small?: boolean;
-  resolution?: "x1" | "x2";
   overlap?: number; 
   offset?: number; 
   scatter?: boolean;
@@ -49,7 +48,6 @@ function DraggableCard({
   draggable,
   itemStyles,
   small,
-  resolution,
   showBack,
   onCardDrop,
   isTop,
@@ -62,7 +60,6 @@ function DraggableCard({
   draggable: boolean;
   itemStyles: React.CSSProperties;
   small: boolean;
-  resolution: "x1" | "x2";
   showBack: boolean;
   onCardDrop?: (event: CardDropEvent) => void;
   isTop: boolean;
@@ -91,7 +88,7 @@ function DraggableCard({
       }}
       onPointerDown={drag.onPointerDown}
     >
-      <PlayingCard card={card} small={small} resolution={resolution} showBack={showBack} />
+      <PlayingCard card={card} small={small} showBack={showBack} />
       
       {isTop && badge > 1 && !isScrollableHand && (
         <div className="absolute -top-1.5 -right-1.5 z-50 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-[9px] sm:text-[10px] font-bold text-white shadow-sm ring-2 ring-background-primary pointer-events-none">
@@ -113,7 +110,6 @@ export default function CardPile({
   faceDown = false,
   showOnlyTopFace = false,
   small = false,
-  resolution = "x1",
   overlap = 0,
   offset = 0,
   scatter = false,
@@ -236,7 +232,6 @@ export default function CardPile({
                 draggable={canDrag}
                 itemStyles={itemStyles}
                 small={small}
-                resolution={resolution}
                 showBack={faceDown || (showOnlyTopFace && !isTop)}
                 onCardDrop={onCardDrop}
                 isTop={isTop}
