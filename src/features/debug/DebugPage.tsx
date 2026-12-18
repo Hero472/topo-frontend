@@ -3,7 +3,7 @@ import CardPile from "../game/board/CardPile";
 import CenterBoard from "../game/board/CenterBoard";
 import OpponentBoard from "../game/board/OpponentBoard";
 import PlayerBoard from "../game/board/PlayerBoard";
-import type { Card, GameView } from "../../net";
+import type { Card, DeckColor, GameView, Suit } from "../../net";
 import { Button } from "../../shared/ui";
 
 const initialCards: Card[] = [
@@ -44,6 +44,23 @@ const game: GameView = {
 
 const ignoreDrop = () => {};
 
+const suits: Suit[] = ["spades", "hearts", "clubs", "diamonds"];
+const decks: DeckColor[] = ["red", "blue", "black", "white"];
+const values = Array.from({ length: 13 }, (_, i) => i + 1);
+
+/** Cards overlapped as on a side stack: only the top strip of each shows, then the last in full. */
+function Cascade({ cards }: Readonly<{ cards: Card[] }>) {
+  return (
+    <div className="flex flex-col">
+      {cards.map((card, i) => (
+        <div key={i} className={i === cards.length - 1 ? "" : "h-6 sm:h-7 md:h-8"}>
+          <PlayingCard card={card} small />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Sandbox for the card and board pieces. */
 export default function DebugPage() {
   return (
@@ -53,6 +70,25 @@ export default function DebugPage() {
         <PlayingCard card={initialCards[0]} />
         <PlayingCard card={{ deck: "red" }} />
       </div>
+      <section className="flex w-full flex-col gap-2">
+        {suits.map((suit) => (
+          <div key={suit} className="flex flex-wrap gap-1">
+            {values.map((value) => (
+              <PlayingCard key={value} card={{ suit, value, deck: "red" }} small />
+            ))}
+          </div>
+        ))}
+        <div className="flex flex-wrap gap-1">
+          {decks.map((deck) => (
+            <PlayingCard key={deck} card={{ deck }} small />
+          ))}
+        </div>
+      </section>
+      <section className="flex gap-3">
+        <Cascade cards={values.slice(0, 7).map((value) => ({ suit: "hearts", value, deck: "red" }))} />
+        <Cascade cards={values.slice(0, 5).map((value) => ({ suit: "spades", value, deck: "blue" }))} />
+        <Cascade cards={[{ suit: "clubs", value: 13, deck: "red" }, { suit: "diamonds", value: 10, deck: "red" }]} />
+      </section>
       <CardPile cards={initialCards} stackId="debug" layout="stack" />
       <div className="flex w-full flex-col gap-4">
         <OpponentBoard board={game.boards[1]} name="Bob" isMyTurn={false} />
