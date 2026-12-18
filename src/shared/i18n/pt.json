@@ -248,5 +248,38 @@
       "wrongVersion": "Há uma nova versão do Topo. Recarregue a página.",
       "dropped": "A conexão foi perdida."
     }
+  },
+  "invite": {
+    "eyebrow": "Você foi convidado",
+    "tableOf": "Mesa de",
+    "emptyTable": "Uma mesa vazia",
+    "online": "na mesa",
+    "away": "ausente agora",
+    "settings": "Como esta mesa joga",
+    "public": "Pública",
+    "private": "Privada",
+    "chatOn": "Chat ativado",
+    "chatOff": "Sem chat",
+    "spectators": "Pode assistir",
+    "notNow": "Agora não",
+    "retry": "Tentar de novo",
+    "action": {
+      "join": "Sentar",
+      "return": "Voltar ao seu lugar",
+      "knock": "Pedir para entrar",
+      "watch": "Assistir"
+    },
+    "note": {
+      "knock": "Esta mesa é privada. O anfitrião será chamado para deixar você entrar.",
+      "noHost": "Esta mesa é privada e não há ninguém para deixar você entrar. Peça o link de convite.",
+      "full": "Os dois lugares estão ocupados.",
+      "spectator": "Os dois lugares estão ocupados, mas você pode assistir."
+    },
+    "errors": {
+      "title": "Mesa indisponível",
+      "notFound": "Não há mesa aberta com esse código. Confira e tente de novo.",
+      "tooMany": "Muitos códigos errados. Espere um minuto e tente de novo.",
+      "network": "Não foi possível falar com o servidor. Verifique sua conexão."
+    }
   }
 }

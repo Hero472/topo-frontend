@@ -248,5 +248,38 @@
       "wrongVersion": "A new version of Topo is out. Reload the page.",
       "dropped": "The connection was lost."
     }
+  },
+  "invite": {
+    "eyebrow": "You are invited",
+    "tableOf": "Table of",
+    "emptyTable": "An empty table",
+    "online": "at the table",
+    "away": "away right now",
+    "settings": "How this table plays",
+    "public": "Public",
+    "private": "Private",
+    "chatOn": "Chat on",
+    "chatOff": "No chat",
+    "spectators": "Spectators allowed",
+    "notNow": "Not now",
+    "retry": "Try again",
+    "action": {
+      "join": "Sit down",
+      "return": "Back to your seat",
+      "knock": "Ask to join",
+      "watch": "Watch"
+    },
+    "note": {
+      "knock": "This table is private. The host will be asked to let you in.",
+      "noHost": "This table is private and nobody is there to let you in. Ask for the invite link.",
+      "full": "Both seats are taken.",
+      "spectator": "Both seats are taken, but you can watch."
+    },
+    "errors": {
+      "title": "Table not available",
+      "notFound": "There is no open table with that code. Check it and try again.",
+      "tooMany": "Too many wrong codes. Wait a minute and try again.",
+      "network": "Could not reach the server. Check your connection."
+    }
   }
 }
