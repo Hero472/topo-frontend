@@ -4,7 +4,7 @@
  *   HTTP     createApi(), withSession(api, token => api.createRoom(token, {...}))
  *   Room     <RoomProvider inviteCode inviteKey> + useRoom / useRoomActions /
  *            useConnectionStatus / useRoomEvent, or RoomClient without React
- *   Helpers  selectors (isMyTurn, turnStep, msUntil, ...) and rules (canPlaceOnScale)
+ *   Helpers  selectors (isMyTurn, turnStep, msUntil, ...) and rules (scaleAccepts)
  */
 export type * from "./bindings";
 export { ApiError, createApi, type CreatedRoom, type QuickMatch, type Session, type SettingsInput, type TopoApi } from "./api";

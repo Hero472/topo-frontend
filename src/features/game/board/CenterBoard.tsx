@@ -14,7 +14,7 @@ const CENTER_ALLOWED_SOURCES = ["hand", "personal", "side-1", "side-2", "side-3"
 
 export default function CenterBoard({ scales, dealer, onDrop }: Readonly<Props>) {
   const stacks = scales.map((s) => s?.cards ?? []);
-  const visibleIndices = ScaleManager.visibleScaleIndices(stacks);
+  const visibleIndices = ScaleManager.visibleScaleIndices(scales);
 
   // Face down: the preview only shows which deck each next card is from, nearest first.
   const [next, ...after] = dealer.preview;

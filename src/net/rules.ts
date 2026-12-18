@@ -15,12 +15,12 @@ export function isFaceUp(card: CardView): card is Card {
 }
 
 /**
- * Whether `card` may go on `scale` (null: an empty slot), as the server
- * decides it: an empty slot takes only an Ace; then each card must be one
- * higher than the scale's length; a King stands in for any value, but not
- * straight on another King.
+ * Whether `scale` (null: an empty slot) takes `card`, as the server's
+ * `Scale::accepts` decides it: an empty slot takes only an Ace; then each
+ * card must be one higher than the scale's length; a King stands in for any
+ * value, but not straight on another King; a full scale takes nothing.
  */
-export function canPlaceOnScale(scale: Scale | null, card: Card): boolean {
+export function scaleAccepts(scale: Scale | null, card: Card): boolean {
   if (!scale || scale.cards.length === 0) return card.value === ACE;
   if (scale.cards.length >= SCALE_LENGTH) return false;
   if (card.value === KING) return scale.cards[scale.cards.length - 1].value !== KING;

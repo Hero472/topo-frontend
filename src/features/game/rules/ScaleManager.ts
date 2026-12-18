@@ -1,97 +1,46 @@
-import type { Card } from "../../../net";
+import { ACE, MAX_SCALES, scaleAccepts, type Card, type Scale } from "../../../net";
 
-export class ScaleManager {
-  /**
-   * Walk the stack and determine the next expected value and suit.
-   * Returns null if the stack is internally invalid.
-   */
-  private static getNextExpected(stack: Card[]): number | null {
-    if (stack.length === 0) return null;
+/**
+ * The scales in the center, read the way the server's `ScaleManager`
+ * (topo/src/core/game/scale/scale_manager.rs) reads them. `scales` is
+ * `GameView.scales`: one slot per scale, null where none is open.
+ */
+export const ScaleManager = {
+  /** Whether `card` can go on scale `idx`: an open one that accepts it, or a free slot for an Ace. */
+  canPlaceOnScale(scales: readonly (Scale | null)[], idx: number, card: Card): boolean {
+    if (idx < 0 || idx >= MAX_SCALES) return false;
+    return scaleAccepts(scales[idx] ?? null, card);
+  },
 
-    let expectedValue = 1;
+  /** Whether `card` fits any scale, or opens one if it is an Ace. */
+  fitsAnywhere(scales: readonly (Scale | null)[], card: Card): boolean {
+    return Array.from({ length: MAX_SCALES }, (_, idx) => idx).some((idx) =>
+      ScaleManager.canPlaceOnScale(scales, idx, card),
+    );
+  },
 
-    for (const card of stack) {
-      if (card.value === 13) {
-        // King acts as a wildcard – advances the expected number
-        expectedValue++;
-        continue;
-      }
-      // Any suit is fine; we just check the value
-      if (card.value !== expectedValue) {
-        return null; // invalid stack order
-      }
-      expectedValue++;
-    }
+  /** Where the server opens a scale for an Ace that names none: the first free slot. */
+  openScale(scales: readonly (Scale | null)[], card: Card): number | null {
+    return card.value === ACE ? ScaleManager.firstFreeScale(scales) : null;
+  },
 
-    return expectedValue;
-  }
+  // Not in the server: what the table shows.
 
-  /** Check if a card can be placed on an existing non‑empty scale. */
-  static canPlaceOnScale(
-    stacks: Card[][],
-    scaleId: number,
-    card: Card
-  ): boolean {
-    const stack = stacks[scaleId];
-    if (!stack || stack.length === 0) return false;
+  firstFreeScale(scales: readonly (Scale | null)[]): number | null {
+    for (let idx = 0; idx < MAX_SCALES; idx++) if (!scales[idx]) return idx;
+    return null;
+  },
 
-    const nextValue = this.getNextExpected(stack);
-    if (nextValue === null) return false;
+  lastOccupiedScale(scales: readonly (Scale | null)[]): number {
+    return scales.reduce((last, scale, idx) => (scale ? idx : last), -1);
+  },
 
-    const top = stack[stack.length - 1];
-
-    // No two consecutive Kings
-    if (top.value === 13 && card.value === 13) return false;
-
-    // King can be played at any time (except consecutive, already checked)
-    if (card.value === 13) return true;
-
-    // Normal card – must match the next expected value
-    return card.value === nextValue;
-  }
-
-  /**
-   * Returns the index of the first empty stack if an Ace is played,
-   * otherwise null.
-   */
-  static openScale(stacks: Card[][], card: Card): number | null {
-    if (card.value !== 1) return null;
-    const freeIdx = stacks.findIndex((stack) => stack.length === 0);
-    return freeIdx === -1 ? null : freeIdx;
-  }
-
-  /** A scale is complete when all values 1‑12 have been placed (length == 12). */
-  static isScaleComplete(stack: Card[]): boolean {
-    return stack.length === 12;
-  }
-
-  // Non backend queries
-
-  static firstFreeScale(stacks: Card[][]): number | null {
-    const idx = stacks.findIndex(stack => stack.length === 0);
-    return idx === -1 ? null : idx;
-  }
-
-  static lastOccupiedScale(stacks: Card[][]): number {
-    return stacks.reduce((last, stack, index) => stack.length > 0 ? index : last, -1);
-  }
-
-  static visibleScaleIndices(stacks: Card[][]): number[] {
-    const indices: number[] = [];
-    const lastOccupied = this.lastOccupiedScale(stacks);
-
-    if (lastOccupied === -1)
-      return [0];
-
-    for (let i = 0; i <= lastOccupied; i++)
-      indices.push(i);
-
-    const firstFree = this.firstFreeScale(stacks);
-
-    if (firstFree !== null && !indices.includes(firstFree)) {
-      indices.push(firstFree);
-    }
-
-    return indices.sort((a, b) => a - b);
-  }
-}
+  /** Every slot up to the last open scale, plus the first free one, so there is always room for an Ace. */
+  visibleScaleIndices(scales: readonly (Scale | null)[]): number[] {
+    const shown = new Set<number>();
+    for (let idx = 0; idx <= ScaleManager.lastOccupiedScale(scales); idx++) shown.add(idx);
+    const free = ScaleManager.firstFreeScale(scales);
+    if (free !== null) shown.add(free);
+    return [...shown].sort((a, b) => a - b);
+  },
+};
