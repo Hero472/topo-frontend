@@ -1,14 +1,14 @@
 import React from "react";
-import CardView from "./CardView";
+import PlayingCard from "./PlayingCard";
 import { useDropTarget, type CardDropEvent } from "../drag/useDropTarget";
 import { useDrag } from "../drag/useDrag";
-import type { Card } from "../../../protocol/types";
+import { isFaceUp, type CardView } from "../../../net";
 import { cardKey } from "../cards/cardKey";
 import { useDragStore } from "../drag/useDragStore";
 import { cn } from "../../../shared/lib/cn";
 
 interface CardPileProps {
-  cards: Card[];
+  cards: CardView[];
   stackId: string;
   layout: "stack" | "hand";
   draggable?: boolean;
@@ -34,8 +34,8 @@ function random(seed: number) {
   return x - Math.floor(x);
 }
 
-function getScatter(index: number, card: Card, maxRotation: number, maxTranslate: number) {
-  const seed = index * 137 + card.value * 53 + card.suit.length * 17;
+function getScatter(index: number, card: CardView, maxRotation: number, maxTranslate: number) {
+  const seed = index * 137 + (isFaceUp(card) ? card.value * 53 + card.suit.length * 17 : card.deck.length * 31);
   return {
     rotation: (random(seed) * 2 - 1) * maxRotation,
     x: (random(seed + 1) * 2 - 1) * maxTranslate,
@@ -57,7 +57,7 @@ function DraggableCard({
   isScrollableHand,
   isBaseCard,
 }: Readonly<{
-  card: Card;
+  card: CardView;
   stackId: string;
   draggable: boolean;
   itemStyles: React.CSSProperties;
@@ -91,7 +91,7 @@ function DraggableCard({
       }}
       onPointerDown={drag.onPointerDown}
     >
-      <CardView card={card} small={small} resolution={resolution} showBack={showBack} />
+      <PlayingCard card={card} small={small} resolution={resolution} showBack={showBack} />
       
       {isTop && badge > 1 && !isScrollableHand && (
         <div className="absolute -top-1.5 -right-1.5 z-50 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-[9px] sm:text-[10px] font-bold text-white shadow-sm ring-2 ring-background-primary pointer-events-none">

@@ -1,10 +1,10 @@
 import { useCallback } from "react";
 import { useDragStore } from "./useDragStore";
-import type { Card } from "../../../protocol/types";
+import type { CardView } from "../../../net";
 import type { CardDropEvent } from "./useDropTarget";
 
 interface UseDragOptions {
-  card: Card;
+  card: CardView;
   stackId: string;
   enabled?: boolean;
   onDrop?: (event: CardDropEvent) => void;

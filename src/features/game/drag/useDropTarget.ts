@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useDragStore } from "./useDragStore";
-import type { Card } from "../../../protocol/types";
+import type { CardView } from "../../../net";
 
 export interface CardDropEvent {
-  card: Card;
+  card: CardView;
   sourceStackId: string;
   targetStackId: string;
 }

@@ -1,22 +1,22 @@
 import CardPile from "./CardPile";
-import type { Scale, DeckColor, Card } from "../../../protocol/types";
+import type { CardView, DealerView, Scale } from "../../../net";
 import type { CardDropEvent } from "../drag/useDropTarget";
 import { ScaleManager } from "../rules/ScaleManager";
 
 interface Props {
   scales: (Scale | null)[];
-  dealerCount: number;
-  dealerPreview: DeckColor[];
+  dealer: DealerView;
   onDrop: (event: CardDropEvent) => void;
 }
 
 const CENTER_ALLOWED_SOURCES = ["hand", "personal", "side-1", "side-2", "side-3", "side-4"];
 
-export default function CenterBoard({ scales, dealerCount, dealerPreview, onDrop }: Readonly<Props>) {
+export default function CenterBoard({ scales, dealer, onDrop }: Readonly<Props>) {
   const stacks = scales.map((s) => s?.cards ?? []);
   const visibleIndices = ScaleManager.visibleScaleIndices(stacks);
 
-  const dealerCards: Card[] = [...dealerPreview].reverse().map((deck) => ({ suit: "spades", value: 0, deck }));
+  // Face down: the preview only shows which deck each next card is from, nearest first.
+  const dealerCards: CardView[] = [...dealer.preview].reverse().map((deck) => ({ deck }));
 
   return (
     <section className="w-full h-full flex flex-col items-center justify-center p-1 sm:p-4 gap-1 sm:gap-4 min-h-0">
@@ -48,7 +48,7 @@ export default function CenterBoard({ scales, dealerCount, dealerPreview, onDrop
             stackId="draw"
             layout="stack"
             faceDown
-            count={dealerCount}
+            count={dealer.count}
             small
             draggable
             scatter

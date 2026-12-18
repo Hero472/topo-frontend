@@ -1,10 +1,11 @@
 import CardPile from "./CardPile";
-import type { Card, PlayerBoard as PlayerBoardType } from "../../../protocol/types";
+import type { BoardView } from "../../../net";
 import type { CardDropEvent } from "../drag/useDropTarget";
 import { cn } from "../../../shared/lib/cn";
+import { personalPileCards } from "./personalPileCards";
 
 interface Props {
-  board: PlayerBoardType;
+  board: BoardView;
   onDrop: (event: CardDropEvent) => void;
   isMyTurn: boolean;
   playerName?: string;
@@ -17,10 +18,7 @@ export default function PlayerBoard({
   playerName = "You",
 }: Readonly<Props>) {
 
-  const personalPreviewCards: Card[] = [
-    ...board.personal.colors.map((deck) => ({ suit: "spades" as const, value: 0, deck })),
-    ...(board.personal.top ? [board.personal.top] : []),
-  ];
+  const personalPreviewCards = personalPileCards(board);
 
   return (
     <section 
