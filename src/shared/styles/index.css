@@ -1,58 +1,76 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. This is the only place colours and sizes are named.
+ * Design tokens: the "Felt table" look. This is the only place colours and
+ * sizes are named.
  *
  * Every value in @theme becomes both a CSS variable and a Tailwind utility:
  *   --color-brand-primary  ->  bg-brand-primary, text-brand-primary, ...
  *   --spacing-touch        ->  h-touch, min-w-touch, p-touch, ...
- *   --aspect-card          ->  aspect-card
+ *   --font-display         ->  font-display
  *
- * The light theme is the default. `.dark` on <html> switches the colour
- * tokens below; the utilities don't change.
+ * Surfaces from back to front: wood (the app frame) -> felt (the table)
+ * -> felt panels -> cream playing cards.
  */
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  /* Surfaces */
-  --color-background-primary: #f7f5f0;
-  --color-background-secondary: #ffffff;
-  --color-background-tertiary: #f0eeeb;
-  --color-background-hover: #e8e5e0;
-  --color-background-inverse: #1a181e;
+  /* Felt: the playing surface */
+  --color-background-primary: #0e3b2c;
+  --color-background-secondary: #0b3326; /* panels on the felt */
+  --color-background-tertiary: #134836; /* quiet buttons, chips */
+  --color-background-hover: #1a5340;
+  --color-background-sunken: #0a2f23; /* text fields */
+  --color-background-inverse: #f3ebd8;
 
-  /* Text */
-  --color-foreground-primary: #1a181e;
-  --color-foreground-secondary: #2d2a32;
-  --color-foreground-tertiary: #6b6375;
-  --color-foreground-quaternary: #9d97a4;
-  --color-foreground-inverse: #ffffff;
+  /* Text on felt */
+  --color-foreground-primary: #f3ebd8;
+  --color-foreground-secondary: #e3d9c4;
+  --color-foreground-tertiary: #a9c9b8;
+  --color-foreground-quaternary: #7fa392;
+  --color-foreground-inverse: #2a1a0c;
 
-  /* Lines */
-  --color-border-primary: #e5e2dc;
-  --color-border-secondary: #d1cdc5;
+  /* Lines on felt */
+  --color-border-primary: #1d5a43;
+  --color-border-secondary: #2e6b52;
 
-  /* Accent */
-  --color-brand-primary: #8b5cf6;
-  --color-brand-secondary: #7c3aed;
-  --color-brand-tertiary: #f3e8ff;
+  /* Brass: the one accent */
+  --color-brand-primary: #d9b45f;
+  --color-brand-secondary: #e2c27a; /* hover, and brass text on dark */
+  --color-brand-tertiary: rgb(217 180 95 / 0.15);
+  --color-brand-shade: #b38e3a; /* the pressed edge under brass buttons */
+
+  /* Wood: the frame around the table (sidebar, tabs, side panels) */
+  --color-wood-900: #24170e;
+  --color-wood-800: #2f1f13;
+  --color-wood-700: #3a2718; /* selected item */
+  --color-wood-line: #4a3322;
+  --color-wood-text: #cdb89a;
+  --color-wood-muted: #b49f80;
+
+  /* Playing cards */
+  --color-card-face: #f7f0e1;
+  --color-card-red: #9e2b25;
+  --color-card-black: #1b1b1b;
+  --color-card-back: #7a2e2a;
 
   /* Status */
-  --color-state-error: #dc2626;
-  --color-state-error-bg: #fef2f2;
-  --color-state-success: #4d7c46;
-  --color-state-success-bg: #f0fdf4;
-  --color-state-warning: #d97706;
-  --color-state-warning-bg: #fffbeb;
+  --color-state-error: #f0a49c;
+  --color-state-error-bg: rgb(224 97 79 / 0.16);
+  --color-state-success: #7fd1a6;
+  --color-state-success-bg: rgb(76 195 138 / 0.16);
+  --color-state-warning: #e2c27a;
+  --color-state-warning-bg: rgb(217 180 95 / 0.16);
 
   /* Type */
-  --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-sans: "Inter Variable", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
 
-  /* Elevation */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  /* Elevation: the felt is dark, so shadows are deep */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+  --shadow-md: 0 4px 10px -2px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 12px 28px -6px rgb(0 0 0 / 0.45);
+  --shadow-card: 0 6px 14px rgb(0 0 0 / 0.35);
+  --shadow-glow: 0 0 0 3px #d9b45f, 0 0 18px rgb(217 180 95 / 0.7);
 
   /* Sizes */
   --spacing-touch: 2.75rem; /* 44px: the smallest tap target */
@@ -72,40 +90,10 @@
 
 @layer base {
   :root {
-    color-scheme: light;
-
-    /* One card width for the whole app; Stage C scales it with the viewport. */
-    --card-width: 4.5rem;
-  }
-
-  .dark {
     color-scheme: dark;
 
-    --color-background-primary: #121110;
-    --color-background-secondary: #1c1b19;
-    --color-background-tertiary: #252320;
-    --color-background-hover: #2e2c29;
-    --color-background-inverse: #ffffff;
-
-    --color-foreground-primary: #ffffff;
-    --color-foreground-secondary: #f2f0eb;
-    --color-foreground-tertiary: #a8a29e;
-    --color-foreground-quaternary: #736e67;
-    --color-foreground-inverse: #121110;
-
-    --color-border-primary: #2e2c29;
-    --color-border-secondary: #45413b;
-
-    --color-brand-primary: #c084fc;
-    --color-brand-secondary: #d8b4fe;
-    --color-brand-tertiary: rgb(192 132 252 / 0.15);
-
-    --color-state-error: #f87171;
-    --color-state-error-bg: rgb(248 113 113 / 0.15);
-    --color-state-success: #86efac;
-    --color-state-success-bg: rgb(134 239 172 / 0.15);
-    --color-state-warning: #fbbf24;
-    --color-state-warning-bg: rgb(251 191 36 / 0.15);
+    /* One card width for the whole app; the board scales it with the viewport. */
+    --card-width: 4.5rem;
   }
 
   html {
@@ -119,7 +107,13 @@
   }
 
   body {
-    @apply bg-background-primary text-foreground-secondary font-sans antialiased transition-colors duration-300;
+    @apply bg-background-primary text-foreground-secondary font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-foreground-primary;
   }
 
   ::-webkit-scrollbar {

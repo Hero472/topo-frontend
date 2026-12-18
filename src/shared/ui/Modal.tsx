@@ -44,7 +44,7 @@ export function Modal({ open, onClose, title, children, footer, className }: Rea
       }}
       className={cn(
         "m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg flex-col overflow-hidden p-0 open:flex",
-        "rounded-xl border border-border-primary bg-background-secondary text-foreground-secondary shadow-lg",
+        "rounded-2xl border border-border-primary bg-background-secondary text-foreground-secondary shadow-lg",
         "backdrop:bg-black/50 backdrop:backdrop-blur-sm",
         "open:animate-dialog-in motion-reduce:open:animate-none",
         // Phones: a sheet pinned to the bottom edge.
@@ -53,7 +53,7 @@ export function Modal({ open, onClose, title, children, footer, className }: Rea
       )}
     >
       <header className="flex items-center justify-between gap-2 border-b border-border-primary py-2 pr-2 pl-5">
-        <h2 id={titleId} className="py-2 text-lg font-semibold text-foreground-primary">
+        <h2 id={titleId} className="py-2 font-display text-2xl text-foreground-primary">
           {title}
         </h2>
         {onClose && <IconButton aria-label="Close" icon={<CloseIcon />} onClick={onClose} />}
@@ -62,7 +62,7 @@ export function Modal({ open, onClose, title, children, footer, className }: Rea
       <div className="flex-1 overflow-y-auto px-5 py-4 leading-relaxed">{children}</div>
 
       {footer && (
-        <footer className="flex flex-col-reverse gap-2 border-t border-border-primary bg-background-tertiary/50 px-5 py-4 sm:flex-row sm:justify-end">
+        <footer className="flex flex-col-reverse gap-2 border-t border-border-primary px-5 py-4 sm:flex-row sm:justify-end">
           {footer}
         </footer>
       )}

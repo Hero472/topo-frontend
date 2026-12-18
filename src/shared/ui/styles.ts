@@ -6,7 +6,7 @@ export const focusRing =
 
 /** The look of every text field and select. */
 export const fieldBase = [
-  "w-full h-touch rounded-md border border-border-primary bg-background-secondary px-3",
+  "w-full h-touch rounded-xl border border-border-secondary bg-background-sunken px-4",
   "text-base text-foreground-primary placeholder:text-foreground-quaternary",
   "transition-colors duration-200 ease-standard",
   "hover:border-border-secondary",

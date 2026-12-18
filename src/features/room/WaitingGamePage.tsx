@@ -196,7 +196,7 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
             
             {/* ✅ NEW: QR Code Display */}
             <div className="flex flex-col items-center justify-center p-4 bg-background-tertiary rounded-lg border border-border-primary">
-              <div className="bg-white p-3 rounded-md shadow-sm">
+              <div className="rounded-xl bg-card-face p-3 shadow-card">
                 {qrDataUrl ? (
                   <img 
                     src={qrDataUrl} 
@@ -274,7 +274,7 @@ export default function WaitingGamePage({ socket }: Readonly<{ socket: GameSocke
           <p className="text-xs font-mono text-foreground-quaternary">
             {t("waiting.gameId")}: <span className="text-foreground-tertiary">{gameId}</span>
           </p>
-          <Button variant="ghost" onClick={handleLeave} className="text-state-error enabled:hover:text-state-error">
+          <Button variant="danger" onClick={handleLeave}>
             {t("waiting.leaveGame") || "Leave Game"}
           </Button>
         </CardFooter>

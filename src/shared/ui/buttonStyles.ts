@@ -6,20 +6,24 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const base = [
   "relative inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 shrink-0",
-  "rounded-md border text-center font-semibold leading-tight select-none",
+  "rounded-xl border text-center font-semibold leading-tight select-none",
   "transition-[background-color,border-color,color,box-shadow] duration-200 ease-standard",
   "disabled:cursor-not-allowed disabled:opacity-50",
   focusRing,
 ].join(" ");
 
 const variants: Record<ButtonVariant, string> = {
+  // Brass, with a darker bottom edge so it reads as a physical button.
   primary:
-    "border-brand-primary bg-brand-primary text-foreground-inverse shadow-sm enabled:hover:border-brand-secondary enabled:hover:bg-brand-secondary",
+    "border-transparent bg-brand-primary text-foreground-inverse font-bold shadow-[inset_0_-3px_0_var(--color-brand-shade)] enabled:hover:bg-brand-secondary enabled:active:shadow-none enabled:active:translate-y-px",
+  // A brass outline: the second choice next to a primary.
   secondary:
-    "border-border-primary bg-background-secondary text-foreground-primary enabled:hover:border-border-secondary enabled:hover:bg-background-tertiary",
+    "border-brand-primary bg-transparent text-brand-secondary enabled:hover:bg-brand-tertiary",
+  // Quiet felt: everything else.
   ghost:
-    "border-transparent bg-transparent text-foreground-secondary enabled:hover:bg-background-tertiary enabled:hover:text-foreground-primary",
-  danger: "border-state-error bg-state-error text-foreground-inverse shadow-sm enabled:hover:opacity-90",
+    "border-transparent bg-background-tertiary text-foreground-secondary enabled:hover:bg-background-hover enabled:hover:text-foreground-primary",
+  danger:
+    "border-state-error/60 bg-transparent text-state-error enabled:hover:bg-state-error-bg",
 };
 
 // sm stays 36px with a mouse but grows to the 44px tap target on touch screens.
@@ -38,7 +42,7 @@ export interface ButtonStyleOptions {
 
 /** The button classes, also for links that should look like a button. */
 export function buttonClasses({
-  variant = "secondary",
+  variant = "ghost",
   size = "md",
   fullWidth = false,
   className,
