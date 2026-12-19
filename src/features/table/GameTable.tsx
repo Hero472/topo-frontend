@@ -6,6 +6,7 @@ import { BoardSide } from "../game/board/BoardSide";
 import CenterBoard from "../game/board/CenterBoard";
 import { StackSheet } from "../game/board/StackSheet";
 import { PlayerBar } from "../game/board/PlayerBar";
+import { FeedbackToggles } from "../game/feedback/FeedbackToggles";
 import { usePlay } from "../game/play/PlayContext";
 
 /** The pile shown in full: a seat's side stack, or a scale. Both count from 0. */
@@ -83,9 +84,13 @@ export function GameTable({ game, seats, you, msLeft, turnMs, leaving = false, o
         )}
         {bar(bottom)}
         {onLeave && (
-          <Button variant="ghost" size="sm" className="self-center" loading={leaving} onClick={onLeave}>
-            {t("table.game.leave")}
-          </Button>
+          // Phones keep the right corner free for the chat button.
+          <div className="grid grid-cols-3 items-center">
+            <FeedbackToggles />
+            <Button variant="ghost" size="sm" className="justify-self-center" loading={leaving} onClick={onLeave}>
+              {t("table.game.leave")}
+            </Button>
+          </div>
         )}
       </div>
       <StackSheet pile={openedPile()} onClose={() => setOpened(null)} />

@@ -1,5 +1,6 @@
-import type { MouseEvent } from "react";
+import { useEffect, type MouseEvent } from "react";
 import { cn } from "../../../shared/lib/cn";
+import { feedback } from "../feedback/feedback";
 import { useDropTarget } from "../drag/useDropTarget";
 import { usePlay, type Hint } from "../play/PlayContext";
 
@@ -21,6 +22,11 @@ export function usePileTarget(stackId: string, onOpen?: () => void) {
   const { ref, dragOver } = useDropTarget(stackId);
   const hint = play.hint(stackId);
 
+  const over = dragOver && hint !== null;
+  useEffect(() => {
+    if (over) feedback("hover");
+  }, [over]);
+
   return {
     ref,
     hint,
@@ -28,7 +34,7 @@ export function usePileTarget(stackId: string, onOpen?: () => void) {
       "rounded-[7%/5%] ring-offset-2 ring-offset-background-primary transition-shadow",
       onOpen && "cursor-zoom-in",
       hint && cn("cursor-pointer", glow[hint]),
-      hint && dragOver && "ring-4 ring-brand-primary",
+      over && "ring-4 ring-brand-primary",
     ),
     onClick: (e: MouseEvent) => {
       // The table behind clears the picked card; a pile decides for itself.

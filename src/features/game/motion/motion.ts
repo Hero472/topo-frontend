@@ -63,3 +63,10 @@ export function returnDragged(): void {
   endDrag();
   if (card && from && to) fly({ card, from, to, flip: false, delay: 0, duration: RETURN_MS }, home);
 }
+
+/** A small "no": the card shakes in place. */
+export function shake(element: HTMLElement): void {
+  if (reducedMotion()) return;
+  const steps = [0, -5, 5, -4, 3, 0].map((x) => ({ transform: `translateX(${x}px)` }));
+  element.animate(steps, { duration: 260 });
+}

@@ -3,7 +3,8 @@ import { boardOf, RequestError, turnStep, useRoomActions, type Action, type InRo
 import { t, type TranslationKeys } from "../../../shared/i18n";
 import { useDragStore } from "../drag/useDragStore";
 import type { CardDropEvent } from "../drag/useDropTarget";
-import { returnDragged } from "../motion/motion";
+import { feedback } from "../feedback/feedback";
+import { boxOf, flash, pileElement, returnDragged } from "../motion/motion";
 import { findMove, legalMoves, type Move } from "../rules/moves";
 import { DRAW_PILE, sourceOf, targetId, targetOf } from "./stackIds";
 import type { Hint, Play } from "./PlayContext";
@@ -81,6 +82,7 @@ export function useTablePlay(state: InRoom): { play: Play; error: string | null 
         .play(action)
         .catch((err: unknown) => {
           const key = err instanceof RequestError ? errorKeys[err.code] : undefined;
+          feedback("refused");
           setError(t(key ?? "table.play.rejected"));
         })
         .finally(() => {
@@ -121,11 +123,19 @@ export function useTablePlay(state: InRoom): { play: Play; error: string | null 
         }
         if (index !== null && movesFrom(stackId, index).length > 0) {
           const same = selected?.stackId === stackId && selected.index === index;
+          feedback("pick");
           setSelected(same ? null : { stackId, index });
           return true;
         }
         setSelected(null);
         return targets.size > 0; // it put the picked card back
+      },
+      nudge: (stackId) => {
+        // With a card picked, a tap elsewhere only puts it back.
+        if (!board || targets.size > 0 || (stackId !== "hand" && stackId !== "personal")) return false;
+        feedback("refused");
+        if (step === "draw") flash(boxOf(pileElement(DRAW_PILE)), true);
+        return true;
       },
       drop: (event: CardDropEvent) => {
         const source = sourceOf(event.sourceStackId, event.sourceIndex);

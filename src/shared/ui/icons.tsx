@@ -124,3 +124,27 @@ export const SendIcon = (p: IconProps) => (
     <path d="M22 2 11 13" />
   </Icon>
 );
+
+export const SoundIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+  </Icon>
+);
+
+export const SoundOffIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M11 5 6 9H3v6h3l5 4zM16 9.5l5 5M21 9.5l-5 5" />
+  </Icon>
+);
+
+export const VibrateIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M9 4h6a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM4.5 8v8M1.5 10v4M19.5 8v8M22.5 10v4" />
+  </Icon>
+);
+
+export const VibrateOffIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M9 4h6a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM3 3l18 18" />
+  </Icon>
+);

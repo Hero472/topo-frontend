@@ -218,6 +218,10 @@
       "laugh": "Jaja",
       "thinking": "Pensando…",
       "oops": "¡Ups!"
+    },
+    "feedback": {
+      "sound": "Sonido",
+      "vibration": "Vibración"
     }
   },
   "invite": {

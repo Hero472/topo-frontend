@@ -1,8 +1,10 @@
+import type { MouseEvent } from "react";
 import type { CardSize } from "../cards/cardWidth";
 import type { CardView } from "../../../net";
 import { cn } from "../../../shared/lib/cn";
 import PlayingCard from "../board/PlayingCard";
 import { useDrag } from "../drag/useDrag";
+import { shake } from "../motion/motion";
 import { useDragStore } from "../drag/useDragStore";
 import { usePlay } from "../play/PlayContext";
 
@@ -35,6 +37,12 @@ export function PileCard({ card, stackId, index, pickable = false, size, classNa
   const dragging = useDragStore((s) => (s.dragging || s.held) && s.sourceStackId === stackId && s.sourceIndex === index);
   const picked = !dragging && play.isPicked(stackId, index);
 
+  const refuse = (e: MouseEvent<HTMLElement>) => {
+    if (play.nudge(stackId)) shake(e.currentTarget);
+  };
+  // The tap was handled on pointer up; keep the pile and the table from handling it again.
+  const onClick = canPick ? (e: MouseEvent) => e.stopPropagation() : pickable ? refuse : undefined;
+
   return (
     <div
       data-card={index}
@@ -46,8 +54,7 @@ export function PileCard({ card, stackId, index, pickable = false, size, classNa
       )}
       style={{ opacity: dragging ? 0.35 : 1 }}
       onPointerDown={canPick ? drag.onPointerDown : undefined}
-      // The tap was handled on pointer up; keep the pile and the table from handling it again.
-      onClick={canPick ? (e) => e.stopPropagation() : undefined}
+      onClick={onClick}
     >
       <PlayingCard card={card} size={size} />
     </div>

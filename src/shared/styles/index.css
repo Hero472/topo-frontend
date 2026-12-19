@@ -84,6 +84,14 @@
   --animate-flash: flash 700ms ease-out both;
   --animate-burst: burst 900ms ease-out both;
 
+  --animate-your-turn: your-turn 700ms ease-in-out 750ms 2;
+
+  /* Your name lights up when your turn comes. */
+  @keyframes your-turn {
+    50% {
+      box-shadow: 0 0 0 3px var(--color-brand-primary), 0 0 24px 4px rgb(217 180 95 / 0.7);
+    }
+  }
   /* A card picked up off the table. */
   @keyframes lift {
     from {
