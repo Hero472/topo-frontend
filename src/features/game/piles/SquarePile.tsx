@@ -3,10 +3,9 @@ import type { CardView, DeckColor } from "../../../net";
 import { cn } from "../../../shared/lib/cn";
 import PlayingCard from "../board/PlayingCard";
 import { cardWidth } from "../cards/cardWidth";
-import { useDropTarget, type CardDropEvent } from "../drag/useDropTarget";
 import { PileCard } from "./PileCard";
-import { dropRing } from "./dropRing";
-import { CountBadge, EmptySlot } from "./parts";
+import { CountBadge, EmptySlot, HintLabel } from "./parts";
+import { usePileTarget } from "./usePileTarget";
 
 /** Cards drawn under the top one: enough to look like a pile, few enough to stay light. */
 const MAX_UNDER = 3;
@@ -19,29 +18,18 @@ interface Props {
   count: number;
   stackId: string;
   emptyLabel: string;
-  draggable?: boolean;
-  onCardDrop?: (event: CardDropEvent) => void;
-  allowedSourceIds?: string[];
+  /** The top card can be picked up (the personal pile's can; the draw pile is only tapped). */
+  pickable?: boolean;
   size?: CardSize;
 }
 
 /** A squared pile, as the personal pile and the draw pile: only the top card shows. */
-export function SquarePile({
-  top,
-  under,
-  count,
-  stackId,
-  emptyLabel,
-  draggable = false,
-  onCardDrop,
-  allowedSourceIds,
-  size,
-}: Readonly<Props>) {
-  const { ref, dragOver } = useDropTarget({ stackId, allowedSourceIds });
+export function SquarePile({ top, under, count, stackId, emptyLabel, pickable = false, size }: Readonly<Props>) {
+  const { ref, hint, className, onClick } = usePileTarget(stackId);
   const edges = under.slice(0, MAX_UNDER);
 
   return (
-    <div ref={ref} className={cn(cardWidth(size), "relative rounded-[7%/5%] transition-shadow", dropRing(dragOver))}>
+    <div ref={ref} onClick={onClick} className={cn(cardWidth(size), "relative", className)}>
       {top === null ? (
         <EmptySlot label={emptyLabel} size={size} />
       ) : (
@@ -58,10 +46,11 @@ export function SquarePile({
               </div>
             ))
             .reverse()}
-          <PileCard card={top} stackId={stackId} draggable={draggable} onCardDrop={onCardDrop} size={size} className="relative" />
+          <PileCard card={top} stackId={stackId} index={count - 1} pickable={pickable} size={size} className="relative" />
           {count > 1 && <CountBadge count={count} />}
         </>
       )}
+      <HintLabel hint={hint} />
     </div>
   );
 }

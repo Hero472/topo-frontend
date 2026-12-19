@@ -89,7 +89,7 @@ export default function DebugPage() {
         <SquarePile top={{ deck: "blue" }} under={["red", "blue"]} count={68} stackId="d-draw" emptyLabel="" size="sm" />
         <SquarePile top={null} under={[]} count={0} stackId="d-none" emptyLabel="Draw" size="sm" />
       </section>
-      <HandFan cards={run("hearts", "red", 6).reverse()} stackId="d-hand" emptyLabel="" size="sm" draggable />
+      <HandFan cards={run("hearts", "red", 6).reverse()} stackId="d-hand" emptyLabel="" size="sm" />
       <HandFan cards={[{ deck: "blue" }, { deck: "red" }, { deck: "blue" }, { deck: "black" }, { deck: "white" }]} stackId="d-opp" emptyLabel="" size="sm" />
       <GameTable game={game} seats={seats} you={0} msLeft={23_400} turnMs={30_000} />
     </main>

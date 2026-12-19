@@ -5,6 +5,8 @@ import type { CardView } from "../../../net";
 export interface CardDropEvent {
   card: CardView;
   sourceStackId: string;
+  /** Where the card sat in its pile. */
+  sourceIndex: number;
   targetStackId: string;
 }
 

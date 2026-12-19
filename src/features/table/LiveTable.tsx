@@ -1,5 +1,9 @@
 import { msUntil, type InRoom } from "../../net";
 import { t } from "../../shared/i18n";
+import { Alert } from "../../shared/ui";
+import DragOverlay from "../game/drag/DragOverlay";
+import { PlayContext } from "../game/play/PlayContext";
+import { useTablePlay } from "../game/play/useTablePlay";
 import { GameTable } from "./GameTable";
 import { useNow } from "./useNow";
 
@@ -9,9 +13,10 @@ interface Props {
   onLeave: () => void;
 }
 
-/** The game table fed from the room: the live game, the seats and the turn clock. */
+/** The game table fed from the room: the live game, the seats, the turn clock and your moves. */
 export function LiveTable({ state, leaving, onLeave }: Readonly<Props>) {
   const now = useNow(true);
+  const { play, error } = useTablePlay(state);
   const { room, you } = state;
   if (room.phase !== "playing") return null;
 
@@ -21,14 +26,24 @@ export function LiveTable({ state, leaving, onLeave }: Readonly<Props>) {
   };
 
   return (
-    <GameTable
-      game={room.game}
-      seats={room.seats}
-      you={you.seat}
-      msLeft={msUntil(state, room.game.turn.ends_at, now)}
-      turnMs={room.settings.turn_seconds * 1000}
-      leaving={leaving}
-      onLeave={leave}
-    />
+    <PlayContext.Provider value={play}>
+      <GameTable
+        game={room.game}
+        seats={room.seats}
+        you={you.seat}
+        msLeft={msUntil(state, room.game.turn.ends_at, now)}
+        turnMs={room.settings.turn_seconds * 1000}
+        leaving={leaving}
+        onLeave={leave}
+      />
+      <DragOverlay />
+      {error && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-28 z-50 flex justify-center px-4">
+          <Alert tone="error" className="bg-background-secondary shadow-lg">
+            {error}
+          </Alert>
+        </div>
+      )}
+    </PlayContext.Provider>
   );
 }

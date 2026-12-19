@@ -163,6 +163,12 @@
       "playing": "Jogando",
       "leave": "Sair",
       "leaveConfirm": "Sair da partida? Seu adversário vence."
+    },
+    "play": {
+      "rejected": "Essa jogada não é permitida",
+      "notYourTurn": "Não é sua vez",
+      "tooFast": "Mais devagar",
+      "offline": "Conexão perdida. Tente de novo."
     }
   },
   "invite": {
@@ -204,6 +210,10 @@
     "personal": "Monte",
     "draw": "Comprar",
     "noCards": "Sem cartas",
-    "discard": "Descarte"
+    "discard": "Descarte",
+    "endsTurn": "Encerra a vez",
+    "wins": "Você vence!",
+    "endsTurnNote": "Uma pilha lateral encerra sua vez",
+    "winsNote": "Coloque numa pilha lateral para vencer!"
   }
 }

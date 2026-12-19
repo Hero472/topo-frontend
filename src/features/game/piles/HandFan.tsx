@@ -2,17 +2,13 @@ import type { CardView } from "../../../net";
 import { cn } from "../../../shared/lib/cn";
 import type { CardSize } from "../cards/cardWidth";
 import { cardKey } from "../cards/cardKey";
-import { useDropTarget, type CardDropEvent } from "../drag/useDropTarget";
+import { usePlay } from "../play/PlayContext";
 import { PileCard } from "./PileCard";
-import { dropRing } from "./dropRing";
 
 interface Props {
   cards: CardView[];
   stackId: string;
   emptyLabel: string;
-  draggable?: boolean;
-  onCardDrop?: (event: CardDropEvent) => void;
-  allowedSourceIds?: string[];
   size?: CardSize;
 }
 
@@ -29,20 +25,17 @@ const height: Record<CardSize, string> = {
   md: "h-[90px] sm:h-[112px] md:h-[134px] lg:h-[157px]",
 };
 
-/** A hand, held as a fan: cards overlap side by side, each one's corner showing. */
+/** A hand, held as a fan: cards overlap side by side, each one's corner showing. Any card can be picked up. */
 export function HandFan({
   cards,
   stackId,
   emptyLabel,
-  draggable = false,
-  onCardDrop,
-  allowedSourceIds,
   size = "md",
 }: Readonly<Props>) {
-  const { ref, dragOver } = useDropTarget({ stackId, allowedSourceIds });
+  const play = usePlay();
 
   return (
-    <div ref={ref} className={cn("flex justify-center rounded-lg px-1 pt-2 transition-shadow", dropRing(dragOver))}>
+    <div className="flex justify-center px-1 pt-2">
       {cards.length === 0 && (
         <div className={cn(height[size], "flex items-center text-xs font-medium text-foreground-quaternary")}>
           {emptyLabel}
@@ -54,10 +47,10 @@ export function HandFan({
           className={cn(
             "transition-transform duration-150",
             i < cards.length - 1 && slot[size],
-            draggable && "hover:-translate-y-2",
+            play.canPick(stackId, i) && "hover:-translate-y-1",
           )}
         >
-          <PileCard card={card} stackId={stackId} draggable={draggable} onCardDrop={onCardDrop} size={size} />
+          <PileCard card={card} stackId={stackId} index={i} pickable size={size} />
         </div>
       ))}
     </div>

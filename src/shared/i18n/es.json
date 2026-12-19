@@ -163,6 +163,12 @@
       "playing": "Jugando",
       "leave": "Salir",
       "leaveConfirm": "¿Salir de la partida? La gana tu rival."
+    },
+    "play": {
+      "rejected": "Esa jugada no está permitida",
+      "notYourTurn": "No es tu turno",
+      "tooFast": "Más despacio",
+      "offline": "Se perdió la conexión. Inténtalo de nuevo."
     }
   },
   "invite": {
@@ -204,6 +210,10 @@
     "personal": "Mazo",
     "draw": "Robar",
     "noCards": "Sin cartas",
-    "discard": "Descarte"
+    "discard": "Descarte",
+    "endsTurn": "Termina el turno",
+    "wins": "¡Ganas!",
+    "endsTurnNote": "Una pila lateral termina tu turno",
+    "winsNote": "¡Ponla en una pila lateral para ganar!"
   }
 }

@@ -47,6 +47,7 @@ export function BoardSide({ board, idPrefix, size, handSize, handAbove = false, 
           count={board.personal.count}
           stackId={`${idPrefix}personal`}
           emptyLabel={t("board.personal")}
+          pickable
           size={size}
         />
       </div>
