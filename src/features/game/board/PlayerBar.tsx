@@ -23,6 +23,7 @@ export function PlayerBar({ name, you = false, connected = true, active, msLeft,
     <div
       className={cn(
         "relative flex w-full items-center gap-2 overflow-hidden rounded-xl px-2.5 py-1.5 transition-colors",
+        active && you && "animate-your-turn motion-reduce:animate-none",
         active ? "bg-brand-tertiary ring-1 ring-brand-primary/60" : "bg-background-secondary/60",
       )}
     >

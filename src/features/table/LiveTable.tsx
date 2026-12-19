@@ -2,6 +2,7 @@ import { msUntil, type InRoom } from "../../net";
 import { t } from "../../shared/i18n";
 import { Alert } from "../../shared/ui";
 import DragOverlay from "../game/drag/DragOverlay";
+import { useGameFeedback } from "../game/feedback/useGameFeedback";
 import { MotionLayer } from "../game/motion/MotionLayer";
 import { useCardMotion } from "../game/motion/useCardMotion";
 import { PlayContext } from "../game/play/PlayContext";
@@ -21,6 +22,9 @@ export function LiveTable({ state, leaving, onLeave }: Readonly<Props>) {
   const { play, error } = useTablePlay(state);
   const { room, you } = state;
   useCardMotion(you.seat);
+  const turn = room.phase === "playing" ? room.game.turn : null;
+  const msLeft = turn ? msUntil(state, turn.ends_at, now) : 0;
+  useGameFeedback(you.seat, turn !== null && turn.seat === you.seat, msLeft);
   if (room.phase !== "playing") return null;
 
   const leave = () => {
@@ -34,7 +38,7 @@ export function LiveTable({ state, leaving, onLeave }: Readonly<Props>) {
         game={room.game}
         seats={room.seats}
         you={you.seat}
-        msLeft={msUntil(state, room.game.turn.ends_at, now)}
+        msLeft={msLeft}
         turnMs={room.settings.turn_seconds * 1000}
         leaving={leaving}
         onLeave={leave}

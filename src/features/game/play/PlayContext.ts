@@ -18,6 +18,8 @@ export interface Play {
    * itself. False if it meant nothing to the game, so the pile may use it.
    */
   tap(stackId: string, index: number | null): boolean;
+  /** One of your cards that can't move was tapped. True if the tap deserves a "no"; it also points out the draw pile if that comes first. */
+  nudge(stackId: string): boolean;
   /** A card was let go over a pile. False if it can't go there. */
   drop(event: CardDropEvent): boolean;
 }
@@ -28,6 +30,7 @@ export const readOnlyPlay: Play = {
   hint: () => null,
   note: null,
   tap: () => false,
+  nudge: () => false,
   drop: () => false,
 };
 

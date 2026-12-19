@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { isFaceUp, useRoomEvent } from "../../../net";
+import { feedback } from "../feedback/feedback";
 import { pileOf } from "../play/stackIds";
 import { boxOf, cardElement, flash, fly, pileElement, takeHeld } from "./motion";
 
@@ -45,6 +46,7 @@ export function useCardMotion(you: number | null): void {
       const startAt = Math.max(now, lastStart.current + STAGGER_MS);
       lastStart.current = startAt;
       const hidden = from.zone === "dealer" || (from.zone === "hand" && !yours && from.seat !== near);
+      if (from.zone === "dealer") setTimeout(() => feedback("draw"), startAt - now);
       fly(
         {
           card,
@@ -53,8 +55,12 @@ export function useCardMotion(you: number | null): void {
           flip: hidden && isFaceUp(card),
           delay: startAt - now,
           duration: yours ? YOURS_MS : THEIRS_MS,
-          // Show where the opponent's card went, for a moment.
-          onLand: yours || to.zone === "hand" ? undefined : () => flash(boxOf(cardElement(target, null))),
+          onLand: () => {
+            if (to.zone === "hand") return;
+            feedback(yours ? "place" : "theirs");
+            // Show where the opponent's card went, for a moment.
+            if (!yours) flash(boxOf(cardElement(target, null)));
+          },
         },
         landing,
       );

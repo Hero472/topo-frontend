@@ -1,5 +1,7 @@
 import PlayingCard from "../game/board/PlayingCard";
 import type { Card, DeckColor, GameView, SeatView, Suit } from "../../net";
+import { feedback, unlockAudio } from "../game/feedback/feedback";
+import { moments } from "../game/feedback/sounds";
 import { GameTable } from "../table/GameTable";
 import { ResultScreen } from "../table/ResultScreen";
 import { Button } from "../../shared/ui";
@@ -75,6 +77,14 @@ export default function DebugPage() {
   return (
     <main className="flex w-full flex-col items-start gap-6 overflow-x-hidden">
       <Button variant="primary">button</Button>
+      {/* What each moment of the game sounds and feels like. */}
+      <section className="flex flex-wrap gap-2">
+        {moments.map((moment) => (
+          <Button key={moment} size="sm" onPointerUp={unlockAudio} onClick={() => feedback(moment)}>
+            {moment}
+          </Button>
+        ))}
+      </section>
       <div className="flex gap-3">
         <PlayingCard card={initialCards[0]} />
         <PlayingCard card={{ deck: "red" }} />

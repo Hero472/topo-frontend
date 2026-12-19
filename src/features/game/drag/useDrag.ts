@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import type { CardView } from "../../../net";
+import { feedback } from "../feedback/feedback";
 import { returnDragged } from "../motion/motion";
 import { useDragStore } from "./useDragStore";
 import type { CardDropEvent } from "./useDropTarget";
@@ -42,6 +43,7 @@ export function useDrag({ card, stackId, index, enabled = true, onDrop, onTap }:
         if (!dragging) {
           if (Math.hypot(ev.clientX - startX, ev.clientY - startY) < DRAG_THRESHOLD) return;
           dragging = true;
+          feedback("pick");
           store().startDrag(card, stackId, index, ev.clientX, ev.clientY - lift);
         }
         store().move(ev.clientX, ev.clientY - lift);
@@ -55,8 +57,13 @@ export function useDrag({ card, stackId, index, enabled = true, onDrop, onTap }:
         }
         const target = store().hoverStackId;
         const sent = target !== null && onDrop?.({ card, sourceStackId: stackId, sourceIndex: index, targetStackId: target });
-        if (sent) store().hold();
-        else returnDragged();
+        if (sent) {
+          store().hold();
+          return;
+        }
+        // Let go over nothing, it was only put back; over a pile, the pile said no.
+        if (target !== null) feedback("refused");
+        returnDragged();
       }
 
       function handleCancel() {

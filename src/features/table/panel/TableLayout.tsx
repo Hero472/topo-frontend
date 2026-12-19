@@ -4,6 +4,7 @@ import { t } from "../../../shared/i18n";
 import { cn } from "../../../shared/lib/cn";
 import { useMediaQuery } from "../../../shared/lib/useMediaQuery";
 import { ChatIcon, Modal } from "../../../shared/ui";
+import { useAudioUnlock } from "../../game/feedback/useGameFeedback";
 import { reactionEmoji } from "./reactions";
 import { SidePanel, UnreadMark, type PanelTab } from "./SidePanel";
 import { useTableFeed } from "./useTableFeed";
@@ -16,6 +17,7 @@ import { useTableFeed } from "./useTableFeed";
 export function TableLayout({ state, children }: Readonly<{ state: InRoom; children: ReactNode }>) {
   const { room, you } = state;
   const { log, shown } = useTableFeed();
+  useAudioUnlock();
   const wide = useMediaQuery("(min-width: 64rem)");
   const [tab, setTab] = useState<PanelTab>("chat");
   const [open, setOpen] = useState(false);
