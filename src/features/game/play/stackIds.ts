@@ -4,9 +4,10 @@ import type { Source, Target } from "../rules/moves";
 /**
  * Every pile on the table has an id; your own piles have no prefix, the
  * opponent's start with "opponent-". Side stacks and scales count from 1:
- * "hand", "personal", "side-1".."side-4", "center-1".."center-8", "draw".
+ * "hand", "personal", "side-1".."side-4", "center-1".."center-8", "draw", "discard".
  */
 export const DRAW_PILE = "draw";
+export const DISCARD_PILE = "discard";
 
 const numbered = (id: string, prefix: string): number | null => {
   if (!id.startsWith(prefix)) return null;

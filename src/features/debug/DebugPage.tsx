@@ -54,7 +54,7 @@ const game: GameView = {
     { scale_idx: 0, cards: [{ deck: "blue", suit: "spades", value: 1 }, { deck: "red", suit: "hearts", value: 2 }] },
     null, null, null, null, null, null, null,
   ],
-  dealer: { count: 68, preview: ["blue", "blue", "red"] },
+  dealer: { count: 68, preview: ["blue", "blue", "red"], discard: [] },
   turn: { seat: 0, number: 3, ends_at: 0 },
 };
 

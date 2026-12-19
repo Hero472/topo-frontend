@@ -114,6 +114,7 @@
             ],
             "dealer": {
               "count": 68,
+              "discard": [],
               "preview": [
                 "blue",
                 "blue",
@@ -422,6 +423,7 @@
           ],
           "dealer": {
             "count": 68,
+            "discard": [],
             "preview": [
               "blue",
               "blue",
@@ -587,6 +589,68 @@
       "event": {
         "dealer": {
           "count": 68,
+          "discard": [
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 1
+            },
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 2
+            },
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 3
+            },
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 4
+            },
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 5
+            },
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 6
+            },
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 7
+            },
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 8
+            },
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 9
+            },
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 10
+            },
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 11
+            },
+            {
+              "deck": "red",
+              "suit": "hearts",
+              "value": 12
+            }
+          ],
           "preview": [
             "blue",
             "blue",
@@ -733,6 +797,7 @@
             ],
             "dealer": {
               "count": 68,
+              "discard": [],
               "preview": [
                 "blue",
                 "blue",

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { boardOf, type GameView, type SeatView } from "../../net";
+import { boardOf, discardOf, type GameView, type SeatView } from "../../net";
 import { t } from "../../shared/i18n";
 import { Button, ClockIcon, TrophyIcon } from "../../shared/ui";
 import { BoardSide } from "../game/board/BoardSide";
@@ -10,8 +10,8 @@ import { FeedbackToggles } from "../game/feedback/FeedbackToggles";
 import { usePlay } from "../game/play/PlayContext";
 import { useFitTable } from "./useFitTable";
 
-/** The pile shown in full: a seat's side stack, or a scale. Both count from 0. */
-type Opened = { seat: number; stack: number } | { scale: number };
+/** The pile shown in full: a seat's side stack or a scale (both count from 0), or the discard. */
+type Opened = { seat: number; stack: number } | { scale: number } | "discard";
 
 interface Props {
   game: GameView;
@@ -29,7 +29,7 @@ interface Props {
 
 /**
  * The game as it lies on the table: the opponent across from you, the
- * scales and the draw pile between you, your side and your hand in front
+ * scales, the draw pile and the discard between you, your side and your hand in front
  * of you. A spectator sees seat 0 at the bottom. Moves come from the
  * play context around it; without one, nothing moves.
  */
@@ -46,6 +46,10 @@ export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, leavi
   // Read from the live game, so an open pile keeps up with it.
   const openedPile = () => {
     if (!opened) return null;
+    if (opened === "discard") {
+      const cards = discardOf(game.dealer);
+      return { title: `${t("board.discardTitle")} (${cards.length})`, cards };
+    }
     if ("scale" in opened) {
       return { title: `${t("board.scaleTitle")} ${opened.scale + 1}`, cards: game.scales[opened.scale]?.cards ?? [] };
     }
@@ -74,7 +78,7 @@ export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, leavi
         {far && <BoardSide board={far} idPrefix="opponent-" size="xs" handSize="xs" handAbove onOpenStack={(stack) => setOpened({ seat: top, stack })} />}
         {/* The middle takes the height to spare, and sits in the centre of it. */}
         <div className="my-1 flex flex-1 items-center border-y border-border-primary/50 py-2 sm:my-2 sm:py-4 beside:my-0 beside:py-3 flat:col-start-2 flat:row-span-3 flat:row-start-1 flat:border-0 flat:py-0">
-          <CenterBoard scales={game.scales} dealer={game.dealer} onOpenScale={(scale) => setOpened({ scale })} />
+          <CenterBoard scales={game.scales} dealer={game.dealer} onOpenScale={(scale) => setOpened({ scale })} onOpenDiscard={() => setOpened("discard")} />
         </div>
         {near && (
           <div className="relative">

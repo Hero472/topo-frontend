@@ -1,7 +1,6 @@
-import type { DealerView, Scale } from "../../../net";
+import { discardOf, type DealerView, type Scale } from "../../../net";
 import { t } from "../../../shared/i18n";
-import { ScalePile, SquarePile } from "../piles";
-import { EmptySlot } from "../piles/parts";
+import { DiscardPile, ScalePile, SquarePile } from "../piles";
 import { ScaleManager } from "../rules/ScaleManager";
 
 interface Props {
@@ -9,14 +8,16 @@ interface Props {
   dealer: DealerView;
   /** A scale (from 0) was tapped to see all its cards. */
   onOpenScale?: (index: number) => void;
+  /** The discard pile was tapped to see all its cards. */
+  onOpenDiscard?: () => void;
 }
 
 /**
  * The middle of the table: the scales, squared up, four to a row
  * on phones and all eight in one from desktop up; then the draw pile and
- * the discard pile, which the server doesn't send yet.
+ * the discard pile, where finished scales go.
  */
-export default function CenterBoard({ scales, dealer, onOpenScale }: Readonly<Props>) {
+export default function CenterBoard({ scales, dealer, onOpenScale, onOpenDiscard }: Readonly<Props>) {
   // Face down: the preview only shows which deck each next card is from, nearest first.
   const [next, ...after] = dealer.preview;
 
@@ -44,7 +45,7 @@ export default function CenterBoard({ scales, dealer, onOpenScale }: Readonly<Pr
           emptyLabel={t("board.draw")}
           size="sm"
         />
-        <EmptySlot label={t("board.discard")} size="sm" />
+        <DiscardPile cards={discardOf(dealer)} size="sm" onOpen={onOpenDiscard} />
       </div>
     </section>
   );

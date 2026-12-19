@@ -19,7 +19,7 @@ function game(...scales: (Scale | null)[]): GameView {
   return {
     boards: [],
     scales: Array.from({ length: 8 }, (_, idx) => scales[idx] ?? null),
-    dealer: { count: 40, preview: [] },
+    dealer: { count: 40, preview: [], discard: [] },
     turn: { seat: 0, number: 1, ends_at: 0 },
   } as unknown as GameView;
 }

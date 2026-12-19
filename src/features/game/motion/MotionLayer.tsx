@@ -20,11 +20,11 @@ export function MotionLayer() {
 function FlyingCard({ flight }: Readonly<{ flight: Flight }>) {
   const ref = useRef<HTMLDivElement>(null);
   const turn = useRef<HTMLDivElement>(null);
-  const { card, to, flip } = flight;
+  const { card, to, flip, under } = flight;
 
   // Before the first paint, so the card never shows at its end first.
   useLayoutEffect(() => {
-    const { from, to, flip, delay, duration, onLand, id } = flight;
+    const { from, to, flip, under, delay, duration, onLand, id } = flight;
     const dx = from.left + from.width / 2 - (to.left + to.width / 2);
     const dy = from.top + from.height / 2 - (to.top + to.height / 2);
     const scale = from.width / to.width;
@@ -40,6 +40,8 @@ function FlyingCard({ flight }: Readonly<{ flight: Flight }>) {
       timing,
     );
     const over = flip ? turn.current?.animate([{ transform: "rotateY(180deg)" }, { transform: "none" }], timing) : undefined;
+    // A pile waits for its top card, which is still flying to it.
+    const top = under ? turn.current?.animate([{ opacity: 0 }, { opacity: 0 }], { duration: delay }) : undefined;
     if (move) {
       move.onfinish = () => {
         useMotionStore.getState().remove(id);
@@ -49,12 +51,18 @@ function FlyingCard({ flight }: Readonly<{ flight: Flight }>) {
     return () => {
       move?.cancel();
       over?.cancel();
+      top?.cancel();
     };
   }, [flight]);
 
   const size = { width: to.width };
   return (
-    <div ref={ref} data-flying className="absolute perspective-distant" style={{ left: to.left, top: to.top, ...size }}>
+    <div ref={ref} data-flying className={`absolute perspective-distant ${under ? "-z-10" : ""}`} style={{ left: to.left, top: to.top, ...size }}>
+      {under?.map((below, i) => (
+        <div key={i} className="absolute inset-0" style={{ transform: `translate(${(under.length - 1 - i) * 2}px, ${(under.length - 1 - i) * 2}px)` }}>
+          <PlayingCard card={below} style={size} />
+        </div>
+      ))}
       <div ref={turn} className="relative transform-3d">
         <div className="backface-hidden">
           <PlayingCard card={card} style={size} />

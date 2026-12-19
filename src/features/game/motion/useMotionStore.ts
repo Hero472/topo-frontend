@@ -17,6 +17,8 @@ export interface Flight {
   to: Box;
   /** It leaves face down and turns over on the way. */
   flip: boolean;
+  /** The rest of a squared pile that moves as one, nearest last. `card`, its top, shows once it sets off. */
+  under?: CardView[];
   /** In ms. */
   delay: number;
   duration: number;
