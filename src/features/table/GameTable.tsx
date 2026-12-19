@@ -23,6 +23,8 @@ interface Props {
   turnMs: number;
   /** The table is the whole screen: close it up rather than scroll. */
   fit?: boolean;
+  /** The game has ended: an open pile closes, so the end is seen. */
+  over?: boolean;
   leaving?: boolean;
   onLeave?: () => void;
 }
@@ -33,7 +35,7 @@ interface Props {
  * of you. A spectator sees seat 0 at the bottom. Moves come from the
  * play context around it; without one, nothing moves.
  */
-export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, leaving = false, onLeave }: Readonly<Props>) {
+export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, over = false, leaving = false, onLeave }: Readonly<Props>) {
   const bottom = you ?? 0;
   const top = 1 - bottom;
   const near = boardOf(game, bottom);
@@ -103,7 +105,7 @@ export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, leavi
           </div>
         )}
       </div>
-      <StackSheet pile={openedPile()} onClose={() => setOpened(null)} />
+      <StackSheet pile={over ? null : openedPile()} onClose={() => setOpened(null)} />
     </>
   );
 }

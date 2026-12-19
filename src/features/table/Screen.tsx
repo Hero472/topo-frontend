@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "../../shared/lib/cn";
 import { Card, Page, Spinner } from "../../shared/ui";
 
 interface Props {
@@ -7,14 +8,16 @@ interface Props {
   /** A large icon over the title. */
   icon?: ReactNode;
   busy?: boolean;
+  /** It comes in softly. */
+  soft?: boolean;
   children: ReactNode;
 }
 
 /** A centred card with a title: every moment at the table without cards on it. */
-export function Screen({ title, subtitle, icon, busy = false, children }: Readonly<Props>) {
+export function Screen({ title, subtitle, icon, busy = false, soft = false, children }: Readonly<Props>) {
   return (
     <Page>
-      <Card padding="lg" className="gap-5">
+      <Card padding="lg" className={cn("gap-5", soft && "motion-safe:animate-dialog-in")}>
         <div className="flex flex-col items-center gap-2 text-center">
           {busy && (
             <span className="mb-2 text-3xl text-brand-primary">
