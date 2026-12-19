@@ -191,6 +191,33 @@
         "missed_turns": "Um jogador deixou passar 3 vezes seguidas.",
         "no_moves_left": "Ninguém tinha mais jogadas."
       }
+    },
+    "panel": {
+      "title": "Na mesa",
+      "chat": "Chat",
+      "log": "Jogadas",
+      "reactions": "Reações",
+      "unread": "não lidas",
+      "write": "Escreva uma mensagem",
+      "send": "Enviar",
+      "notSent": "Não foi enviada. Tente de novo.",
+      "noChat": "Ainda não há mensagens. Diga olá!",
+      "noLog": "As jogadas vão aparecer aqui.",
+      "started": "A partida começou",
+      "drew": "comprou cartas:",
+      "completed": "completa!",
+      "timeout": "ficou sem tempo",
+      "stuck": "não tinha jogadas"
+    },
+    "reaction": {
+      "hello": "Olá!",
+      "well_played": "Bem jogado",
+      "good_game": "Boa partida",
+      "thanks": "Obrigado",
+      "wow": "Uau!",
+      "laugh": "Haha",
+      "thinking": "Pensando…",
+      "oops": "Ops!"
     }
   },
   "invite": {
