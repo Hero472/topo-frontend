@@ -31,5 +31,5 @@
     "strictBindCallApply": true,
     "strict": true
   },
-  "include": ["src", "functions", "worker.ts"]
+  "include": ["src", "functions", "worker.ts", "worker.test.ts"]
 }
