@@ -32,11 +32,12 @@ export function PileCard({ card, stackId, index, pickable = false, size, classNa
     onDrop: play.drop,
     onTap: () => play.tap(stackId, index),
   });
-  const dragging = useDragStore((s) => s.dragging && s.sourceStackId === stackId && s.sourceIndex === index);
+  const dragging = useDragStore((s) => (s.dragging || s.held) && s.sourceStackId === stackId && s.sourceIndex === index);
   const picked = !dragging && play.isPicked(stackId, index);
 
   return (
     <div
+      data-card={index}
       className={cn(
         "rounded-[7%/5%] transition-transform duration-150",
         canPick && "cursor-grab touch-none active:cursor-grabbing",

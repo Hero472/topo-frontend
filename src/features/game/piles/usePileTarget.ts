@@ -18,7 +18,7 @@ const glow: Record<Hint, string> = {
  */
 export function usePileTarget(stackId: string, onOpen?: () => void) {
   const play = usePlay();
-  const { ref, dragOver } = useDropTarget({ stackId });
+  const { ref, dragOver } = useDropTarget(stackId);
   const hint = play.hint(stackId);
 
   return {

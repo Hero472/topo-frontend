@@ -35,7 +35,7 @@ export function HandFan({
   const play = usePlay();
 
   return (
-    <div className="flex justify-center px-1 pt-2">
+    <div data-pile={stackId} className="flex justify-center px-1 pt-2">
       {cards.length === 0 && (
         <div className={cn(height[size], "flex items-center text-xs font-medium text-foreground-quaternary")}>
           {emptyLabel}

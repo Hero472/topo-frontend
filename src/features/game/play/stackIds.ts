@@ -1,3 +1,4 @@
+import type { Zone } from "../../../net";
 import type { Source, Target } from "../rules/moves";
 
 /**
@@ -32,4 +33,12 @@ export function targetOf(stackId: string): Target | null {
 /** The id of the pile a target is. */
 export function targetId(target: Target): string {
   return target.to === "scale" ? `center-${target.index + 1}` : `side-${target.stack + 1}`;
+}
+
+/** The id of the pile a server zone is; `near` is the seat at the bottom of the screen. */
+export function pileOf(zone: Zone, near: number): string {
+  if (zone.zone === "dealer") return DRAW_PILE;
+  if (zone.zone === "scale") return `center-${zone.scale + 1}`;
+  const prefix = zone.seat === near ? "" : "opponent-";
+  return prefix + (zone.zone === "side" ? `side-${zone.stack + 1}` : zone.zone);
 }
