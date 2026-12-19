@@ -1,3 +1,4 @@
+import type { CardSize } from "../cards/cardWidth";
 import type { CardView } from "../../../net";
 import { cn } from "../../../shared/lib/cn";
 import { cardWidth } from "../cards/cardWidth";
@@ -16,7 +17,7 @@ interface Props {
   draggable?: boolean;
   onCardDrop?: (event: CardDropEvent) => void;
   allowedSourceIds?: string[];
-  small?: boolean;
+  size?: CardSize;
   /** How far the fan may reach below its first card before closing up, in % of a card's width. */
   spread?: number;
 }
@@ -32,7 +33,7 @@ export function StackFan({
   draggable = false,
   onCardDrop,
   allowedSourceIds,
-  small,
+  size,
   spread = 200,
 }: Readonly<Props>) {
   const { ref, dragOver } = useDropTarget({ stackId, allowedSourceIds });
@@ -40,13 +41,13 @@ export function StackFan({
 
   return (
     // The fan is a size container, so the gaps between cards scale with the card (cqw).
-    <div ref={ref} className={cn(cardWidth(small), "@container rounded-[7%/5%] transition-shadow", dropRing(dragOver))}>
-      {cards.length === 0 && <EmptySlot label={emptyLabel} small={small} />}
+    <div ref={ref} className={cn(cardWidth(size), "@container rounded-[7%/5%] transition-shadow", dropRing(dragOver))}>
+      {cards.length === 0 && <EmptySlot label={emptyLabel} size={size} />}
       {cards.map((card, i) => {
         const last = i === cards.length - 1;
         return (
           <div key={`${cardKey(card)}-${i}`} style={last ? undefined : { height: `${step}cqw` }}>
-            <PileCard card={card} stackId={stackId} draggable={draggable && last} onCardDrop={onCardDrop} small={small} />
+            <PileCard card={card} stackId={stackId} draggable={draggable && last} onCardDrop={onCardDrop} size={size} />
           </div>
         );
       })}

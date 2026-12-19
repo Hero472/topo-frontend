@@ -6,6 +6,7 @@ import DebugPage from "../features/debug/DebugPage";
 import TutorialPage from "../features/menu/TutorialPage";
 import ComingSoonPage from "../features/placeholder/ComingSoonPage";
 import AppShell from "./shell/AppShell";
+import GameShell from "./shell/GameShell";
 
 export const router = createBrowserRouter([
   {
@@ -14,7 +15,6 @@ export const router = createBrowserRouter([
     children: [
       { path: "/", element: <HomePage /> },
       { path: "/join", element: <Navigate to="/" replace /> },
-      { path: "/table/:code", element: <TablePage /> },
       { path: "/join/:code", element: <InvitePage /> },
       { path: "/learn", element: <TutorialPage /> },
       { path: "/tutorial", element: <Navigate to="/learn" replace /> },
@@ -25,5 +25,10 @@ export const router = createBrowserRouter([
       // Links from the old app: those games no longer exist.
       { path: "/game/*", element: <Navigate to="/" replace /> },
     ],
+  },
+  {
+    // A room, lobby and table: the whole screen on phones, the icon rail on desktop.
+    element: <GameShell />,
+    children: [{ path: "/table/:code", element: <TablePage /> }],
   },
 ]);

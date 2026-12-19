@@ -140,9 +140,7 @@
       "title": "Opponent found",
       "ready": "I am ready",
       "notReady": "Not ready yet",
-      "starting": "Starting in",
-      "started": "The game has started",
-      "tableSoon": "The new table is on its way. For now this is as far as it goes."
+      "starting": "Starting in"
     },
     "seat": {
       "you": "you",
@@ -159,6 +157,12 @@
       "otherTab": "This table is open in another tab.",
       "wrongVersion": "A new version of Topo is out. Reload the page.",
       "dropped": "The connection was lost."
+    },
+    "game": {
+      "yourTurn": "Your turn",
+      "playing": "Playing",
+      "leave": "Leave",
+      "leaveConfirm": "Leave the game? Your opponent wins it."
     }
   },
   "invite": {
@@ -199,6 +203,7 @@
     "scale": "A",
     "personal": "Pile",
     "draw": "Draw",
-    "noCards": "No cards"
+    "noCards": "No cards",
+    "discard": "Discard"
   }
 }

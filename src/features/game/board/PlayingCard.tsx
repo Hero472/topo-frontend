@@ -2,12 +2,12 @@ import { useId } from "react";
 import { isFaceUp, type Card, type CardView, type DeckColor } from "../../../net";
 import { CARD_HEIGHT, CARD_WIDTH, isUpsideDown, pipLayout } from "../cards/pipLayout";
 import { SuitShape } from "../cards/SuitShape";
-import { cardWidth } from "../cards/cardWidth";
+import { cardWidth, type CardSize } from "../cards/cardWidth";
 
 interface Props {
   /** A card face up, or only its deck when it is face down. */
   card: CardView;
-  small?: boolean;
+  size?: CardSize;
   showBack?: boolean;
   className?: string;
   style?: React.CSSProperties;
@@ -143,10 +143,10 @@ function Back({ deck }: Readonly<{ deck: DeckColor }>) {
  * A playing card, drawn in SVG: no images to download, sharp at every size.
  * The corners carry rank and suit large enough to read when cards overlap.
  */
-export default function PlayingCard({ card, small = false, showBack = false, className = "", style }: Readonly<Props>) {
+export default function PlayingCard({ card, size = "md", showBack = false, className = "", style }: Readonly<Props>) {
   const face = !showBack && isFaceUp(card) ? card : null;
 
-  const sizeClasses = cardWidth(small);
+  const sizeClasses = cardWidth(size);
 
   const label = face ? `${rankNames[face.value] ?? face.value} of ${face.suit}` : `Card back, ${card.deck} deck`;
 

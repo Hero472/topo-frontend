@@ -1,3 +1,4 @@
+import type { CardSize } from "../cards/cardWidth";
 import type { CardView } from "../../../net";
 import { cn } from "../../../shared/lib/cn";
 import PlayingCard from "../board/PlayingCard";
@@ -11,12 +12,12 @@ interface Props {
   stackId: string;
   draggable?: boolean;
   onCardDrop?: (event: CardDropEvent) => void;
-  small?: boolean;
+  size?: CardSize;
   className?: string;
 }
 
 /** A card in a pile that can be picked up. While dragged, a faint copy stays behind. */
-export function PileCard({ card, stackId, draggable = false, onCardDrop, small, className }: Readonly<Props>) {
+export function PileCard({ card, stackId, draggable = false, onCardDrop, size, className }: Readonly<Props>) {
   const drag = useDrag({ card, stackId, enabled: draggable, onDrop: onCardDrop });
   const dragging = useDragStore(
     (s) => s.dragging && s.sourceStackId === stackId && s.card != null && cardKey(s.card) === cardKey(card),
@@ -28,7 +29,7 @@ export function PileCard({ card, stackId, draggable = false, onCardDrop, small, 
       style={{ opacity: dragging ? 0.35 : 1 }}
       onPointerDown={draggable ? drag.onPointerDown : undefined}
     >
-      <PlayingCard card={card} small={small} />
+      <PlayingCard card={card} size={size} />
     </div>
   );
 }

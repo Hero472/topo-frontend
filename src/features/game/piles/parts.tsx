@@ -1,12 +1,12 @@
 import { cn } from "../../../shared/lib/cn";
-import { cardWidth } from "../cards/cardWidth";
+import { cardWidth, type CardSize } from "../cards/cardWidth";
 
 /** Where a pile goes when it has no cards: an outline the size of a card. */
-export function EmptySlot({ label, small }: Readonly<{ label: string; small?: boolean }>) {
+export function EmptySlot({ label, size }: Readonly<{ label: string; size?: CardSize }>) {
   return (
     <div
       className={cn(
-        cardWidth(small),
+        cardWidth(size),
         "flex aspect-[5/7] items-center justify-center rounded-[7%/5%] border-2 border-dashed border-border-secondary",
         "bg-background-sunken/40 px-1 text-center text-[10px] leading-tight font-medium text-foreground-quaternary sm:text-xs",
       )}
