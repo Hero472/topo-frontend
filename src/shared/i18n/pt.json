@@ -169,6 +169,28 @@
       "notYourTurn": "Não é sua vez",
       "tooFast": "Mais devagar",
       "offline": "Conexão perdida. Tente de novo."
+    },
+    "result": {
+      "won": "Você venceu!",
+      "lost": "Você perdeu",
+      "draw": "Empate",
+      "winner": "Vencedor:",
+      "gone": "Adversário",
+      "score": "Partidas vencidas",
+      "draws": "Empates:",
+      "cardsPlayed": "Cartas nas escalas",
+      "cardsLeft": "Cartas restantes",
+      "turns": "Turnos:",
+      "time": "Tempo:",
+      "rematch": "Jogar de novo",
+      "newOpponent": "Esperar outro adversário",
+      "reason": {
+        "cleared": "O monte pessoal acabou e a última carta foi jogada.",
+        "opponent_left": "Um jogador saiu da mesa.",
+        "opponent_gone": "Um jogador perdeu a conexão e não voltou.",
+        "missed_turns": "Um jogador deixou passar 3 vezes seguidas.",
+        "no_moves_left": "Ninguém tinha mais jogadas."
+      }
     }
   },
   "invite": {

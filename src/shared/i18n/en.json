@@ -169,6 +169,28 @@
       "notYourTurn": "It's not your turn",
       "tooFast": "Slow down a little",
       "offline": "Connection lost. Try again."
+    },
+    "result": {
+      "won": "You win!",
+      "lost": "You lose",
+      "draw": "Draw",
+      "winner": "Winner:",
+      "gone": "Opponent",
+      "score": "Games won",
+      "draws": "Draws:",
+      "cardsPlayed": "Cards on scales",
+      "cardsLeft": "Cards left",
+      "turns": "Turns:",
+      "time": "Time:",
+      "rematch": "Play again",
+      "newOpponent": "Wait for a new opponent",
+      "reason": {
+        "cleared": "The personal pile is empty and the last card is down.",
+        "opponent_left": "A player left the table.",
+        "opponent_gone": "A player lost the connection and didn't come back.",
+        "missed_turns": "A player let 3 turns in a row run out.",
+        "no_moves_left": "Nobody had a move left."
+      }
     }
   },
   "invite": {

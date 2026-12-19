@@ -169,6 +169,28 @@
       "notYourTurn": "No es tu turno",
       "tooFast": "Más despacio",
       "offline": "Se perdió la conexión. Inténtalo de nuevo."
+    },
+    "result": {
+      "won": "¡Ganaste!",
+      "lost": "Perdiste",
+      "draw": "Empate",
+      "winner": "Gana",
+      "gone": "Rival",
+      "score": "Partidas ganadas",
+      "draws": "Empates:",
+      "cardsPlayed": "Cartas en escalas",
+      "cardsLeft": "Cartas restantes",
+      "turns": "Turnos:",
+      "time": "Tiempo:",
+      "rematch": "Jugar otra vez",
+      "newOpponent": "Esperar a otro rival",
+      "reason": {
+        "cleared": "El mazo personal quedó vacío y se jugó la última carta.",
+        "opponent_left": "Un jugador salió de la mesa.",
+        "opponent_gone": "Un jugador perdió la conexión y no volvió.",
+        "missed_turns": "Un jugador dejó pasar 3 turnos seguidos.",
+        "no_moves_left": "Nadie tenía más jugadas."
+      }
     }
   },
   "invite": {
