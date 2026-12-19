@@ -13,6 +13,7 @@ import { TableLayout } from "./panel/TableLayout";
 import { resultToShow } from "./result";
 import { ResultScreen } from "./ResultScreen";
 import { Screen } from "./Screen";
+import { useEnding } from "./useEnding";
 import { useNow } from "./useNow";
 
 /** Reasons that mean the seat is gone, so the menu should stop offering to rejoin. */
@@ -30,6 +31,7 @@ export function WaitingScreen({ code }: Readonly<{ code: string }>) {
   const status = useConnectionStatus();
   const client = useRoomActions();
   const [leaving, setLeaving] = useState(false);
+  const { shown, finish } = useEnding(state);
 
   const seated = state.status === "in_room" && state.you.seat !== null;
   useEffect(() => {
@@ -88,11 +90,14 @@ export function WaitingScreen({ code }: Readonly<{ code: string }>) {
 
   const reconnecting = status.state === "reconnecting" && <Alert tone="warning">{t("table.reconnecting")}</Alert>;
 
+  const ended = state.room.phase === "lobby" ? shown : null;
+
   return (
     <TableLayout state={state}>
       {reconnecting}
-      {state.room.phase === "playing" ? (
-        <LiveTable state={state} leaving={leaving} onLeave={leave} />
+      {state.room.phase === "playing" || ended ? (
+        // The same table goes on into the ending, with its last card still in the air.
+        <LiveTable state={ended?.table ?? state} ending={ended?.ending} onEnded={finish} leaving={leaving} onLeave={leave} />
       ) : (
         <Lobby state={state} code={code} leaving={leaving} onLeave={leave} />
       )}

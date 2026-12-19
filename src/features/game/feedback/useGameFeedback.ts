@@ -21,8 +21,8 @@ export function useAudioUnlock(): void {
   }, []);
 }
 
-/** Announces your turn, its last seconds, a finished scale and the end of the game. */
-export function useGameFeedback(you: number | null, yourTurn: boolean, msLeft: number): void {
+/** Announces your turn, its last seconds and a finished scale. */
+export function useGameFeedback(yourTurn: boolean, msLeft: number): void {
   useEffect(() => {
     if (!yourTurn) return;
     const timer = setTimeout(() => feedback("yourTurn"), TURN_DELAY_MS);
@@ -36,8 +36,5 @@ export function useGameFeedback(you: number | null, yourTurn: boolean, msLeft: n
 
   useRoomEvent((event) => {
     if (event.type === "scale_completed") setTimeout(() => feedback("completed"), COMPLETED_DELAY_MS);
-    if (event.type === "game_over" && you !== null && event.result.winner !== null) {
-      feedback(event.result.winner === you ? "win" : "lose");
-    }
   });
 }

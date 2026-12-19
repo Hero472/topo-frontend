@@ -6,8 +6,7 @@ import { boxOf, cardElement, flash, fly, pileElement, takeHeld } from "./motion"
 import type { Box } from "./useMotionStore";
 
 /** Your own cards go quickly; the opponent's slowly enough to follow. In ms. */
-const YOURS_MS = 260;
-const THEIRS_MS = 480;
+export const CARD_TRAVEL_MS = { yours: 260, theirs: 480 };
 /** Cards that leave together set off one after the other. */
 const STAGGER_MS = 90;
 /** A finished scale going to the discard, and the discard going back under the draw pile. */
@@ -87,7 +86,7 @@ export function useCardMotion(you: number | null): void {
       const now = performance.now();
       const startAt = Math.max(now, lastStart.current + STAGGER_MS);
       lastStart.current = startAt;
-      const duration = yours ? YOURS_MS : THEIRS_MS;
+      const duration = CARD_TRAVEL_MS[yours ? "yours" : "theirs"];
       if (to.zone === "scale") scaleLands.current = startAt + duration;
       const hidden = from.zone === "dealer" || (from.zone === "hand" && !yours && from.seat !== near);
       if (from.zone === "dealer") setTimeout(() => feedback("draw"), startAt - now);

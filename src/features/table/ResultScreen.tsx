@@ -32,7 +32,7 @@ export function ResultScreen({ result, score, seats, you, children }: Readonly<P
   ];
 
   return (
-    <Screen title={title} subtitle={t(`table.result.reason.${result.reason}`)} icon={result.winner !== null && (you === null || result.winner === you) && <TrophyIcon aria-hidden="true" />}>
+    <Screen soft title={title} subtitle={t(`table.result.reason.${result.reason}`)} icon={result.winner !== null && (you === null || result.winner === you) && <TrophyIcon aria-hidden="true" />}>
       <table className="w-full table-fixed text-center tabular-nums">
         <thead>
           <tr className="text-foreground-primary">

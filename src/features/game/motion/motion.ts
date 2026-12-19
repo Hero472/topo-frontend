@@ -4,7 +4,7 @@ import { useMotionStore, type Box, type Flight } from "./useMotionStore";
 /** How long a card takes to slide back where it came from, in ms. */
 const RETURN_MS = 220;
 
-const reducedMotion = () => globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const reducedMotion = () => globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** The pile with this id, as it is on screen now. */
 export const pileElement = (stackId: string): HTMLElement | null => document.querySelector(`[data-pile="${stackId}"]`);
