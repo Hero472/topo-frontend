@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sourceOf, targetId, targetOf } from "./stackIds";
+import { pileOf, sourceOf, targetId, targetOf } from "./stackIds";
 
 describe("stack ids", () => {
   it("reads your piles as sources", () => {
@@ -21,5 +21,13 @@ describe("stack ids", () => {
     expect(targetOf("opponent-side-1")).toBeNull();
     expect(targetId({ to: "scale", index: 0 })).toBe("center-1");
     expect(targetId({ to: "side", stack: 2 })).toBe("side-3");
+  });
+
+  it("names the server's zones from the seat at the bottom", () => {
+    expect(pileOf({ zone: "dealer" }, 0)).toBe("draw");
+    expect(pileOf({ zone: "scale", scale: 2 }, 0)).toBe("center-3");
+    expect(pileOf({ zone: "hand", seat: 1, index: 4 }, 1)).toBe("hand");
+    expect(pileOf({ zone: "side", seat: 0, stack: 1 }, 1)).toBe("opponent-side-2");
+    expect(pileOf({ zone: "personal", seat: 1 }, 0)).toBe("opponent-personal");
   });
 });

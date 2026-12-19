@@ -29,7 +29,7 @@ export function SquarePile({ top, under, count, stackId, emptyLabel, pickable = 
   const edges = under.slice(0, MAX_UNDER);
 
   return (
-    <div ref={ref} onClick={onClick} className={cn(cardWidth(size), "relative", className)}>
+    <div ref={ref} data-pile={stackId} onClick={onClick} className={cn(cardWidth(size), "relative", className)}>
       {top === null ? (
         <EmptySlot label={emptyLabel} size={size} />
       ) : (

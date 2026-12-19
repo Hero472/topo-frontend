@@ -18,7 +18,8 @@ export interface Play {
    * itself. False if it meant nothing to the game, so the pile may use it.
    */
   tap(stackId: string, index: number | null): boolean;
-  drop(event: CardDropEvent): void;
+  /** A card was let go over a pile. False if it can't go there. */
+  drop(event: CardDropEvent): boolean;
 }
 
 export const readOnlyPlay: Play = {
@@ -27,7 +28,7 @@ export const readOnlyPlay: Play = {
   hint: () => null,
   note: null,
   tap: () => false,
-  drop: () => {},
+  drop: () => false,
 };
 
 export const PlayContext = createContext<Play>(readOnlyPlay);

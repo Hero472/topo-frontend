@@ -29,7 +29,7 @@ export function StackFan({ cards, stackId, emptyLabel, size, spread = 200, onOpe
 
   return (
     // The fan is a size container, so the gaps between cards scale with the card (cqw).
-    <div ref={ref} onClick={onClick} className={cn(cardWidth(size), "@container relative", className)}>
+    <div ref={ref} data-pile={stackId} onClick={onClick} className={cn(cardWidth(size), "@container relative", className)}>
       {cards.length === 0 && <EmptySlot label={emptyLabel} size={size} />}
       {cards.map((card, i) => {
         const last = i === cards.length - 1;

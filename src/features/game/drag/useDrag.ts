@@ -1,10 +1,14 @@
 import { useCallback } from "react";
 import type { CardView } from "../../../net";
+import { returnDragged } from "../motion/motion";
 import { useDragStore } from "./useDragStore";
 import type { CardDropEvent } from "./useDropTarget";
 
 /** How far the pointer moves before a press becomes a drag, in px. Less is a tap. */
 const DRAG_THRESHOLD = 6;
+
+/** A finger would cover the card, so it floats this far above it, in px. The card is what lands, not the finger. */
+const TOUCH_LIFT = 44;
 
 interface UseDragOptions {
   card: CardView;
@@ -12,7 +16,8 @@ interface UseDragOptions {
   /** Where the card sits in its pile. */
   index: number;
   enabled?: boolean;
-  onDrop?: (event: CardDropEvent) => void;
+  /** Let go over a pile; false if the card can't go there, and it slides back. */
+  onDrop?: (event: CardDropEvent) => boolean;
   /** The card was pressed and let go without moving. */
   onTap?: () => void;
 }
@@ -28,6 +33,7 @@ export function useDrag({ card, stackId, index, enabled = true, onDrop, onTap }:
       const pointerId = e.pointerId;
       const startX = e.clientX;
       const startY = e.clientY;
+      const lift = e.pointerType === "touch" ? TOUCH_LIFT : 0;
       let dragging = false;
       target.setPointerCapture(pointerId);
       const store = useDragStore.getState;
@@ -36,31 +42,38 @@ export function useDrag({ card, stackId, index, enabled = true, onDrop, onTap }:
         if (!dragging) {
           if (Math.hypot(ev.clientX - startX, ev.clientY - startY) < DRAG_THRESHOLD) return;
           dragging = true;
-          store().startDrag(card, stackId, index, ev.clientX, ev.clientY);
+          store().startDrag(card, stackId, index, ev.clientX, ev.clientY - lift);
         }
-        store().move(ev.clientX, ev.clientY);
+        store().move(ev.clientX, ev.clientY - lift);
       }
 
       function handleUp() {
-        const drag = store();
-        if (!dragging) onTap?.();
-        else if (drag.hoverStackId) {
-          onDrop?.({ card, sourceStackId: stackId, sourceIndex: index, targetStackId: drag.hoverStackId });
+        release();
+        if (!dragging) {
+          onTap?.();
+          return;
         }
-        finish();
+        const target = store().hoverStackId;
+        const sent = target !== null && onDrop?.({ card, sourceStackId: stackId, sourceIndex: index, targetStackId: target });
+        if (sent) store().hold();
+        else returnDragged();
       }
 
-      function finish() {
-        if (dragging) store().endDrag();
+      function handleCancel() {
+        release();
+        if (dragging) returnDragged();
+      }
+
+      function release() {
         if (target.hasPointerCapture(pointerId)) target.releasePointerCapture(pointerId);
         globalThis.removeEventListener("pointermove", handleMove);
         globalThis.removeEventListener("pointerup", handleUp);
-        globalThis.removeEventListener("pointercancel", finish);
+        globalThis.removeEventListener("pointercancel", handleCancel);
       }
 
       globalThis.addEventListener("pointermove", handleMove);
       globalThis.addEventListener("pointerup", handleUp);
-      globalThis.addEventListener("pointercancel", finish);
+      globalThis.addEventListener("pointercancel", handleCancel);
     },
     [card, stackId, index, enabled, onDrop, onTap],
   );

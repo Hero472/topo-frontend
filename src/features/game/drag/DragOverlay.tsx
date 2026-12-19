@@ -1,23 +1,17 @@
-import { useDragStore } from "./useDragStore";
 import PlayingCard from "../board/PlayingCard";
+import { useDragStore } from "./useDragStore";
 
+/** The card in your hand: under the pointer while dragged, and where you let it go until the server answers. */
 export default function DragOverlay() {
-  const { dragging, card, x, y } = useDragStore();
+  const { dragging, held, card, x, y } = useDragStore();
 
-  if (!dragging || !card) return null;
+  if (!(dragging || held) || !card) return null;
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        left: x,
-        top: y,
-        transform: "translate(-50%, -50%)",
-        pointerEvents: "none",
-        zIndex: 99999,
-      }}
-    >
-      <PlayingCard card={card} />
+    <div className="pointer-events-none fixed z-50 -translate-1/2" style={{ left: x, top: y }}>
+      <div data-dragged className={dragging ? "animate-lift scale-110 rotate-3 shadow-lg motion-reduce:animate-none" : undefined}>
+        <PlayingCard card={card} />
+      </div>
     </div>
   );
 }

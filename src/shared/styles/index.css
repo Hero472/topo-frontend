@@ -80,6 +80,29 @@
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --animate-dialog-in: dialog-in 200ms var(--ease-standard);
 
+  --animate-lift: lift 120ms var(--ease-standard);
+  --animate-flash: flash 700ms ease-out both;
+  --animate-burst: burst 900ms ease-out both;
+
+  /* A card picked up off the table. */
+  @keyframes lift {
+    from {
+      transform: translateY(1.5rem) scale(0.95);
+    }
+  }
+  /* Where a card just landed. */
+  @keyframes flash {
+    to {
+      opacity: 0;
+    }
+  }
+  /* A finished scale. */
+  @keyframes burst {
+    to {
+      opacity: 0;
+      transform: scale(1.35);
+    }
+  }
   @keyframes dialog-in {
     from {
       opacity: 0;

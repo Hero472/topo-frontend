@@ -3,6 +3,7 @@ import { boardOf, RequestError, turnStep, useRoomActions, type Action, type InRo
 import { t, type TranslationKeys } from "../../../shared/i18n";
 import { useDragStore } from "../drag/useDragStore";
 import type { CardDropEvent } from "../drag/useDropTarget";
+import { returnDragged } from "../motion/motion";
 import { findMove, legalMoves, type Move } from "../rules/moves";
 import { DRAW_PILE, sourceOf, targetId, targetOf } from "./stackIds";
 import type { Hint, Play } from "./PlayContext";
@@ -72,9 +73,9 @@ export function useTablePlay(state: InRoom): { play: Play; error: string | null 
   }, [error]);
 
   const send = useCallback(
-    (action: Action) => {
+    (action: Action): boolean => {
       setSelected(null);
-      if (busy.current) return;
+      if (busy.current) return false;
       busy.current = true;
       client
         .play(action)
@@ -84,7 +85,10 @@ export function useTablePlay(state: InRoom): { play: Play; error: string | null 
         })
         .finally(() => {
           busy.current = false;
+          // Accepted, the card has already moved on from where it was dropped.
+          if (useDragStore.getState().held) returnDragged();
         });
+      return true;
     },
     [client],
   );
@@ -127,7 +131,7 @@ export function useTablePlay(state: InRoom): { play: Play; error: string | null 
         const source = sourceOf(event.sourceStackId, event.sourceIndex);
         const target = targetOf(event.targetStackId);
         const move = game && board && source && target ? findMove(game, board, source, target) : null;
-        if (move) send(move.action);
+        return move ? send(move.action) : false;
       },
     }),
     [movesFrom, picked, targets, step, selected, send, game, board],
