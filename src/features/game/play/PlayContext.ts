@@ -13,8 +13,11 @@ export interface Play {
   hint(stackId: string): Hint | null;
   /** Some lit pile ends your turn, or wins: the table says so in words. */
   note: "endsTurn" | "wins" | null;
-  /** A tap on a card (`index`) or on a pile (`null`); an id of "" is the table itself. */
-  tap(stackId: string, index: number | null): void;
+  /**
+   * A tap on a card (`index`) or on a pile (`null`); an id of "" is the table
+   * itself. False if it meant nothing to the game, so the pile may use it.
+   */
+  tap(stackId: string, index: number | null): boolean;
   drop(event: CardDropEvent): void;
 }
 
@@ -23,7 +26,7 @@ export const readOnlyPlay: Play = {
   isPicked: () => false,
   hint: () => null,
   note: null,
-  tap: () => {},
+  tap: () => false,
   drop: () => {},
 };
 

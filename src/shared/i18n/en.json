@@ -214,6 +214,9 @@
     "endsTurn": "Ends turn",
     "wins": "Wins!",
     "endsTurnNote": "A side stack ends your turn",
-    "winsNote": "Put it on a side stack to win!"
+    "winsNote": "Put it on a side stack to win!",
+    "sideTitle": "Side stack",
+    "scaleTitle": "Scale",
+    "stackOrder": "From the bottom card to the top one"
   }
 }

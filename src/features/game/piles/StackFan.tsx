@@ -15,14 +15,16 @@ interface Props {
   size?: CardSize;
   /** How far the fan may reach below its first card before closing up, in % of a card's width. */
   spread?: number;
+  /** Show every card in full, asked for by a tap. Only offered when cards overlap. */
+  onOpen?: () => void;
 }
 
 /**
  * Cards fanned downwards, as side stacks and scales lie on the table: every card shows its
  * corner, the last one shows whole. Only the last one can be picked up.
  */
-export function StackFan({ cards, stackId, emptyLabel, size, spread = 200 }: Readonly<Props>) {
-  const { ref, hint, className, onClick } = usePileTarget(stackId);
+export function StackFan({ cards, stackId, emptyLabel, size, spread = 200, onOpen }: Readonly<Props>) {
+  const { ref, hint, className, onClick } = usePileTarget(stackId, cards.length > 1 ? onOpen : undefined);
   const step = fanStep(cards.length, spread);
 
   return (

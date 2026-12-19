@@ -14,9 +14,9 @@ const glow: Record<Hint, string> = {
 /**
  * A pile as a place to put cards: it takes drops, glows when the picked
  * card may go there (brighter under the dragged card), and a tap on it
- * plays the picked card there.
+ * plays the picked card there. A tap the game has no use for calls `onOpen`.
  */
-export function usePileTarget(stackId: string) {
+export function usePileTarget(stackId: string, onOpen?: () => void) {
   const play = usePlay();
   const { ref, dragOver } = useDropTarget({ stackId });
   const hint = play.hint(stackId);
@@ -26,13 +26,14 @@ export function usePileTarget(stackId: string) {
     hint,
     className: cn(
       "rounded-[7%/5%] ring-offset-2 ring-offset-background-primary transition-shadow",
+      onOpen && "cursor-zoom-in",
       hint && cn("cursor-pointer", glow[hint]),
       hint && dragOver && "ring-4 ring-brand-primary",
     ),
     onClick: (e: MouseEvent) => {
       // The table behind clears the picked card; a pile decides for itself.
       e.stopPropagation();
-      play.tap(stackId, null);
+      if (!play.tap(stackId, null)) onOpen?.();
     },
   };
 }

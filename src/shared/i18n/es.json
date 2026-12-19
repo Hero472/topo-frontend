@@ -214,6 +214,9 @@
     "endsTurn": "Termina el turno",
     "wins": "¡Ganas!",
     "endsTurnNote": "Una pila lateral termina tu turno",
-    "winsNote": "¡Ponla en una pila lateral para ganar!"
+    "winsNote": "¡Ponla en una pila lateral para ganar!",
+    "sideTitle": "Pila lateral",
+    "scaleTitle": "Escala",
+    "stackOrder": "De la carta de abajo a la de arriba"
   }
 }
