@@ -11,7 +11,7 @@ export function EmptySlot({ label, size }: Readonly<{ label: string; size?: Card
       className={cn(
         cardWidth(size),
         "flex aspect-[5/7] items-center justify-center rounded-[7%/5%] border-2 border-dashed border-border-secondary",
-        "bg-background-sunken/40 px-1 text-center text-[10px] leading-tight font-medium text-foreground-quaternary sm:text-xs",
+        "bg-background-sunken/40 px-1 text-center text-[length:min(12px,calc(var(--card)*0.17))] leading-tight font-medium text-foreground-quaternary",
       )}
     >
       {label}

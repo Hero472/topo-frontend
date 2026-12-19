@@ -12,8 +12,6 @@ interface Props {
   /** Side stacks and personal pile. */
   size: CardSize;
   handSize: CardSize;
-  /** How far long side stacks reach, as in StackFan. */
-  spread?: number;
   /** The opponent's hand sits beyond their stacks, at the top; yours sits in front of you. */
   handAbove?: boolean;
   className?: string;
@@ -26,15 +24,22 @@ interface Props {
  * side stacks fanned so every card shows, the personal pile to their
  * right, and the hand.
  */
-export function BoardSide({ board, idPrefix, size, handSize, spread, handAbove = false, className, onOpenStack }: Readonly<Props>) {
+export function BoardSide({ board, idPrefix, size, handSize, handAbove = false, className, onOpenStack }: Readonly<Props>) {
   const hand = (
     <HandFan cards={board.hand} stackId={`${idPrefix}hand`} emptyLabel={t("board.noCards")} size={handSize} />
   );
 
   return (
-    <section className={cn("flex flex-col items-center gap-1 sm:gap-2", className)}>
+    <section className={cn(
+        "flex flex-col items-center justify-center gap-1 sm:gap-2",
+        // Where height is scarce the hand lies to the right instead.
+        handAbove
+          ? "beside-far:flex-row-reverse beside-far:items-start beside-far:gap-3 beside:gap-6 flat:gap-3"
+          : "beside:flex-row beside:items-end beside:gap-6 flat:gap-3",
+        className,
+      )}>
       {handAbove && hand}
-      <div className="flex items-start justify-center gap-3 sm:gap-6">
+      <div className="flex shrink-0 items-start justify-center gap-3 sm:gap-6 flat:gap-3">
         <div className="flex items-start gap-1 sm:gap-2">
           {board.side.map((stack, index) => (
             <StackFan
@@ -44,7 +49,6 @@ export function BoardSide({ board, idPrefix, size, handSize, spread, handAbove =
               emptyLabel={t("board.side")}
               onOpen={onOpenStack && (() => onOpenStack(index))}
               size={size}
-              spread={spread}
             />
           ))}
         </div>

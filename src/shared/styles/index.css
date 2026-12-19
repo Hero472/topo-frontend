@@ -15,6 +15,12 @@
 
 /* Screens with height to spare: most phones held upright, but not the short ones. */
 @custom-variant tall (@media (min-height: 46rem));
+/* The table, where height is scarce: hands go beside the stacks... */
+@custom-variant beside (@media (min-width: 40rem) and (max-height: 62rem));
+/* ...the opponent's on small phones too... */
+@custom-variant beside-far (@media ((min-width: 40rem) and (max-height: 62rem)) or (max-height: 45.99rem));
+/* ...and on a phone held sideways, the scales go beside both players. */
+@custom-variant flat (@media (min-width: 40rem) and (max-height: 30rem));
 
 @theme {
   /* Felt: the playing surface */

@@ -35,6 +35,7 @@ export function LiveTable({ state, leaving, onLeave }: Readonly<Props>) {
   return (
     <PlayContext.Provider value={play}>
       <GameTable
+        fit
         game={room.game}
         seats={room.seats}
         you={you.seat}
