@@ -9,6 +9,7 @@ import { formatTurnTime } from "../player/turnTime";
 import { closeMessage } from "./closeMessage";
 import { InvitePanel } from "./InvitePanel";
 import { LiveTable } from "./LiveTable";
+import { TableLayout } from "./panel/TableLayout";
 import { resultToShow } from "./result";
 import { ResultScreen } from "./ResultScreen";
 import { Screen } from "./Screen";
@@ -87,20 +88,15 @@ export function WaitingScreen({ code }: Readonly<{ code: string }>) {
 
   const reconnecting = status.state === "reconnecting" && <Alert tone="warning">{t("table.reconnecting")}</Alert>;
 
-  if (state.room.phase === "playing") {
-    return (
-      <>
-        {reconnecting}
-        <LiveTable state={state} leaving={leaving} onLeave={leave} />
-      </>
-    );
-  }
-
   return (
-    <>
+    <TableLayout state={state}>
       {reconnecting}
-      <Lobby state={state} code={code} leaving={leaving} onLeave={leave} />
-    </>
+      {state.room.phase === "playing" ? (
+        <LiveTable state={state} leaving={leaving} onLeave={leave} />
+      ) : (
+        <Lobby state={state} code={code} leaving={leaving} onLeave={leave} />
+      )}
+    </TableLayout>
   );
 }
 

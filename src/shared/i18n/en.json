@@ -191,6 +191,33 @@
         "missed_turns": "A player let 3 turns in a row run out.",
         "no_moves_left": "Nobody had a move left."
       }
+    },
+    "panel": {
+      "title": "At the table",
+      "chat": "Chat",
+      "log": "Log",
+      "reactions": "Reactions",
+      "unread": "unread",
+      "write": "Write a message",
+      "send": "Send",
+      "notSent": "Not sent. Try again.",
+      "noChat": "No messages yet. Say hello!",
+      "noLog": "The moves of the game will show up here.",
+      "started": "The game began",
+      "drew": "drew cards:",
+      "completed": "complete!",
+      "timeout": "ran out of time",
+      "stuck": "had no moves left"
+    },
+    "reaction": {
+      "hello": "Hello!",
+      "well_played": "Well played",
+      "good_game": "Good game",
+      "thanks": "Thanks",
+      "wow": "Wow",
+      "laugh": "Haha",
+      "thinking": "Thinking…",
+      "oops": "Oops"
     }
   },
   "invite": {
