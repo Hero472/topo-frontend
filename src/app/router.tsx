@@ -3,6 +3,7 @@ import HomePage from "../features/home/HomePage";
 import TablePage from "../features/table/TablePage";
 import InvitePage from "../features/invite/InvitePage";
 import DebugPage from "../features/debug/DebugPage";
+import DebugTable from "../features/debug/DebugTable";
 import TutorialPage from "../features/menu/TutorialPage";
 import ComingSoonPage from "../features/placeholder/ComingSoonPage";
 import AppShell from "./shell/AppShell";
@@ -29,6 +30,9 @@ export const router = createBrowserRouter([
   {
     // A room, lobby and table: the whole screen on phones, the icon rail on desktop.
     element: <GameShell />,
-    children: [{ path: "/table/:code", element: <TablePage /> }],
+    children: [
+      { path: "/table/:code", element: <TablePage /> },
+      { path: "/debug/table", element: <DebugTable /> },
+    ],
   },
 ]);
