@@ -12,6 +12,8 @@ interface Props {
   /** Side stacks and personal pile. */
   size: CardSize;
   handSize: CardSize;
+  /** How far long side stacks reach, as in StackFan. */
+  spread?: number;
   /** The opponent's hand sits beyond their stacks, at the top; yours sits in front of you. */
   handAbove?: boolean;
   className?: string;
@@ -24,7 +26,7 @@ interface Props {
  * side stacks fanned so every card shows, the personal pile to their
  * right, and the hand.
  */
-export function BoardSide({ board, idPrefix, size, handSize, handAbove = false, className, onOpenStack }: Readonly<Props>) {
+export function BoardSide({ board, idPrefix, size, handSize, spread, handAbove = false, className, onOpenStack }: Readonly<Props>) {
   const hand = (
     <HandFan cards={board.hand} stackId={`${idPrefix}hand`} emptyLabel={t("board.noCards")} size={handSize} />
   );
@@ -42,6 +44,7 @@ export function BoardSide({ board, idPrefix, size, handSize, handAbove = false, 
               emptyLabel={t("board.side")}
               onOpen={onOpenStack && (() => onOpenStack(index))}
               size={size}
+              spread={spread}
             />
           ))}
         </div>

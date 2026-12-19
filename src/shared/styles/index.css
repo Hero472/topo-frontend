@@ -13,6 +13,9 @@
  * -> felt panels -> cream playing cards.
  */
 
+/* Screens with height to spare: most phones held upright, but not the short ones. */
+@custom-variant tall (@media (min-height: 46rem));
+
 @theme {
   /* Felt: the playing surface */
   --color-background-primary: #0e3b2c;

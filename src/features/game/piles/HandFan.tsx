@@ -14,13 +14,13 @@ interface Props {
 
 /** Each card but the last takes this much room; the next one covers the rest. About 62% of a card. */
 const slot: Record<CardSize, string> = {
-  xs: "w-6 sm:w-7.5 md:w-12",
+  xs: "w-6 sm:w-7.5 max-md:tall:w-8 md:w-12",
   sm: "w-9 sm:w-10 md:w-12",
   md: "w-10 sm:w-12 md:w-15 lg:w-17",
 };
 /** A card's height, so an empty hand keeps its room. */
 const height: Record<CardSize, string> = {
-  xs: "h-[56px] sm:h-[67px] md:h-[112px]",
+  xs: "h-[56px] sm:h-[67px] max-md:tall:h-[73px] md:h-[112px]",
   sm: "h-[78px] sm:h-[90px] md:h-[112px]",
   md: "h-[90px] sm:h-[112px] md:h-[134px] lg:h-[157px]",
 };
