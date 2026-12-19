@@ -13,8 +13,6 @@ const cardWidthIn = (table: HTMLElement) => table.querySelector<HTMLElement>("[d
 const steps: { name: string; from: number; to: number | ((table: HTMLElement) => number) }[] = [
   // Stacks close up, as far as every rank can still be read.
   { name: "--squeeze", from: 0, to: 1 },
-  // Scales close up more: they always run A, 2, 3..., so the top card tells the rest.
-  { name: "--squeeze-scales", from: 0, to: 1 },
   // Cards get smaller, down to what a finger can still pick.
   { name: "--fit", from: 1, to: (table) => Math.min(1, MIN_CARD / cardWidthIn(table)) },
 ];
@@ -22,7 +20,7 @@ const steps: { name: string; from: number; to: number | ((table: HTMLElement) =>
 const PRECISION = 5;
 
 function fitTable(table: HTMLElement): void {
-  const fits = () => 
+  const fits = () =>
     document.documentElement.scrollHeight <= globalThis.innerHeight && table.scrollWidth <= table.clientWidth;
   for (const { name, from } of steps) table.style.setProperty(name, String(from));
 

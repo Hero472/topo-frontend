@@ -18,10 +18,6 @@ describe("fanStep", () => {
 
 describe("fanGap", () => {
   it("closes up to the smallest step that shows a rank", () => {
-    expect(fanGap(4, 200, false)).toBe("calc(48cqw - 20cqw * var(--squeeze, 0))");
-  });
-
-  it("lets only a scale close up further", () => {
-    expect(fanGap(12, 160, true)).toBe("calc(28cqw - 0cqw * var(--squeeze, 0) - 16cqw * var(--squeeze-scales, 0))");
+    expect(fanGap(4, 200)).toBe("calc(48cqw - 20cqw * var(--squeeze, 0))");
   });
 });

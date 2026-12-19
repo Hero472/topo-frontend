@@ -29,7 +29,7 @@ export default function DebugTable() {
   const game: GameView = {
     boards: [board(0), board(1)],
     scales: Array.from({ length: 8 }, (_, i) =>
-      i < number("scales", 3) ? { scale_idx: i, cards: cards(run).map((c, n) => ({ ...c, value: n + 1 })) } : null,
+      i < number("scales", 3) ? { scale_idx: i, cards: cards(run).map((c, n) => ({ ...c, value: i === 1 && n === run - 1 ? 13 : n + 1 })) } : null,
     ),
     dealer: { count: 40, preview: ["blue", "red", "blue"] },
     turn: { seat: 0, number: 9, ends_at: 0 },

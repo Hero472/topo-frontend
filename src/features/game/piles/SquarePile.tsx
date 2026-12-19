@@ -4,7 +4,7 @@ import { cn } from "../../../shared/lib/cn";
 import PlayingCard from "../board/PlayingCard";
 import { cardWidth } from "../cards/cardWidth";
 import { PileCard } from "./PileCard";
-import { CountBadge, EmptySlot, HintLabel } from "./parts";
+import { CornerBadge, EmptySlot, HintLabel } from "./parts";
 import { usePileTarget } from "./usePileTarget";
 
 /** Cards drawn under the top one: enough to look like a pile, few enough to stay light. */
@@ -47,7 +47,7 @@ export function SquarePile({ top, under, count, stackId, emptyLabel, pickable = 
             ))
             .reverse()}
           <PileCard card={top} stackId={stackId} index={count - 1} pickable={pickable} size={size} className="relative" />
-          {count > 1 && <CountBadge count={count} />}
+          {count > 1 && <CornerBadge>{count}</CornerBadge>}
         </>
       )}
       <HintLabel hint={hint} />
