@@ -66,7 +66,9 @@ export function roomReducer(state: RoomState, event: ServerEvent | LocalAction, 
   switch (event.type) {
     case "player_joined": {
       const seat: SeatView = { player_id: "", name: event.name, ready: false, connected: true };
-      return withRoom(state, { seats: setSeat(room.seats, event.seat, seat), host: room.host ?? event.seat });
+      // A new pair: the server starts the score over.
+      const score = { wins: [0, 0] as [number, number], draws: 0 };
+      return withRoom(state, { seats: setSeat(room.seats, event.seat, seat), host: room.host ?? event.seat, score });
     }
     case "player_left": {
       const seats = setSeat(room.seats, event.seat, null);

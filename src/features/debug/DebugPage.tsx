@@ -1,6 +1,7 @@
 import PlayingCard from "../game/board/PlayingCard";
 import type { Card, DeckColor, GameView, SeatView, Suit } from "../../net";
 import { GameTable } from "../table/GameTable";
+import { ResultScreen } from "../table/ResultScreen";
 import { Button } from "../../shared/ui";
 import { HandFan, SquarePile, StackFan } from "../game/piles";
 
@@ -107,6 +108,14 @@ export default function DebugPage() {
       <HandFan cards={run("hearts", "red", 6).reverse()} stackId="d-hand" emptyLabel="" size="sm" />
       <HandFan cards={[{ deck: "blue" }, { deck: "red" }, { deck: "blue" }, { deck: "black" }, { deck: "white" }]} stackId="d-opp" emptyLabel="" size="sm" />
       <GameTable game={game} seats={seats} you={0} msLeft={23_400} turnMs={30_000} />
+      <ResultScreen
+        result={{ winner: 0, reason: "cleared", turns: 41, duration_ms: 754_000, players: [{ cards_played: 27, cards_left: 0 }, { cards_played: 19, cards_left: 9 }], board: game }}
+        score={{ wins: [2, 1], draws: 1 }}
+        seats={seats}
+        you={0}
+      >
+        <Button variant="primary" size="lg" fullWidth>Play again</Button>
+      </ResultScreen>
     </main>
   );
 }

@@ -112,6 +112,7 @@ describe("roomReducer", () => {
 
     const joined = apply(left, event("player_joined")) as InRoom;
     expect(joined.room.seats[1]).toMatchObject({ name: "Bob", ready: false, connected: true });
+    expect(joined.room.score).toEqual({ wins: [0, 0], draws: 0 });
 
     const dropped = apply(midGame(), event("connection, lost")) as InRoom;
     expect(dropped.room.seats[1]).toMatchObject({ connected: false, grace_until: 1_800_000_120_000 });

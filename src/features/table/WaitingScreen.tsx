@@ -3,22 +3,24 @@ import { useNavigate } from "react-router-dom";
 import { paths } from "../../app/paths";
 import { msUntil, useConnectionStatus, useRoom, useRoomActions, type InRoom, type SeatView } from "../../net";
 import { t, useLanguage, type TranslationKeys } from "../../shared/i18n";
-import { cn } from "../../shared/lib/cn";
-import { Alert, Badge, Button, Card, ClockIcon, Page, Spinner } from "../../shared/ui";
+import { Alert, Badge, Button, ClockIcon } from "../../shared/ui";
 import { forgetRoom, rememberRoom } from "../home/lastRoom";
 import { formatTurnTime } from "../player/turnTime";
 import { closeMessage } from "./closeMessage";
 import { InvitePanel } from "./InvitePanel";
 import { LiveTable } from "./LiveTable";
+import { resultToShow } from "./result";
+import { ResultScreen } from "./ResultScreen";
+import { Screen } from "./Screen";
 import { useNow } from "./useNow";
 
 /** Reasons that mean the seat is gone, so the menu should stop offering to rejoin. */
 const SEAT_GONE = new Set(["room_closed", "room_full", "removed", "needs_invite"]);
 
 /**
- * Everything before the cards are dealt: connecting, knocking, waiting for
- * an opponent (searching, or with an invite to share) and getting ready.
- * Once they are, the game table.
+ * Everything around a game: connecting, knocking, waiting for an opponent
+ * (searching, or with an invite to share), getting ready, and the result
+ * once it ends. While the cards are dealt, the game table.
  */
 export function WaitingScreen({ code }: Readonly<{ code: string }>) {
   useLanguage();
@@ -95,10 +97,10 @@ export function WaitingScreen({ code }: Readonly<{ code: string }>) {
   }
 
   return (
-    <Page>
+    <>
       {reconnecting}
       <Lobby state={state} code={code} leaving={leaving} onLeave={leave} />
-    </Page>
+    </>
   );
 }
 
@@ -107,6 +109,8 @@ function Lobby({ state, code, leaving, onLeave }: Readonly<{ state: InRoom; code
   const { room, you } = state;
   const now = useNow(room.phase === "countdown");
   const [busy, setBusy] = useState(false);
+  // The lobby goes away during a game, so each result starts out not seen.
+  const [resultSeen, setResultSeen] = useState(false);
 
   const mine = you.seat === null ? null : room.seats[you.seat];
   const theirs = you.seat === null ? null : room.seats[1 - you.seat];
@@ -121,6 +125,48 @@ function Lobby({ state, code, leaving, onLeave }: Readonly<{ state: InRoom; code
       {theirs ? t("table.leave") : t("table.cancel")}
     </Button>
   );
+
+  const toggleReady = async () => {
+    setBusy(true);
+    try {
+      await (mine?.ready ? notReady() : ready());
+    } catch {
+      // The state shows what the server holds; nothing else to do.
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const result = resultToShow(room);
+  if (result && !resultSeen && room.phase === "lobby") {
+    let next: ReactNode = null;
+    if (mine && theirs) {
+      next = (
+        <>
+          <ul className="flex flex-col gap-2">
+            <SeatRow seat={theirs} />
+          </ul>
+          <Button variant={mine.ready ? "secondary" : "primary"} size="lg" fullWidth loading={busy} onClick={toggleReady}>
+            {mine.ready ? t("table.found.notReady") : t("table.result.rematch")}
+          </Button>
+        </>
+      );
+    } else if (mine) {
+      next = (
+        <Button variant="primary" size="lg" fullWidth onClick={() => setResultSeen(true)}>
+          {t("table.result.newOpponent")}
+        </Button>
+      );
+    }
+    return (
+      <ResultScreen result={result} score={room.score} seats={room.seats} you={you.seat}>
+        {next}
+        <Button variant="ghost" fullWidth loading={leaving} onClick={onLeave}>
+          {t("table.leave")}
+        </Button>
+      </ResultScreen>
+    );
+  }
 
   // Watching from the rail before the deal; once it starts, spectators see the table.
   if (you.seat === null) {
@@ -160,17 +206,6 @@ function Lobby({ state, code, leaving, onLeave }: Readonly<{ state: InRoom; code
       </Screen>
     );
   }
-
-  const toggleReady = async () => {
-    setBusy(true);
-    try {
-      await (mine?.ready ? notReady() : ready());
-    } catch {
-      // The state shows what the server holds; nothing else to do.
-    } finally {
-      setBusy(false);
-    }
-  };
 
   let title: TranslationKeys = "table.found.title";
   let action: ReactNode = (
@@ -215,24 +250,5 @@ function SeatRow({ seat, you = false }: Readonly<{ seat: SeatView; you?: boolean
       </span>
       {badge}
     </li>
-  );
-}
-
-function Screen({ title, subtitle, busy = false, children }: Readonly<{ title: ReactNode; subtitle?: ReactNode; busy?: boolean; children: ReactNode }>) {
-  return (
-    <Page>
-      <Card padding="lg" className="gap-5">
-        <div className="flex flex-col items-center gap-2 text-center">
-          {busy && (
-            <span className="mb-2 text-3xl text-brand-primary">
-              <Spinner />
-            </span>
-          )}
-          <h1 className={cn("font-display text-3xl leading-tight text-foreground-primary")}>{title}</h1>
-          {subtitle && <p className="text-sm text-foreground-tertiary">{subtitle}</p>}
-        </div>
-        {children}
-      </Card>
-    </Page>
   );
 }
