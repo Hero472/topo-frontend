@@ -1,0 +1,11 @@
+# Sent with every page and file (Cloudflare reads this from dist/).
+# The policy allows only our own code: no inline scripts, no other sites. `data:` images are
+# the invite QR codes. Setting VITE_API_URL to another host needs it in connect-src too.
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; connect-src 'self' wss://playtopo.cl wss://www.playtopo.cl; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: same-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
