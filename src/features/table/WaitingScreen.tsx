@@ -9,6 +9,7 @@ import { forgetRoom, rememberRoom } from "../home/lastRoom";
 import { formatTurnTime } from "../player/turnTime";
 import { closeMessage } from "./closeMessage";
 import { InvitePanel } from "./InvitePanel";
+import { LiveTable } from "./LiveTable";
 import { useNow } from "./useNow";
 
 /** Reasons that mean the seat is gone, so the menu should stop offering to rejoin. */
@@ -17,6 +18,7 @@ const SEAT_GONE = new Set(["room_closed", "room_full", "removed", "needs_invite"
 /**
  * Everything before the cards are dealt: connecting, knocking, waiting for
  * an opponent (searching, or with an invite to share) and getting ready.
+ * Once they are, the game table.
  */
 export function WaitingScreen({ code }: Readonly<{ code: string }>) {
   useLanguage();
@@ -81,9 +83,20 @@ export function WaitingScreen({ code }: Readonly<{ code: string }>) {
     );
   }
 
+  const reconnecting = status.state === "reconnecting" && <Alert tone="warning">{t("table.reconnecting")}</Alert>;
+
+  if (state.room.phase === "playing") {
+    return (
+      <>
+        {reconnecting}
+        <LiveTable state={state} leaving={leaving} onLeave={leave} />
+      </>
+    );
+  }
+
   return (
     <Page>
-      {status.state === "reconnecting" && <Alert tone="warning">{t("table.reconnecting")}</Alert>}
+      {reconnecting}
       <Lobby state={state} code={code} leaving={leaving} onLeave={leave} />
     </Page>
   );
@@ -109,7 +122,7 @@ function Lobby({ state, code, leaving, onLeave }: Readonly<{ state: InRoom; code
     </Button>
   );
 
-  // Watching from the rail: the full spectator view comes with the new table.
+  // Watching from the rail before the deal; once it starts, spectators see the table.
   if (you.seat === null) {
     return (
       <Screen title={t("table.spectating")} subtitle={turnTime}>
@@ -172,9 +185,6 @@ function Lobby({ state, code, leaving, onLeave }: Readonly<{ state: InRoom; code
         {Math.max(0, Math.ceil(msUntil(state, room.starts_at, now) / 1000))}
       </p>
     );
-  } else if (room.phase === "playing") {
-    title = "table.found.started";
-    action = <p className="text-center text-sm leading-relaxed text-foreground-tertiary">{t("table.found.tableSoon")}</p>;
   }
 
   return (

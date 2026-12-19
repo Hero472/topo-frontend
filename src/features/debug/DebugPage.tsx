@@ -1,8 +1,6 @@
 import PlayingCard from "../game/board/PlayingCard";
-import CenterBoard from "../game/board/CenterBoard";
-import OpponentBoard from "../game/board/OpponentBoard";
-import PlayerBoard from "../game/board/PlayerBoard";
-import type { Card, DeckColor, GameView, Suit } from "../../net";
+import type { Card, DeckColor, GameView, SeatView, Suit } from "../../net";
+import { GameTable } from "../table/GameTable";
 import { Button } from "../../shared/ui";
 import { HandFan, SquarePile, StackFan } from "../game/piles";
 
@@ -42,7 +40,10 @@ const game: GameView = {
   turn: { seat: 0, number: 3, ends_at: 0 },
 };
 
-const ignoreDrop = () => {};
+const seats: SeatView[] = [
+  { player_id: "a", name: "Alice", ready: true, connected: true },
+  { player_id: "b", name: "Bob", ready: true, connected: false },
+];
 
 const suits: Suit[] = ["spades", "hearts", "clubs", "diamonds"];
 const decks: DeckColor[] = ["red", "blue", "black", "white"];
@@ -66,35 +67,31 @@ export default function DebugPage() {
         {suits.map((suit) => (
           <div key={suit} className="flex flex-wrap gap-1">
             {values.map((value) => (
-              <PlayingCard key={value} card={{ suit, value, deck: "red" }} small />
+              <PlayingCard key={value} card={{ suit, value, deck: "red" }} size="sm" />
             ))}
           </div>
         ))}
         <div className="flex flex-wrap gap-1">
           {decks.map((deck) => (
-            <PlayingCard key={deck} card={{ deck }} small />
+            <PlayingCard key={deck} card={{ deck }} size="sm" />
           ))}
         </div>
       </section>
       <section className="flex flex-wrap items-start gap-3">
-        <StackFan cards={[]} stackId="d-empty" emptyLabel="Side" small />
-        <StackFan cards={run("hearts", "red", 2)} stackId="d-2" emptyLabel="" small />
-        <StackFan cards={run("spades", "blue", 5)} stackId="d-5" emptyLabel="" small />
-        <StackFan cards={run("diamonds", "red", 8)} stackId="d-8" emptyLabel="" small />
-        <StackFan cards={run("clubs", "black", 12)} stackId="d-12" emptyLabel="" small />
+        <StackFan cards={[]} stackId="d-empty" emptyLabel="Side" size="sm" />
+        <StackFan cards={run("hearts", "red", 2)} stackId="d-2" emptyLabel="" size="sm" />
+        <StackFan cards={run("spades", "blue", 5)} stackId="d-5" emptyLabel="" size="sm" />
+        <StackFan cards={run("diamonds", "red", 8)} stackId="d-8" emptyLabel="" size="sm" />
+        <StackFan cards={run("clubs", "black", 12)} stackId="d-12" emptyLabel="" size="sm" />
       </section>
       <section className="flex flex-wrap items-start gap-4">
-        <SquarePile top={{ suit: "spades", value: 13, deck: "red" }} under={["blue", "red", "white"]} count={13} stackId="d-p" emptyLabel="" small />
-        <SquarePile top={{ deck: "blue" }} under={["red", "blue"]} count={68} stackId="d-draw" emptyLabel="" small />
-        <SquarePile top={null} under={[]} count={0} stackId="d-none" emptyLabel="Draw" small />
+        <SquarePile top={{ suit: "spades", value: 13, deck: "red" }} under={["blue", "red", "white"]} count={13} stackId="d-p" emptyLabel="" size="sm" />
+        <SquarePile top={{ deck: "blue" }} under={["red", "blue"]} count={68} stackId="d-draw" emptyLabel="" size="sm" />
+        <SquarePile top={null} under={[]} count={0} stackId="d-none" emptyLabel="Draw" size="sm" />
       </section>
-      <HandFan cards={run("hearts", "red", 6).reverse()} stackId="d-hand" emptyLabel="" small draggable />
-      <HandFan cards={[{ deck: "blue" }, { deck: "red" }, { deck: "blue" }, { deck: "black" }, { deck: "white" }]} stackId="d-opp" emptyLabel="" small />
-      <div className="flex w-full flex-col gap-4">
-        <OpponentBoard board={game.boards[1]} name="Bob" isMyTurn={false} />
-        <CenterBoard scales={game.scales} dealer={game.dealer} onDrop={ignoreDrop} />
-        <PlayerBoard board={game.boards[0]} playerName="Alice" isMyTurn onDrop={ignoreDrop} />
-      </div>
+      <HandFan cards={run("hearts", "red", 6).reverse()} stackId="d-hand" emptyLabel="" size="sm" draggable />
+      <HandFan cards={[{ deck: "blue" }, { deck: "red" }, { deck: "blue" }, { deck: "black" }, { deck: "white" }]} stackId="d-opp" emptyLabel="" size="sm" />
+      <GameTable game={game} seats={seats} you={0} msLeft={23_400} turnMs={30_000} />
     </main>
   );
 }

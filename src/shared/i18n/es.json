@@ -140,9 +140,7 @@
       "title": "Rival encontrado",
       "ready": "Estoy listo",
       "notReady": "Aún no estoy listo",
-      "starting": "Empieza en",
-      "started": "La partida empezó",
-      "tableSoon": "La nueva mesa viene en camino. Por ahora llega hasta aquí."
+      "starting": "Empieza en"
     },
     "seat": {
       "you": "tú",
@@ -159,6 +157,12 @@
       "otherTab": "Esta mesa está abierta en otra pestaña.",
       "wrongVersion": "Hay una nueva versión de Topo. Recarga la página.",
       "dropped": "Se perdió la conexión."
+    },
+    "game": {
+      "yourTurn": "Tu turno",
+      "playing": "Jugando",
+      "leave": "Salir",
+      "leaveConfirm": "¿Salir de la partida? La gana tu rival."
     }
   },
   "invite": {
@@ -199,6 +203,7 @@
     "scale": "A",
     "personal": "Mazo",
     "draw": "Robar",
-    "noCards": "Sin cartas"
+    "noCards": "Sin cartas",
+    "discard": "Descarte"
   }
 }

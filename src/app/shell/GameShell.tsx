@@ -9,9 +9,9 @@ export default function GameShell() {
   return (
     <div className="flex min-h-dvh">
       <Sidebar collapsed />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <main className="flex min-w-0 flex-1 flex-col px-2 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4 sm:py-4">
         <Outlet />
-      </div>
+      </main>
     </div>
   );
 }
