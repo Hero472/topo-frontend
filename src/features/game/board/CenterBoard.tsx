@@ -7,6 +7,8 @@ import { ScaleManager } from "../rules/ScaleManager";
 interface Props {
   scales: (Scale | null)[];
   dealer: DealerView;
+  /** A scale (from 0) was tapped to see all its cards. */
+  onOpenScale?: (index: number) => void;
 }
 
 /**
@@ -14,7 +16,7 @@ interface Props {
  * on phones and all eight in one from desktop up; then the draw pile and
  * the discard pile, which the server doesn't send yet.
  */
-export default function CenterBoard({ scales, dealer }: Readonly<Props>) {
+export default function CenterBoard({ scales, dealer, onOpenScale }: Readonly<Props>) {
   // Face down: the preview only shows which deck each next card is from, nearest first.
   const [next, ...after] = dealer.preview;
 
@@ -29,6 +31,7 @@ export default function CenterBoard({ scales, dealer }: Readonly<Props>) {
             emptyLabel={t("board.scale")}
             size="sm"
             spread={160}
+            onOpen={onOpenScale && (() => onOpenScale(index))}
           />
         ))}
       </div>

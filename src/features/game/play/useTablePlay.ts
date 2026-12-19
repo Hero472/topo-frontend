@@ -107,13 +107,21 @@ export function useTablePlay(state: InRoom): { play: Play; error: string | null 
           : null,
       tap: (stackId, index) => {
         const move = targets.get(stackId);
-        if (move) return send(move.action);
-        if (stackId === DRAW_PILE && (step === "draw" || step === "unknown")) return send({ type: "draw" });
+        if (move) {
+          send(move.action);
+          return true;
+        }
+        if (stackId === DRAW_PILE && (step === "draw" || step === "unknown")) {
+          send({ type: "draw" });
+          return true;
+        }
         if (index !== null && movesFrom(stackId, index).length > 0) {
           const same = selected?.stackId === stackId && selected.index === index;
-          return setSelected(same ? null : { stackId, index });
+          setSelected(same ? null : { stackId, index });
+          return true;
         }
         setSelected(null);
+        return targets.size > 0; // it put the picked card back
       },
       drop: (event: CardDropEvent) => {
         const source = sourceOf(event.sourceStackId, event.sourceIndex);

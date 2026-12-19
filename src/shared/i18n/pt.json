@@ -214,6 +214,9 @@
     "endsTurn": "Encerra a vez",
     "wins": "Você vence!",
     "endsTurnNote": "Uma pilha lateral encerra sua vez",
-    "winsNote": "Coloque numa pilha lateral para vencer!"
+    "winsNote": "Coloque numa pilha lateral para vencer!",
+    "sideTitle": "Pilha lateral",
+    "scaleTitle": "Escala",
+    "stackOrder": "Da carta de baixo à de cima"
   }
 }
