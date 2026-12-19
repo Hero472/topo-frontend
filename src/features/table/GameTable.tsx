@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { boardOf, type GameView, type SeatView } from "../../net";
 import { t } from "../../shared/i18n";
 import { Button, ClockIcon, TrophyIcon } from "../../shared/ui";
@@ -8,6 +8,7 @@ import { StackSheet } from "../game/board/StackSheet";
 import { PlayerBar } from "../game/board/PlayerBar";
 import { FeedbackToggles } from "../game/feedback/FeedbackToggles";
 import { usePlay } from "../game/play/PlayContext";
+import { useFitTable } from "./useFitTable";
 
 /** The pile shown in full: a seat's side stack, or a scale. Both count from 0. */
 type Opened = { seat: number; stack: number } | { scale: number };
@@ -20,6 +21,8 @@ interface Props {
   /** Time left in the turn, and a turn's full length, in ms. */
   msLeft: number;
   turnMs: number;
+  /** The table is the whole screen: close it up rather than scroll. */
+  fit?: boolean;
   leaving?: boolean;
   onLeave?: () => void;
 }
@@ -30,12 +33,14 @@ interface Props {
  * of you. A spectator sees seat 0 at the bottom. Moves come from the
  * play context around it; without one, nothing moves.
  */
-export function GameTable({ game, seats, you, msLeft, turnMs, leaving = false, onLeave }: Readonly<Props>) {
+export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, leaving = false, onLeave }: Readonly<Props>) {
   const bottom = you ?? 0;
   const top = 1 - bottom;
   const near = boardOf(game, bottom);
   const far = boardOf(game, top);
   const play = usePlay();
+  const table = useRef<HTMLDivElement>(null);
+  useFitTable(table, game, fit);
   const [opened, setOpened] = useState<Opened | null>(null);
 
   // Read from the live game, so an open pile keeps up with it.
@@ -64,11 +69,11 @@ export function GameTable({ game, seats, you, msLeft, turnMs, leaving = false, o
   return (
     <>
       {/* A tap on the felt puts the picked card back. */}
-      <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-2 sm:gap-3" onClick={() => play.tap("", null)}>
+      <div ref={table} className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-2 sm:gap-3 flat:grid flat:grid-cols-[auto_1fr] flat:grid-rows-[auto_1fr_1fr_auto] flat:gap-x-4 flat:gap-y-1" onClick={() => play.tap("", null)}>
         {bar(top)}
-        {far && <BoardSide board={far} idPrefix="opponent-" size="xs" handSize="xs" spread={140} handAbove onOpenStack={(stack) => setOpened({ seat: top, stack })} />}
+        {far && <BoardSide board={far} idPrefix="opponent-" size="xs" handSize="xs" handAbove onOpenStack={(stack) => setOpened({ seat: top, stack })} />}
         {/* The middle takes the height to spare, and sits in the centre of it. */}
-        <div className="my-1 flex flex-1 items-center border-y border-border-primary/50 py-2 sm:my-2 sm:py-4">
+        <div className="my-1 flex flex-1 items-center border-y border-border-primary/50 py-2 sm:my-2 sm:py-4 beside:my-0 beside:py-3 flat:col-start-2 flat:row-span-3 flat:row-start-1 flat:border-0 flat:py-0">
           <CenterBoard scales={game.scales} dealer={game.dealer} onOpenScale={(scale) => setOpened({ scale })} />
         </div>
         {near && (
@@ -86,7 +91,7 @@ export function GameTable({ game, seats, you, msLeft, turnMs, leaving = false, o
         {bar(bottom)}
         {onLeave && (
           // Phones keep the right corner free for the chat button.
-          <div className="grid grid-cols-3 items-center">
+          <div className="grid grid-cols-3 items-center flat:col-start-2 flat:row-start-4">
             <FeedbackToggles />
             <Button variant="ghost" size="sm" className="justify-self-center" loading={leaving} onClick={onLeave}>
               {t("table.game.leave")}

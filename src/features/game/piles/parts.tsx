@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { t } from "../../../shared/i18n";
 import { cn } from "../../../shared/lib/cn";
 import type { Hint } from "../play/PlayContext";
@@ -11,7 +12,7 @@ export function EmptySlot({ label, size }: Readonly<{ label: string; size?: Card
       className={cn(
         cardWidth(size),
         "flex aspect-[5/7] items-center justify-center rounded-[7%/5%] border-2 border-dashed border-border-secondary",
-        "bg-background-sunken/40 px-1 text-center text-[10px] leading-tight font-medium text-foreground-quaternary sm:text-xs",
+        "bg-background-sunken/40 px-1 text-center text-[length:min(12px,calc(var(--card)*0.17))] leading-tight font-medium text-foreground-quaternary",
       )}
     >
       {label}
@@ -19,11 +20,11 @@ export function EmptySlot({ label, size }: Readonly<{ label: string; size?: Card
   );
 }
 
-/** How many cards a pile holds. It hangs off the pile's corner, so the top card stays readable. */
-export function CountBadge({ count }: Readonly<{ count: number }>) {
+/** A number about a pile, such as how many cards it holds. It hangs off the corner, so the top card stays readable. */
+export function CornerBadge({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <span className="pointer-events-none absolute -top-2.5 -right-2.5 z-20 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-[10px] font-bold text-foreground-inverse tabular-nums shadow ring-2 ring-background-primary">
-      {count}
+      {children}
     </span>
   );
 }
