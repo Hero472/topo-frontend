@@ -163,6 +163,12 @@
       "playing": "Playing",
       "leave": "Leave",
       "leaveConfirm": "Leave the game? Your opponent wins it."
+    },
+    "play": {
+      "rejected": "That move isn't allowed",
+      "notYourTurn": "It's not your turn",
+      "tooFast": "Slow down a little",
+      "offline": "Connection lost. Try again."
     }
   },
   "invite": {
@@ -204,6 +210,10 @@
     "personal": "Pile",
     "draw": "Draw",
     "noCards": "No cards",
-    "discard": "Discard"
+    "discard": "Discard",
+    "endsTurn": "Ends turn",
+    "wins": "Wins!",
+    "endsTurnNote": "A side stack ends your turn",
+    "winsNote": "Put it on a side stack to win!"
   }
 }

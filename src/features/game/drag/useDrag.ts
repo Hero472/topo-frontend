@@ -1,105 +1,69 @@
 import { useCallback } from "react";
-import { useDragStore } from "./useDragStore";
 import type { CardView } from "../../../net";
+import { useDragStore } from "./useDragStore";
 import type { CardDropEvent } from "./useDropTarget";
+
+/** How far the pointer moves before a press becomes a drag, in px. Less is a tap. */
+const DRAG_THRESHOLD = 6;
 
 interface UseDragOptions {
   card: CardView;
   stackId: string;
+  /** Where the card sits in its pile. */
+  index: number;
   enabled?: boolean;
   onDrop?: (event: CardDropEvent) => void;
+  /** The card was pressed and let go without moving. */
+  onTap?: () => void;
 }
 
-export function useDrag({
-  card,
-  stackId,
-  enabled = true,
-  onDrop,
-}: UseDragOptions) {
-  const startDrag = useDragStore((s) => s.startDrag);
-  const move = useDragStore((s) => s.move);
-  const endDrag = useDragStore((s) => s.endDrag);
-
+/** Pick a card up with the mouse or a finger and drop it on a pile; or just tap it. */
+export function useDrag({ card, stackId, index, enabled = true, onDrop, onTap }: UseDragOptions) {
   const onPointerDown = useCallback(
-  (e: React.PointerEvent<HTMLElement>) => {
-    if (!enabled) return;
+    (e: React.PointerEvent<HTMLElement>) => {
+      if (!enabled || e.button !== 0) return;
+      e.preventDefault();
 
-    e.preventDefault();
+      const target = e.currentTarget;
+      const pointerId = e.pointerId;
+      const startX = e.clientX;
+      const startY = e.clientY;
+      let dragging = false;
+      target.setPointerCapture(pointerId);
+      const store = useDragStore.getState;
 
-    const target = e.currentTarget;
-    const pointerId = e.pointerId;
-
-    target.setPointerCapture(pointerId);
-
-    startDrag(card, stackId, e.clientX, e.clientY);
-
-    function handlePointerMove(ev: PointerEvent) {
-      move(ev.clientX, ev.clientY);
-    }
-
-    function cleanup() {
-      if (target.hasPointerCapture(pointerId)) {
-        target.releasePointerCapture(pointerId);
+      function handleMove(ev: PointerEvent) {
+        if (!dragging) {
+          if (Math.hypot(ev.clientX - startX, ev.clientY - startY) < DRAG_THRESHOLD) return;
+          dragging = true;
+          store().startDrag(card, stackId, index, ev.clientX, ev.clientY);
+        }
+        store().move(ev.clientX, ev.clientY);
       }
 
-      window.removeEventListener(
-        "pointermove",
-        handlePointerMove
-      );
-      window.removeEventListener(
-        "pointerup",
-        handlePointerUp
-      );
-      window.removeEventListener(
-        "pointercancel",
-        handlePointerCancel
-      );
-    }
-
-    function handlePointerUp() {
-      const drag = useDragStore.getState();
-
-      if (
-        drag.card &&
-        drag.sourceStackId &&
-        drag.hoverStackId
-      ) {
-        onDrop?.({
-        card: drag.card,
-        sourceStackId: drag.sourceStackId,
-        targetStackId: drag.hoverStackId,
-        });
+      function handleUp() {
+        const drag = store();
+        if (!dragging) onTap?.();
+        else if (drag.hoverStackId) {
+          onDrop?.({ card, sourceStackId: stackId, sourceIndex: index, targetStackId: drag.hoverStackId });
+        }
+        finish();
       }
 
-      endDrag();
-      cleanup();
-    }
+      function finish() {
+        if (dragging) store().endDrag();
+        if (target.hasPointerCapture(pointerId)) target.releasePointerCapture(pointerId);
+        globalThis.removeEventListener("pointermove", handleMove);
+        globalThis.removeEventListener("pointerup", handleUp);
+        globalThis.removeEventListener("pointercancel", finish);
+      }
 
-    function handlePointerCancel() {
-      endDrag();
-      cleanup();
-    }
-
-    window.addEventListener(
-      "pointermove",
-      handlePointerMove
-    );
-
-    window.addEventListener(
-      "pointerup",
-      handlePointerUp,
-      { once: true }
-    );
-
-    window.addEventListener(
-      "pointercancel",
-      handlePointerCancel,
-      { once: true }
-    );
-  }, [card, stackId, enabled, startDrag, move, endDrag, onDrop]
+      globalThis.addEventListener("pointermove", handleMove);
+      globalThis.addEventListener("pointerup", handleUp);
+      globalThis.addEventListener("pointercancel", finish);
+    },
+    [card, stackId, index, enabled, onDrop, onTap],
   );
 
-  return {
-    onPointerDown,
-  };
+  return { onPointerDown };
 }

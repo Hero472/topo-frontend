@@ -2,32 +2,51 @@ import type { CardSize } from "../cards/cardWidth";
 import type { CardView } from "../../../net";
 import { cn } from "../../../shared/lib/cn";
 import PlayingCard from "../board/PlayingCard";
-import { cardKey } from "../cards/cardKey";
 import { useDrag } from "../drag/useDrag";
 import { useDragStore } from "../drag/useDragStore";
-import type { CardDropEvent } from "../drag/useDropTarget";
+import { usePlay } from "../play/PlayContext";
 
 interface Props {
   card: CardView;
   stackId: string;
-  draggable?: boolean;
-  onCardDrop?: (event: CardDropEvent) => void;
+  /** Where the card sits in its pile. */
+  index: number;
+  /** The pile lets this card move (only a pile's top card can); the rules decide if it may now. */
+  pickable?: boolean;
   size?: CardSize;
   className?: string;
 }
 
-/** A card in a pile that can be picked up. While dragged, a faint copy stays behind. */
-export function PileCard({ card, stackId, draggable = false, onCardDrop, size, className }: Readonly<Props>) {
-  const drag = useDrag({ card, stackId, enabled: draggable, onDrop: onCardDrop });
-  const dragging = useDragStore(
-    (s) => s.dragging && s.sourceStackId === stackId && s.card != null && cardKey(s.card) === cardKey(card),
-  );
+/**
+ * A card in a pile. When you may move it, drag it to a pile or tap it and
+ * then tap the pile; picked, it lifts, and while dragged a faint copy stays.
+ */
+export function PileCard({ card, stackId, index, pickable = false, size, className }: Readonly<Props>) {
+  const play = usePlay();
+  const canPick = pickable && play.canPick(stackId, index);
+  const drag = useDrag({
+    card,
+    stackId,
+    index,
+    enabled: canPick,
+    onDrop: play.drop,
+    onTap: () => play.tap(stackId, index),
+  });
+  const dragging = useDragStore((s) => s.dragging && s.sourceStackId === stackId && s.sourceIndex === index);
+  const picked = !dragging && play.isPicked(stackId, index);
 
   return (
     <div
-      className={cn(draggable && "cursor-grab active:cursor-grabbing", className)}
+      className={cn(
+        "rounded-[7%/5%] transition-transform duration-150",
+        canPick && "cursor-grab touch-none active:cursor-grabbing",
+        picked && "relative z-10 -translate-y-2 shadow-lg ring-2 ring-brand-primary",
+        className,
+      )}
       style={{ opacity: dragging ? 0.35 : 1 }}
-      onPointerDown={draggable ? drag.onPointerDown : undefined}
+      onPointerDown={canPick ? drag.onPointerDown : undefined}
+      // The tap was handled on pointer up; keep the pile and the table from handling it again.
+      onClick={canPick ? (e) => e.stopPropagation() : undefined}
     >
       <PlayingCard card={card} size={size} />
     </div>

@@ -1,4 +1,4 @@
-import type { PlayerId, Reaction, RoomSettings, ServerEvent } from "./bindings";
+import type { Action, PlayerId, Reaction, RoomSettings, ServerEvent } from "./bindings";
 import { createApi, type TopoApi } from "./api";
 import { wsBase } from "./config";
 import { RoomConnection, type ConnectionStatus, type SocketLike } from "./RoomConnection";
@@ -130,6 +130,8 @@ export class RoomClient {
   moveToSide = (handIdx: number, stackIdx: number) =>
     this.#send({ type: "move_to_side", hand_idx: handIdx, stack_idx: stackIdx });
   movePersonalToSide = (stackIdx: number) => this.#send({ type: "move_personal_to_side", stack_idx: stackIdx });
+  /** Any of the moves above, as the rules in `features/game/rules` build them. */
+  play = (action: Action) => this.#send(action);
 
   // ---------------------------------------------------------------------
 
