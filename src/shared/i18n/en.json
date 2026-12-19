@@ -270,6 +270,7 @@
     "winsNote": "Put it on a side stack to win!",
     "sideTitle": "Side stack",
     "scaleTitle": "Scale",
-    "stackOrder": "From the bottom card to the top one"
+    "stackOrder": "From the bottom card to the top one",
+    "discardTitle": "Discard pile"
   }
 }

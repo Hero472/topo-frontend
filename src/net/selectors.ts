@@ -1,4 +1,4 @@
-import type { BoardView, GameView, SeatView } from "./bindings";
+import type { BoardView, Card, DealerView, GameView, SeatView } from "./bindings";
 import { currentGame, type InRoom, type RoomState } from "./roomReducer";
 
 export { currentGame };
@@ -29,6 +29,11 @@ export function seatView(state: RoomState, seat: number): SeatView | null {
 
 export function boardOf(game: GameView, seat: number): BoardView | undefined {
   return game.boards.find((b) => b.seat === seat);
+}
+
+/** The discard pile, oldest card first. Servers from before it was sent leave it out. */
+export function discardOf(dealer: Partial<DealerView>): Card[] {
+  return dealer.discard ?? [];
 }
 
 export function isHost(state: RoomState): boolean {

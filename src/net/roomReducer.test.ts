@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ServerEvent } from "./bindings";
 import { allExamples, event } from "./fixtures";
 import { initialRoomState, roomReducer, type InRoom, type RoomState } from "./roomReducer";
-import { turnStep } from "./selectors";
+import { discardOf, turnStep } from "./selectors";
 
 const NOW = 1_800_000_000_000;
 
@@ -78,6 +78,19 @@ describe("roomReducer", () => {
   it("clears a completed scale", () => {
     const after = apply(midGame(), event("card_moved, a card played onto a scale"), event("scale_completed"));
     expect(game(after).scales[2]).toBeNull();
+  });
+
+  it("shows a finished scale's cards in the discard, and keeps them when cards are drawn", () => {
+    const after = apply(midGame(), event("scale_completed"), event("dealer_updated"));
+    expect(discardOf(game(after).dealer)).toHaveLength(12);
+    expect(discardOf(game(after).dealer).at(-1)).toEqual({ deck: "red", suit: "hearts", value: 12 });
+
+    const drawn = apply(after, event("card_moved, a card Alice drew, as Alice sees it"));
+    expect(discardOf(game(drawn).dealer)).toHaveLength(12);
+  });
+
+  it("reads a dealer without a discard, from an older server, as an empty one", () => {
+    expect(discardOf({ count: 10, preview: [] })).toEqual([]);
   });
 
   it("starts a new turn that needs a draw", () => {

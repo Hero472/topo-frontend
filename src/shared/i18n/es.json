@@ -270,6 +270,7 @@
     "winsNote": "¡Ponla en una pila lateral para ganar!",
     "sideTitle": "Pila lateral",
     "scaleTitle": "Escala",
-    "stackOrder": "De la carta de abajo a la de arriba"
+    "stackOrder": "De la carta de abajo a la de arriba",
+    "discardTitle": "Pila de descarte"
   }
 }

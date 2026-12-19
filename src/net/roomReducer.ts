@@ -184,7 +184,7 @@ function updateBoard(game: GameView, seat: number, change: (board: BoardView) =>
 function takeFrom(game: GameView, zone: Zone): GameView {
   switch (zone.zone) {
     case "dealer":
-      return { ...game, dealer: { count: Math.max(0, game.dealer.count - 1), preview: game.dealer.preview.slice(1) } };
+      return { ...game, dealer: { ...game.dealer, count: Math.max(0, game.dealer.count - 1), preview: game.dealer.preview.slice(1) } };
     case "hand":
       return updateBoard(game, zone.seat, (b) => ({ hand: b.hand.filter((_, i) => i !== zone.index) }));
     case "personal":

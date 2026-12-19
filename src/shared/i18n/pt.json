@@ -270,6 +270,7 @@
     "winsNote": "Coloque numa pilha lateral para vencer!",
     "sideTitle": "Pilha lateral",
     "scaleTitle": "Escala",
-    "stackOrder": "Da carta de baixo à de cima"
+    "stackOrder": "Da carta de baixo à de cima",
+    "discardTitle": "Pilha de descarte"
   }
 }
