@@ -11,19 +11,5 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/app/main.tsx"></script>
-    
-    <!-- Eruda DevTools: Only loads if ?debug=true is in the URL -->
-    <script>
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('debug') === 'true') {
-        const script = document.createElement('script');
-        script.src = '//cdn.jsdelivr.net/npm/eruda';
-        script.onload = function() { 
-          eruda.init(); 
-          console.log("Eruda DevTools Loaded!");
-        };
-        document.head.appendChild(script);
-      }
-    </script>
   </body>
 </html>
