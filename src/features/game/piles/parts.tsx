@@ -19,10 +19,10 @@ export function EmptySlot({ label, size }: Readonly<{ label: string; size?: Card
   );
 }
 
-/** How many cards a pile holds, in the top card's free corner (the rank sits top left). */
+/** How many cards a pile holds. It hangs off the pile's corner, so the top card stays readable. */
 export function CountBadge({ count }: Readonly<{ count: number }>) {
   return (
-    <span className="pointer-events-none absolute top-1 right-1 z-20 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-[10px] font-bold text-foreground-inverse tabular-nums shadow ring-2 ring-background-primary">
+    <span className="pointer-events-none absolute -top-2.5 -right-2.5 z-20 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-primary px-1 text-[10px] font-bold text-foreground-inverse tabular-nums shadow ring-2 ring-background-primary">
       {count}
     </span>
   );

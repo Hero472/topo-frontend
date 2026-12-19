@@ -66,12 +66,13 @@ export function GameTable({ game, seats, you, msLeft, turnMs, leaving = false, o
       {/* A tap on the felt puts the picked card back. */}
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-2 sm:gap-3" onClick={() => play.tap("", null)}>
         {bar(top)}
-        {far && <BoardSide board={far} idPrefix="opponent-" size="xs" handSize="xs" handAbove onOpenStack={(stack) => setOpened({ seat: top, stack })} />}
-        <div className="my-1 border-y border-border-primary/50 py-2 sm:my-2 sm:py-4">
+        {far && <BoardSide board={far} idPrefix="opponent-" size="xs" handSize="xs" spread={140} handAbove onOpenStack={(stack) => setOpened({ seat: top, stack })} />}
+        {/* The middle takes the height to spare, and sits in the centre of it. */}
+        <div className="my-1 flex flex-1 items-center border-y border-border-primary/50 py-2 sm:my-2 sm:py-4">
           <CenterBoard scales={game.scales} dealer={game.dealer} onOpenScale={(scale) => setOpened({ scale })} />
         </div>
         {near && (
-          <div className="relative mt-auto">
+          <div className="relative">
             {/* Over your side, out of the layout, so nothing shifts under the card you hold. */}
             {play.note && (
               <p className="pointer-events-none absolute inset-x-0 -top-6 flex items-center justify-center gap-1.5 text-xs font-medium text-brand-secondary">
