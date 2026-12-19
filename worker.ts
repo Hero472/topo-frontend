@@ -5,6 +5,29 @@ interface CloudflareFetcher {
 
 interface Env {
   ASSETS: CloudflareFetcher;
+  /** Shared with the backend, which then trusts the player IP sent next to it. Set with `wrangler secret put`. */
+  PROXY_SECRET?: string;
+}
+
+const PLAYER_IP = "X-Topo-Client-IP";
+const PROXY_SECRET = "X-Topo-Proxy-Secret";
+
+/**
+ * The request's headers plus the player's own IP, for the backend's limits per IP; without
+ * it, the backend would only see Cloudflare's. Whatever a client sends as these two is dropped.
+ */
+function backendHeaders(request: Request, env: Env): Headers {
+  const headers = new Headers(request.headers);
+  headers.delete(PLAYER_IP);
+  headers.delete(PROXY_SECRET);
+
+  const secret = env.PROXY_SECRET?.trim();
+  const ip = request.headers.get("CF-Connecting-IP"); // Set by Cloudflare; a client can't.
+  if (secret && ip) {
+    headers.set(PLAYER_IP, ip);
+    headers.set(PROXY_SECRET, secret);
+  }
+  return headers;
 }
 
 export default {
@@ -15,17 +38,18 @@ export default {
     // Proxy /api/* and /ws/* requests to the Fly.io backend
     if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/ws/")) {
       const backendUrl = `https://topo.fly.dev${url.pathname}${url.search}`;
+      const headers = backendHeaders(request, env);
 
       // Handle WebSocket upgrade requests
       if (request.headers.get("Upgrade")?.toLowerCase() === "websocket") {
         const proxyReq = new Request(backendUrl, request);
-        return fetch(proxyReq);
+        return fetch(new Request(proxyReq, { headers }));
       }
 
       // Regular HTTP request proxying
       const proxyRequest = new Request(backendUrl, {
         method: request.method,
-        headers: request.headers,
+        headers,
         body: request.method !== "GET" && request.method !== "HEAD" ? request.body : undefined,
         redirect: "manual",
       });

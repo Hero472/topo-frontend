@@ -18,6 +18,9 @@ Cloudflare builds from the repository root:
 - **Build command:** `pnpm install --frozen-lockfile && pnpm build`
 - **Output:** `dist/`. The Worker (`worker.ts`, configured in `wrangler.toml`) serves it and proxies `/api` and `/ws` to the backend. The Pages project uses `functions/` for the same proxy.
 
+- **Secret:** `PROXY_SECRET` (32 or more random characters), the same in the Worker and in the backend. With it, the Worker tells the backend each player's IP, so the limits per IP count players and not Cloudflare. Without it everything works, but players share those limits.
+- **Headers:** `public/_headers` has the security headers. A new outside host (API, images, fonts) must be added to its `Content-Security-Policy`.
+
 ## Folders
 
 ```
