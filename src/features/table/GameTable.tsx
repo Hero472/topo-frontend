@@ -44,6 +44,9 @@ export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, over 
   const table = useRef<HTMLDivElement>(null);
   useFitTable(table, game, fit);
   const [opened, setOpened] = useState<Opened | null>(null);
+  // Whose turn it is shows on their side for as long as it lasts.
+  const glow = (seat: number) => (over || game.turn.seat !== seat ? null : seat === you ? "you" : "other");
+  const yourWait = !over && you !== null && game.turn.seat !== you;
 
   // Read from the live game, so an open pile keeps up with it.
   const openedPile = () => {
@@ -66,7 +69,7 @@ export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, over 
       name={seats[seat]?.name ?? "…"}
       you={seat === you}
       connected={seats[seat]?.connected ?? true}
-      active={game.turn.seat === seat}
+      active={!over && game.turn.seat === seat}
       msLeft={msLeft}
       turnMs={turnMs}
     />
@@ -77,7 +80,7 @@ export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, over 
       {/* A tap on the felt puts the picked card back. */}
       <div ref={table} className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-2 sm:gap-3 flat:grid flat:grid-cols-[auto_1fr] flat:grid-rows-[auto_1fr_1fr_auto] flat:gap-x-4 flat:gap-y-1" onClick={() => play.tap("", null)}>
         {bar(top)}
-        {far && <BoardSide board={far} idPrefix="opponent-" size="xs" handSize="xs" handAbove onOpenStack={(stack) => setOpened({ seat: top, stack })} />}
+        {far && <BoardSide board={far} idPrefix="opponent-" size="xs" handSize="xs" handAbove glow={glow(top)} onOpenStack={(stack) => setOpened({ seat: top, stack })} />}
         {/* The middle takes the height to spare, and sits in the centre of it. */}
         <div className="my-1 flex flex-1 items-center border-y border-border-primary/50 py-2 sm:my-2 sm:py-4 beside:my-0 beside:py-3 flat:col-start-2 flat:row-span-3 flat:row-start-1 flat:border-0 flat:py-0">
           <CenterBoard scales={game.scales} dealer={game.dealer} onOpenScale={(scale) => setOpened({ scale })} onOpenDiscard={() => setOpened("discard")} />
@@ -91,7 +94,7 @@ export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, over 
                 {t(play.note === "wins" ? "board.winsNote" : "board.endsTurnNote")}
               </p>
             )}
-            <BoardSide board={near} idPrefix="" size="sm" handSize="md" onOpenStack={(stack) => setOpened({ seat: bottom, stack })} />
+            <BoardSide board={near} idPrefix="" size="sm" handSize="md" glow={glow(bottom)} dim={yourWait} onOpenStack={(stack) => setOpened({ seat: bottom, stack })} />
           </div>
         )}
         {bar(bottom)}

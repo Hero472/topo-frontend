@@ -17,8 +17,9 @@ const card = (n: number): Card => ({
 const cards = (count: number, from = 0) => Array.from({ length: count }, (_, i) => card(from + i));
 
 /**
- * `/debug/table?stacks=8&scales=8&run=12&discard=24`: a full-screen table with stacks of up to
- * that many cards and that many scales of `run` cards, and a discard pile, to see how it fits.
+ * `/debug/table?stacks=8&scales=8&run=12&discard=24&turn=1`: a full-screen table with stacks of up to
+ * that many cards and that many scales of `run` cards, and a discard pile, to see how it fits;
+ * `turn` is the seat playing (you are 0).
  * The buttons replay how a game ends.
  */
 export default function DebugTable() {
@@ -40,7 +41,7 @@ export default function DebugTable() {
       i < number("scales", 3) ? { scale_idx: i, cards: cards(run).map((c, n) => ({ ...c, value: i === 1 && n === run - 1 ? 13 : n + 1 })) } : null,
     ),
     dealer: { count: 40, preview: ["blue", "red", "blue"], discard: cards(number("discard", 24)) },
-    turn: { seat: 0, number: 9, ends_at: 0 },
+    turn: { seat: number("turn", 0), number: 9, ends_at: 0 },
   };
 
   const [ending, setEnding] = useState<Ending | null>(null);

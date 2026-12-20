@@ -24,13 +24,17 @@ export function PlayerBar({ name, you = false, connected = true, active, msLeft,
       className={cn(
         "relative flex w-full items-center gap-2 overflow-hidden rounded-xl px-2.5 py-1.5 transition-colors",
         active && you && "animate-your-turn motion-reduce:animate-none",
-        active ? "bg-brand-tertiary ring-1 ring-brand-primary/60" : "bg-background-secondary/60",
+        // Brass is yours; the opponent's turn has a quieter light, so the two can't be confused.
+        active && you && "bg-brand-tertiary ring-1 ring-brand-primary/60",
+        active && !you && "bg-foreground-tertiary/10 ring-1 ring-foreground-tertiary/40",
+        !active && "bg-background-secondary/60",
       )}
     >
       <span
         className={cn(
           "flex size-7 shrink-0 items-center justify-center rounded-lg text-sm font-bold",
-          active ? "bg-brand-primary text-foreground-inverse" : "bg-border-secondary text-foreground-primary",
+          active && you ? "bg-brand-primary text-foreground-inverse" : "bg-border-secondary text-foreground-primary",
+          active && !you && "ring-1 ring-foreground-tertiary/60",
         )}
         aria-hidden="true"
       >
@@ -43,7 +47,7 @@ export function PlayerBar({ name, you = false, connected = true, active, msLeft,
       {!connected && <Badge tone="warning">{t("table.seat.away")}</Badge>}
       {active && (
         <span className="flex shrink-0 items-baseline gap-2" aria-live="off">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-primary">
+          <span className={cn("text-xs font-bold uppercase tracking-wider", you ? "text-brand-primary" : "text-foreground-tertiary")}>
             {you ? t("table.game.yourTurn") : t("table.game.playing")}
           </span>
           <span
@@ -60,7 +64,7 @@ export function PlayerBar({ name, you = false, connected = true, active, msLeft,
         <span
           className={cn(
             "absolute bottom-0 left-0 h-0.5 transition-[width] duration-300 ease-linear",
-            hurry ? "bg-state-error" : "bg-brand-primary",
+            hurry ? "bg-state-error" : you ? "bg-brand-primary" : "bg-foreground-tertiary",
           )}
           style={{ width: `${Math.min(100, (msLeft / turnMs) * 100)}%` }}
           aria-hidden="true"
