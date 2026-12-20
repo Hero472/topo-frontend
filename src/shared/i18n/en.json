@@ -60,6 +60,21 @@
     "soon": "Soon",
     "language": "Language"
   },
+  "site": {
+    "title": "Topo, the card game"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address leads nowhere. If someone sent you a link, ask them for a new one.",
+    "cta": "Back to the menu"
+  },
+  "crash": {
+    "title": "Something went wrong",
+    "text": "It's our fault, not yours. If you were in a game, reload quickly: your seat is kept for a moment.",
+    "reload": "Reload",
+    "home": "Back to the menu",
+    "details": "Details"
+  },
   "comingSoon": {
     "title": "Coming soon",
     "text": "This part of Topo needs player accounts, which are on the way. For now you can play with a room link.",

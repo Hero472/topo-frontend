@@ -11,10 +11,8 @@ export function useWakeLock(isActive: boolean = true) {
       try {
         const wakeLock = await navigator.wakeLock.request('screen');
         wakeLockRef.current = wakeLock;
-        console.log('Screen Wake Lock active');
-      } catch (err) {
-        // Wake lock request failed (e.g., battery saver mode, or no user gesture yet)
-        console.warn('Wake Lock failed:', err);
+      } catch {
+        // Refused (battery saver, or no user gesture yet): the screen may turn off, nothing else changes.
       }
     }
   }, [isActive]);
@@ -23,7 +21,6 @@ export function useWakeLock(isActive: boolean = true) {
     if (wakeLockRef.current !== null) {
       await wakeLockRef.current.release();
       wakeLockRef.current = null;
-      console.log('Screen Wake Lock released');
     }
   }, []);
 

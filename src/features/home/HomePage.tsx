@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { paths } from "../../app/paths";
 import { t, useLanguage } from "../../shared/i18n";
+import { usePageTitle } from "../../shared/hooks/usePageTitle";
 import { BookIcon } from "../../shared/ui";
 import { JoinCodeForm } from "./JoinCodeForm";
 import { OpenTables } from "./OpenTables";
@@ -10,6 +11,7 @@ import { RejoinBanner } from "./RejoinBanner";
 /** The main menu: start or join a game. One column on phones, two on desktop. */
 export default function HomePage() {
   useLanguage();
+  usePageTitle();
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4">

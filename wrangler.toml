@@ -6,3 +6,12 @@ main = "worker.ts"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
+
+# Logs in the Cloudflare dashboard (Workers > topo-frontend > Logs).
+[observability]
+enabled = true
+
+# Not one entry per request: those hold the full URL, and a game's has the player's session token.
+[observability.logs]
+enabled = true
+invocation_logs = false

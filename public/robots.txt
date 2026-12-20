@@ -1,0 +1,3 @@
+# Everything is open. /join/ too: chat apps read it to show a preview of an invite.
+User-agent: *
+Disallow:
