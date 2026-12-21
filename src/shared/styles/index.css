@@ -139,6 +139,8 @@
   html {
     scrollbar-gutter: stable;
     scroll-behavior: smooth;
+    /* Pinching zooms, but two quick taps on cards don't. */
+    touch-action: manipulation;
   }
 
   /* An open modal stops the page behind it from scrolling. */

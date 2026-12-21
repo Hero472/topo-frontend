@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { t, useLanguage } from "../../shared/i18n";
+import { usePageTitle } from "../../shared/hooks/usePageTitle";
 import { Button, Card, ChevronLeftIcon, Page } from "../../shared/ui";
 
 export default function TutorialPage() {
   const navigate = useNavigate();
   useLanguage();
+  usePageTitle(t("nav.learn"));
 
   return (
     <Page width="lg" center={false}>

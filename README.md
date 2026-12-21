@@ -19,29 +19,35 @@ Cloudflare builds from the repository root:
 - **Output:** `dist/`. The Worker (`worker.ts`, configured in `wrangler.toml`) serves it and proxies `/api` and `/ws` to the backend. The Pages project uses `functions/` for the same proxy.
 
 - **Secret:** `PROXY_SECRET` (32 or more random characters), the same in the Worker and in the backend. With it, the Worker tells the backend each player's IP, so the limits per IP count players and not Cloudflare. Without it everything works, but players share those limits.
+- **Logs:** errors in the Worker show in the Cloudflare dashboard (`[observability]` in `wrangler.toml`).
 - **Headers:** `public/_headers` has the security headers. A new outside host (API, images, fonts) must be added to its `Content-Security-Policy`.
 
 ## Folders
 
 ```
 src/
-├─ app/         entry point, router and page layouts
-├─ protocol/    the messages exchanged with the backend
+├─ app/         entry point, router, page frames, the 404 and error pages
+├─ net/         everything about the backend: HTTP API, WebSocket, room state, its types
 ├─ shared/      code with no game knowledge, used by every feature
 │  ├─ ui/       Button, Input, Modal, Select, Switch, Card, Badge
 │  ├─ styles/   global CSS and design tokens
 │  ├─ i18n/     translations (en, es, pt) and the language selector
-│  ├─ hooks/    generic hooks (wake lock, haptics)
-│  └─ lib/      small helpers (cn)
+│  ├─ hooks/    generic hooks (wake lock, page title)
+│  └─ lib/      small helpers (cn, storage, media queries)
 ├─ features/
-│  ├─ menu/     main menu, create game, join, tutorial
-│  ├─ room/     connection (HTTP API, WebSocket), room state, waiting room
-│  ├─ game/     game page, board, cards, drag and drop, rules
-│  └─ debug/    /debug page
-└─ assets/      card images and the tutorial video
+│  ├─ home/     main menu: play, join with a code, open tables
+│  ├─ invite/   what an invite link opens
+│  ├─ table/    a room: waiting screen, live game, result, side panel
+│  ├─ game/     cards, piles, board, dragging, rules, sounds and motion
+│  ├─ player/   the player's name and turn time
+│  ├─ menu/     the tutorial
+│  ├─ placeholder/  "coming soon" pages
+│  └─ debug/    /debug and /debug/table, only with `pnpm dev`
+└─ assets/      the tutorial video
+public/         copied as it is: icons, link preview, security headers, robots.txt
 ```
 
 Rules of thumb:
 - A feature owns its pages, components, state and logic. Put new code in the feature it belongs to.
 - `shared/` never imports from `features/`, and `features/` don't reach into each other's internals unless they have to.
-- Tests sit next to the code they test (`ScaleManager.test.ts`).
+- Tests sit next to the code they test (`ending.test.ts`).

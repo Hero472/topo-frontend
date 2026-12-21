@@ -60,6 +60,21 @@
     "soon": "Pronto",
     "language": "Idioma"
   },
+  "site": {
+    "title": "Topo, el juego de cartas"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esta dirección no lleva a ninguna parte. Si alguien te envió un enlace, pídele uno nuevo.",
+    "cta": "Volver al menú"
+  },
+  "crash": {
+    "title": "Algo salió mal",
+    "text": "Es culpa nuestra, no tuya. Si estabas en una partida, recarga pronto: tu asiento se guarda por un momento.",
+    "reload": "Recargar",
+    "home": "Volver al menú",
+    "details": "Detalles"
+  },
   "comingSoon": {
     "title": "Muy pronto",
     "text": "Esta parte de Topo necesita cuentas de jugador, que vienen en camino. Por ahora puedes jugar con un enlace de sala.",
