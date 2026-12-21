@@ -17,7 +17,7 @@ export default function HomePage() {
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4">
       <h1 className="sr-only">{t("home.title")}</h1>
       <RejoinBanner />
-      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
         <div className="flex flex-col gap-4">
           <PlayPanel />
           <JoinCodeForm />

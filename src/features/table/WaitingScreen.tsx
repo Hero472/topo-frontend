@@ -183,6 +183,7 @@ function Lobby({ state, code, leaving, onLeave }: Readonly<{ state: InRoom; code
       return (
         <Screen title={t("table.searching.title")} subtitle={turnTime} busy>
           <p className="text-center text-sm leading-relaxed text-foreground-tertiary">{t("table.searching.text")}</p>
+          <InvitePanel code={code} />
           {leaveButton}
         </Screen>
       );

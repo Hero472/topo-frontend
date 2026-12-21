@@ -100,7 +100,22 @@
   "home": {
     "title": "Jogar",
     "quickMatch": "Partida rápida",
-    "playFriend": "Jogar com um amigo",
+    "createTable": "Criar mesa",
+    "create": {
+      "title": "Nova mesa",
+      "who": "Quem pode entrar",
+      "private": "Privada",
+      "privateHint": "Só com o seu link ou código",
+      "public": "Pública",
+      "publicHint": "Qualquer pessoa, pelas mesas abertas",
+      "name": "Nome da mesa (opcional)",
+      "nameHint": "Se ficar vazio, aparece o seu nome.",
+      "spectators": "Permitir espectadores",
+      "chat": "Chat e reações",
+      "cancel": "Cancelar",
+      "submit": "Criar mesa",
+      "failed": "Não foi possível criar a mesa. Verifique sua conexão e tente de novo."
+    },
     "startFailed": "Não foi possível iniciar a partida. Verifique sua conexão e tente de novo.",
     "learn": "Novo no Topo? Aprenda as regras",
     "rejoin": {
@@ -135,7 +150,7 @@
     },
     "searching": {
       "title": "Procurando um adversário…",
-      "text": "Você vai sentar assim que alguém escolher o mesmo tempo de turno."
+      "text": "A partida é preparada assim que alguém se sentar. Você também pode convidar alguém com o link."
     },
     "invite": {
       "title": "Convide um amigo",
