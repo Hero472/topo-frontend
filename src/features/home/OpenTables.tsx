@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { paths } from "../../app/paths";
 import { t, useLanguage } from "../../shared/i18n";
-import { Button, buttonClasses, Card, ClockIcon, Spinner } from "../../shared/ui";
+import { Badge, Button, buttonClasses, Card, ClockIcon, Spinner } from "../../shared/ui";
 import { formatTurnTime } from "../player/turnTime";
 import { useOpenTables } from "./useOpenTables";
 
@@ -45,6 +45,13 @@ export function OpenTables() {
                   {formatTurnTime(room.settings.turn_seconds)}
                   {room.settings.name && <span className="truncate">· {room.host_name}</span>}
                 </span>
+                {/* Only what differs from a usual table, so most rows stay short. */}
+                {(room.settings.allow_spectators || !room.settings.chat) && (
+                  <span className="mt-1 flex flex-wrap gap-1">
+                    {room.settings.allow_spectators && <Badge>{t("invite.spectators")}</Badge>}
+                    {!room.settings.chat && <Badge>{t("invite.chatOff")}</Badge>}
+                  </span>
+                )}
               </span>
               <Link to={paths.table(room.invite_code)} className={buttonClasses({ variant: "secondary", size: "sm" })}>
                 {t("home.tables.sit")}
