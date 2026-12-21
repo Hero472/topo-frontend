@@ -8,31 +8,27 @@ import { Alert, Button, Card, PlayIcon, UsersIcon } from "../../shared/ui";
 import { NameEditor } from "../player/NameEditor";
 import { TurnTimePicker } from "../player/TurnTimePicker";
 import { useTurnSeconds } from "../player/turnTime";
-
-type Busy = "quick" | "friend" | null;
+import { CreateTableModal } from "./CreateTableModal";
 
 /** Who you are, how long turns last, and the two ways to start a game. */
 export function PlayPanel() {
   useLanguage();
   const navigate = useNavigate();
   const [turnSeconds, setTurnSeconds] = useTurnSeconds();
-  const [busy, setBusy] = useState<Busy>(null);
+  const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [creating, setCreating] = useState(false);
 
-  const start = async (kind: Exclude<Busy, null>) => {
+  const quickMatch = async () => {
     if (busy) return;
-    setBusy(kind);
+    setBusy(true);
     setFailed(false);
     try {
-      const code =
-        kind === "quick"
-          ? (await withSession(api, (token) => api.quickMatch(token, { turn_seconds: turnSeconds }))).invite_code
-          : (await withSession(api, (token) => api.createRoom(token, { turn_seconds: turnSeconds, visibility: "private" })))
-              .invite_code;
-      navigate(paths.table(code), { state: { from: kind } });
+      const { invite_code } = await withSession(api, (token) => api.quickMatch(token, { turn_seconds: turnSeconds }));
+      navigate(paths.table(invite_code));
     } catch {
       setFailed(true);
-      setBusy(null);
+      setBusy(false);
     }
   };
 
@@ -40,17 +36,19 @@ export function PlayPanel() {
     <Card className="gap-5">
       <NameEditor />
 
-      <Button variant="primary" size="lg" fullWidth icon={<PlayIcon />} loading={busy === "quick"} disabled={busy !== null} onClick={() => start("quick")}>
+      <Button variant="primary" size="lg" fullWidth icon={<PlayIcon />} loading={busy} onClick={quickMatch}>
         {t("home.quickMatch")}
       </Button>
 
       <TurnTimePicker value={turnSeconds} onChange={setTurnSeconds} />
 
-      <Button variant="secondary" size="lg" fullWidth icon={<UsersIcon />} loading={busy === "friend"} disabled={busy !== null} onClick={() => start("friend")}>
-        {t("home.playFriend")}
+      <Button variant="secondary" size="lg" fullWidth icon={<UsersIcon />} disabled={busy} onClick={() => setCreating(true)}>
+        {t("home.createTable")}
       </Button>
 
       {failed && <Alert tone="error">{t("home.startFailed")}</Alert>}
+
+      <CreateTableModal open={creating} onClose={() => setCreating(false)} turnSeconds={turnSeconds} onTurnSecondsChange={setTurnSeconds} />
     </Card>
   );
 }

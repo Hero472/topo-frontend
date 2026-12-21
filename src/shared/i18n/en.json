@@ -100,7 +100,22 @@
   "home": {
     "title": "Play",
     "quickMatch": "Quick match",
-    "playFriend": "Play with a friend",
+    "createTable": "Create table",
+    "create": {
+      "title": "New table",
+      "who": "Who can join",
+      "private": "Private",
+      "privateHint": "Only people with your link or code",
+      "public": "Public",
+      "publicHint": "Anyone, from the open tables",
+      "name": "Table name (optional)",
+      "nameHint": "Without one, your name is shown.",
+      "spectators": "Let people watch",
+      "chat": "Chat and reactions",
+      "cancel": "Cancel",
+      "submit": "Create table",
+      "failed": "Could not create the table. Check your connection and try again."
+    },
     "startFailed": "Could not start a game. Check your connection and try again.",
     "learn": "New to Topo? Learn the rules",
     "rejoin": {
