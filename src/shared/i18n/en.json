@@ -1,0 +1,291 @@
+{
+  "common": {
+    "back": "back"
+  },
+  "tutorial": {
+    "title": "Topo Tutorial",
+    "objective": {
+      "title": "Objective",
+      "text": "Your goal is to empty your 13-card personal pile. To do this, build scales in the central piles from Ace to Queen and play the cards from your personal pile onto them."
+    },
+    "board": {
+      "title": "The Board",
+      "central": "Central Piles",
+      "centralText": "Build scales here from Ace (A) to Queen (Q). Kings (K) act as wild cards.",
+      "side": "Side Piles",
+      "sideText": "You have 4 side piles. Cards placed here form stacks and can be used to help organize your hand and prepare future plays.",
+      "personal": "Personal Pile",
+      "personalText": "You start with 13 cards in your personal pile. Your objective is to play all of them onto the central piles."
+    },
+    "howToPlay": {
+      "title": "How to Play",
+      "step1": "Draw cards until you have 5 cards in your hand.",
+      "step2": "Play as many cards as you can. If you have an Ace, you can use it to start a new central scale. Then continue the scale in order.",
+      "step3": "Use your side piles to store cards and help you set up future plays.",
+      "step4": "End your turn by placing a card onto one of your 4 side piles."
+    },
+    "scales": {
+      "title": "Building Scales",
+      "text": "Central piles must be built in order, starting with an Ace and continuing through Queen.",
+      "example": "A → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → J → Q",
+      "ace": "An Ace can only be used to start a new scale.",
+      "king": "A King is a wild card and can represent any card needed to continue a scale."
+    },
+    "king": {
+      "title": "The King",
+      "text": "Kings are wild cards. They can be used as any card needed to continue a scale.",
+      "cannotStart": "A King cannot be used to start a new scale. Every scale must begin with an Ace.",
+      "noDoubleKing": "You cannot use Kings twice in a row in the same scale."
+    },
+    "turn": {
+      "title": "Your Turn",
+      "text": "At the start of your turn, draw cards until you have 5 cards. Then play cards from your hand and your personal pile whenever possible.",
+      "ending": "When you are finished playing, place one card onto one of your 4 side piles. This ends your turn."
+    },
+    "winning": {
+      "title": "How to Win",
+      "text": "Keep moving cards from your personal pile onto the central scales. The first player to completely empty their 13-card personal pile and end the turn with their last card in the hand wins!"
+    }
+  },
+  "nav": {
+    "main": "Main",
+    "play": "Play",
+    "friends": "Friends",
+    "leaderboard": "Leaderboard",
+    "learn": "Learn",
+    "profile": "Profile",
+    "playNow": "Play now",
+    "guest": "Guest",
+    "signInSoon": "Accounts coming soon",
+    "soon": "Soon",
+    "language": "Language"
+  },
+  "site": {
+    "title": "Topo, the card game"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address leads nowhere. If someone sent you a link, ask them for a new one.",
+    "cta": "Back to the menu"
+  },
+  "crash": {
+    "title": "Something went wrong",
+    "text": "It's our fault, not yours. If you were in a game, reload quickly: your seat is kept for a moment.",
+    "reload": "Reload",
+    "home": "Back to the menu",
+    "details": "Details"
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "text": "This part of Topo needs player accounts, which are on the way. For now you can play with a room link.",
+    "cta": "Play a game"
+  },
+  "player": {
+    "playingAs": "Playing as",
+    "edit": "Change your name",
+    "nameLabel": "Your name",
+    "save": "Save",
+    "cancel": "Cancel",
+    "errors": {
+      "tooShort": "At least 2 characters.",
+      "tooLong": "20 characters at most.",
+      "invalid": "That name can't be used. Try another.",
+      "network": "Could not save. Check your connection.",
+      "tooOften": "Too many changes. Try again in a few minutes."
+    }
+  },
+  "turnTime": {
+    "label": "Time per turn"
+  },
+  "home": {
+    "title": "Play",
+    "quickMatch": "Quick match",
+    "playFriend": "Play with a friend",
+    "startFailed": "Could not start a game. Check your connection and try again.",
+    "learn": "New to Topo? Learn the rules",
+    "rejoin": {
+      "text": "You still have a seat at a table.",
+      "button": "Rejoin"
+    },
+    "join": {
+      "label": "Join with a code",
+      "placeholder": "XK7 M2P or an invite link",
+      "button": "Join",
+      "invalid": "That does not look like a table code."
+    },
+    "tables": {
+      "title": "Open tables",
+      "refresh": "Refresh",
+      "sit": "Sit down",
+      "empty": "No open tables right now. Start a quick match and the next player will find you.",
+      "error": "Could not load the tables. Check your connection."
+    }
+  },
+  "table": {
+    "connecting": "Joining the table…",
+    "cancel": "Cancel",
+    "leave": "Leave table",
+    "backToMenu": "Back to the menu",
+    "reconnecting": "Connection lost. Reconnecting…",
+    "turnTime": "Turn:",
+    "spectating": "You are watching this table",
+    "knocking": {
+      "title": "Waiting for the host",
+      "text": "The host has to let you in."
+    },
+    "searching": {
+      "title": "Looking for an opponent…",
+      "text": "You will be seated as soon as someone picks the same turn time."
+    },
+    "invite": {
+      "title": "Invite a friend",
+      "copy": "Copy link",
+      "copied": "Copied!",
+      "share": "Share",
+      "shareText": "Play Topo with me",
+      "qrAlt": "QR code with the invite link",
+      "orCode": "Or give them the code"
+    },
+    "knock": {
+      "wants": "wants to join",
+      "letIn": "Let in",
+      "no": "No"
+    },
+    "found": {
+      "title": "Opponent found",
+      "ready": "I am ready",
+      "notReady": "Not ready yet",
+      "starting": "Starting in"
+    },
+    "seat": {
+      "you": "you",
+      "ready": "Ready",
+      "notReady": "Not ready",
+      "away": "Away"
+    },
+    "closed": {
+      "title": "You are not at the table",
+      "roomClosed": "This table has closed.",
+      "roomFull": "Someone took the seat first. Try another table.",
+      "removed": "The host did not let you in.",
+      "needsInvite": "This table is private and its host is away. Ask for the invite link.",
+      "otherTab": "This table is open in another tab.",
+      "wrongVersion": "A new version of Topo is out. Reload the page.",
+      "dropped": "The connection was lost."
+    },
+    "game": {
+      "yourTurn": "Your turn",
+      "playing": "Playing",
+      "leave": "Leave",
+      "leaveConfirm": "Leave the game? Your opponent wins it."
+    },
+    "play": {
+      "rejected": "That move isn't allowed",
+      "notYourTurn": "It's not your turn",
+      "tooFast": "Slow down a little",
+      "offline": "Connection lost. Try again."
+    },
+    "result": {
+      "won": "You win!",
+      "lost": "You lose",
+      "draw": "Draw",
+      "winner": "Winner:",
+      "gone": "Opponent",
+      "score": "Games won",
+      "draws": "Draws:",
+      "cardsPlayed": "Cards on scales",
+      "cardsLeft": "Cards left",
+      "turns": "Turns:",
+      "time": "Time:",
+      "rematch": "Play again",
+      "newOpponent": "Wait for a new opponent",
+      "reason": {
+        "cleared": "The personal pile is empty and the last card is down.",
+        "opponent_left": "A player left the table.",
+        "opponent_gone": "A player lost the connection and didn't come back.",
+        "missed_turns": "A player let 3 turns in a row run out.",
+        "no_moves_left": "Nobody had a move left."
+      }
+    },
+    "panel": {
+      "title": "At the table",
+      "chat": "Chat",
+      "log": "Log",
+      "reactions": "Reactions",
+      "unread": "unread",
+      "write": "Write a message",
+      "send": "Send",
+      "notSent": "Not sent. Try again.",
+      "noChat": "No messages yet. Say hello!",
+      "noLog": "The moves of the game will show up here.",
+      "started": "The game began",
+      "drew": "drew cards:",
+      "completed": "complete!",
+      "timeout": "ran out of time",
+      "stuck": "had no moves left"
+    },
+    "reaction": {
+      "hello": "Hello!",
+      "well_played": "Well played",
+      "good_game": "Good game",
+      "thanks": "Thanks",
+      "wow": "Wow",
+      "laugh": "Haha",
+      "thinking": "Thinking…",
+      "oops": "Oops"
+    },
+    "feedback": {
+      "sound": "Sound",
+      "vibration": "Vibration"
+    }
+  },
+  "invite": {
+    "eyebrow": "You are invited",
+    "tableOf": "Table of",
+    "emptyTable": "An empty table",
+    "online": "at the table",
+    "away": "away right now",
+    "settings": "How this table plays",
+    "public": "Public",
+    "private": "Private",
+    "chatOn": "Chat on",
+    "chatOff": "No chat",
+    "spectators": "Spectators allowed",
+    "notNow": "Not now",
+    "retry": "Try again",
+    "action": {
+      "join": "Sit down",
+      "return": "Back to your seat",
+      "knock": "Ask to join",
+      "watch": "Watch"
+    },
+    "note": {
+      "knock": "This table is private. The host will be asked to let you in.",
+      "noHost": "This table is private and nobody is there to let you in. Ask for the invite link.",
+      "full": "Both seats are taken.",
+      "spectator": "Both seats are taken, but you can watch."
+    },
+    "errors": {
+      "title": "Table not available",
+      "notFound": "There is no open table with that code. Check it and try again.",
+      "tooMany": "Too many wrong codes. Wait a minute and try again.",
+      "network": "Could not reach the server. Check your connection."
+    }
+  },
+  "board": {
+    "side": "Side",
+    "scale": "A",
+    "personal": "Pile",
+    "draw": "Draw",
+    "noCards": "No cards",
+    "discard": "Discard",
+    "endsTurn": "Ends turn",
+    "wins": "Wins!",
+    "endsTurnNote": "A side stack ends your turn",
+    "winsNote": "Put it on a side stack to win!",
+    "sideTitle": "Side stack",
+    "scaleTitle": "Scale",
+    "stackOrder": "From the bottom card to the top one",
+    "discardTitle": "Discard pile"
+  }
+}

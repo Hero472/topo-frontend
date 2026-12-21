@@ -1,0 +1,291 @@
+{
+  "common": {
+    "back": "Atrás"
+  },
+  "tutorial": {
+    "title": "Tutorial de Topo",
+    "objective": {
+      "title": "Objetivo",
+      "text": "Tu objetivo es vaciar tu pila personal de 13 cartas. Para hacerlo, construye escalas en las pilas centrales desde el As hasta la Reina y juega las cartas de tu pila personal sobre ellas."
+    },
+    "board": {
+      "title": "El tablero",
+      "central": "Pilas centrales",
+      "centralText": "Construye escalas aquí desde el As (A) hasta la Reina (Q). Los Reyes (K) funcionan como comodines.",
+      "side": "Pilas laterales",
+      "sideText": "Tienes 4 pilas laterales. Las cartas colocadas aquí forman pilas y pueden ayudarte a organizar tu mano y preparar futuras jugadas.",
+      "personal": "Pila personal",
+      "personalText": "Comienzas con 13 cartas en tu pila personal. Tu objetivo es jugar todas esas cartas en las pilas centrales."
+    },
+    "howToPlay": {
+      "title": "Cómo jugar",
+      "step1": "Roba cartas hasta tener 5 cartas en tu mano.",
+      "step2": "Juega tantas cartas como puedas. Si tienes un As, puedes usarlo para comenzar una nueva escala central. Luego continúa la escala en orden.",
+      "step3": "Usa tus pilas laterales para guardar cartas y preparar futuras jugadas.",
+      "step4": "Termina tu turno colocando una carta en una de tus 4 pilas laterales."
+    },
+    "scales": {
+      "title": "Construyendo escalas",
+      "text": "Las pilas centrales deben construirse en orden, comenzando con un As y continuando hasta la Reina.",
+      "example": "A → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → J → Q",
+      "ace": "Un As solo puede utilizarse para comenzar una nueva escala.",
+      "king": "Un Rey es un comodín y puede representar cualquier carta necesaria para continuar una escala."
+    },
+    "king": {
+      "title": "El Rey",
+      "text": "Los Reyes son comodines. Pueden utilizarse como cualquier carta necesaria para continuar una escala.",
+      "cannotStart": "Un Rey no puede utilizarse para comenzar una nueva escala. Toda escala debe comenzar con un As.",
+      "noDoubleKing": "No puedes usar Reyes dos veces seguidas en la misma escala."
+    },
+    "turn": {
+      "title": "Tu turno",
+      "text": "Al comienzo de tu turno, roba cartas hasta tener 5 cartas. Luego juega cartas de tu mano y de tu pila personal siempre que sea posible.",
+      "ending": "Cuando termines de jugar, coloca una carta en una de tus 4 pilas laterales. Esto termina tu turno."
+    },
+    "winning": {
+      "title": "Cómo ganar",
+      "text": "Sigue colocando cartas de tu pila personal en las escalas centrales. ¡El primer jugador que vacíe completamente su pila personal de 13 cartas y termine el turno con su última carta en la mano gana!"
+    }
+  },
+  "nav": {
+    "main": "Principal",
+    "play": "Jugar",
+    "friends": "Amigos",
+    "leaderboard": "Clasificación",
+    "learn": "Aprender",
+    "profile": "Perfil",
+    "playNow": "Jugar ahora",
+    "guest": "Invitado",
+    "signInSoon": "Cuentas muy pronto",
+    "soon": "Pronto",
+    "language": "Idioma"
+  },
+  "site": {
+    "title": "Topo, el juego de cartas"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esta dirección no lleva a ninguna parte. Si alguien te envió un enlace, pídele uno nuevo.",
+    "cta": "Volver al menú"
+  },
+  "crash": {
+    "title": "Algo salió mal",
+    "text": "Es culpa nuestra, no tuya. Si estabas en una partida, recarga pronto: tu asiento se guarda por un momento.",
+    "reload": "Recargar",
+    "home": "Volver al menú",
+    "details": "Detalles"
+  },
+  "comingSoon": {
+    "title": "Muy pronto",
+    "text": "Esta parte de Topo necesita cuentas de jugador, que vienen en camino. Por ahora puedes jugar con un enlace de sala.",
+    "cta": "Jugar una partida"
+  },
+  "player": {
+    "playingAs": "Juegas como",
+    "edit": "Cambiar tu nombre",
+    "nameLabel": "Tu nombre",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "errors": {
+      "tooShort": "Mínimo 2 caracteres.",
+      "tooLong": "Máximo 20 caracteres.",
+      "invalid": "Ese nombre no se puede usar. Prueba otro.",
+      "network": "No se pudo guardar. Revisa tu conexión.",
+      "tooOften": "Demasiados cambios. Inténtalo en unos minutos."
+    }
+  },
+  "turnTime": {
+    "label": "Tiempo por turno"
+  },
+  "home": {
+    "title": "Jugar",
+    "quickMatch": "Partida rápida",
+    "playFriend": "Jugar con un amigo",
+    "startFailed": "No se pudo iniciar la partida. Revisa tu conexión e inténtalo de nuevo.",
+    "learn": "¿Nuevo en Topo? Aprende las reglas",
+    "rejoin": {
+      "text": "Todavía tienes un asiento en una mesa.",
+      "button": "Volver"
+    },
+    "join": {
+      "label": "Unirse con un código",
+      "placeholder": "XK7 M2P o un enlace de invitación",
+      "button": "Unirse",
+      "invalid": "Eso no parece un código de mesa."
+    },
+    "tables": {
+      "title": "Mesas abiertas",
+      "refresh": "Actualizar",
+      "sit": "Sentarse",
+      "empty": "No hay mesas abiertas ahora. Empieza una partida rápida y el próximo jugador te encontrará.",
+      "error": "No se pudieron cargar las mesas. Revisa tu conexión."
+    }
+  },
+  "table": {
+    "connecting": "Entrando a la mesa…",
+    "cancel": "Cancelar",
+    "leave": "Salir de la mesa",
+    "backToMenu": "Volver al menú",
+    "reconnecting": "Se perdió la conexión. Reconectando…",
+    "turnTime": "Turno:",
+    "spectating": "Estás mirando esta mesa",
+    "knocking": {
+      "title": "Esperando al anfitrión",
+      "text": "El anfitrión tiene que dejarte entrar."
+    },
+    "searching": {
+      "title": "Buscando un rival…",
+      "text": "Te sentarás en cuanto alguien elija el mismo tiempo de turno."
+    },
+    "invite": {
+      "title": "Invita a un amigo",
+      "copy": "Copiar enlace",
+      "copied": "¡Copiado!",
+      "share": "Compartir",
+      "shareText": "Juega Topo conmigo",
+      "qrAlt": "Código QR con el enlace de invitación",
+      "orCode": "O dale el código"
+    },
+    "knock": {
+      "wants": "quiere entrar",
+      "letIn": "Dejar entrar",
+      "no": "No"
+    },
+    "found": {
+      "title": "Rival encontrado",
+      "ready": "Estoy listo",
+      "notReady": "Aún no estoy listo",
+      "starting": "Empieza en"
+    },
+    "seat": {
+      "you": "tú",
+      "ready": "Listo",
+      "notReady": "No listo",
+      "away": "Ausente"
+    },
+    "closed": {
+      "title": "No estás en la mesa",
+      "roomClosed": "Esta mesa se cerró.",
+      "roomFull": "Alguien tomó el asiento primero. Prueba otra mesa.",
+      "removed": "El anfitrión no te dejó entrar.",
+      "needsInvite": "Esta mesa es privada y su anfitrión no está. Pide el enlace de invitación.",
+      "otherTab": "Esta mesa está abierta en otra pestaña.",
+      "wrongVersion": "Hay una nueva versión de Topo. Recarga la página.",
+      "dropped": "Se perdió la conexión."
+    },
+    "game": {
+      "yourTurn": "Tu turno",
+      "playing": "Jugando",
+      "leave": "Salir",
+      "leaveConfirm": "¿Salir de la partida? La gana tu rival."
+    },
+    "play": {
+      "rejected": "Esa jugada no está permitida",
+      "notYourTurn": "No es tu turno",
+      "tooFast": "Más despacio",
+      "offline": "Se perdió la conexión. Inténtalo de nuevo."
+    },
+    "result": {
+      "won": "¡Ganaste!",
+      "lost": "Perdiste",
+      "draw": "Empate",
+      "winner": "Gana",
+      "gone": "Rival",
+      "score": "Partidas ganadas",
+      "draws": "Empates:",
+      "cardsPlayed": "Cartas en escalas",
+      "cardsLeft": "Cartas restantes",
+      "turns": "Turnos:",
+      "time": "Tiempo:",
+      "rematch": "Jugar otra vez",
+      "newOpponent": "Esperar a otro rival",
+      "reason": {
+        "cleared": "El mazo personal quedó vacío y se jugó la última carta.",
+        "opponent_left": "Un jugador salió de la mesa.",
+        "opponent_gone": "Un jugador perdió la conexión y no volvió.",
+        "missed_turns": "Un jugador dejó pasar 3 turnos seguidos.",
+        "no_moves_left": "Nadie tenía más jugadas."
+      }
+    },
+    "panel": {
+      "title": "En la mesa",
+      "chat": "Chat",
+      "log": "Jugadas",
+      "reactions": "Reacciones",
+      "unread": "sin leer",
+      "write": "Escribe un mensaje",
+      "send": "Enviar",
+      "notSent": "No se envió. Inténtalo otra vez.",
+      "noChat": "Aún no hay mensajes. ¡Saluda!",
+      "noLog": "Aquí irán apareciendo las jugadas.",
+      "started": "Empezó la partida",
+      "drew": "robó cartas:",
+      "completed": "¡completa!",
+      "timeout": "se quedó sin tiempo",
+      "stuck": "no tenía jugadas"
+    },
+    "reaction": {
+      "hello": "¡Hola!",
+      "well_played": "Bien jugado",
+      "good_game": "Buena partida",
+      "thanks": "Gracias",
+      "wow": "¡Guau!",
+      "laugh": "Jaja",
+      "thinking": "Pensando…",
+      "oops": "¡Ups!"
+    },
+    "feedback": {
+      "sound": "Sonido",
+      "vibration": "Vibración"
+    }
+  },
+  "invite": {
+    "eyebrow": "Te invitaron",
+    "tableOf": "Mesa de",
+    "emptyTable": "Una mesa vacía",
+    "online": "en la mesa",
+    "away": "ausente ahora",
+    "settings": "Cómo se juega en esta mesa",
+    "public": "Pública",
+    "private": "Privada",
+    "chatOn": "Chat activado",
+    "chatOff": "Sin chat",
+    "spectators": "Se puede mirar",
+    "notNow": "Ahora no",
+    "retry": "Reintentar",
+    "action": {
+      "join": "Sentarse",
+      "return": "Volver a tu asiento",
+      "knock": "Pedir entrar",
+      "watch": "Mirar"
+    },
+    "note": {
+      "knock": "Esta mesa es privada. Se le pedirá al anfitrión que te deje entrar.",
+      "noHost": "Esta mesa es privada y no hay nadie para dejarte entrar. Pide el enlace de invitación.",
+      "full": "Los dos asientos están ocupados.",
+      "spectator": "Los dos asientos están ocupados, pero puedes mirar."
+    },
+    "errors": {
+      "title": "Mesa no disponible",
+      "notFound": "No hay una mesa abierta con ese código. Revísalo e inténtalo de nuevo.",
+      "tooMany": "Demasiados códigos incorrectos. Espera un minuto e inténtalo de nuevo.",
+      "network": "No se pudo conectar con el servidor. Revisa tu conexión."
+    }
+  },
+  "board": {
+    "side": "Lado",
+    "scale": "A",
+    "personal": "Mazo",
+    "draw": "Robar",
+    "noCards": "Sin cartas",
+    "discard": "Descarte",
+    "endsTurn": "Termina el turno",
+    "wins": "¡Ganas!",
+    "endsTurnNote": "Una pila lateral termina tu turno",
+    "winsNote": "¡Ponla en una pila lateral para ganar!",
+    "sideTitle": "Pila lateral",
+    "scaleTitle": "Escala",
+    "stackOrder": "De la carta de abajo a la de arriba",
+    "discardTitle": "Pila de descarte"
+  }
+}
