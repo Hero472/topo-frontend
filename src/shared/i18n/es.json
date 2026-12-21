@@ -100,7 +100,22 @@
   "home": {
     "title": "Jugar",
     "quickMatch": "Partida rápida",
-    "playFriend": "Jugar con un amigo",
+    "createTable": "Crear mesa",
+    "create": {
+      "title": "Nueva mesa",
+      "who": "Quién puede entrar",
+      "private": "Privada",
+      "privateHint": "Solo con tu enlace o código",
+      "public": "Pública",
+      "publicHint": "Cualquiera, desde las mesas abiertas",
+      "name": "Nombre de la mesa (opcional)",
+      "nameHint": "Si lo dejas vacío, se muestra tu nombre.",
+      "spectators": "Permitir espectadores",
+      "chat": "Chat y reacciones",
+      "cancel": "Cancelar",
+      "submit": "Crear mesa",
+      "failed": "No se pudo crear la mesa. Revisa tu conexión e inténtalo de nuevo."
+    },
     "startFailed": "No se pudo iniciar la partida. Revisa tu conexión e inténtalo de nuevo.",
     "learn": "¿Nuevo en Topo? Aprende las reglas",
     "rejoin": {
