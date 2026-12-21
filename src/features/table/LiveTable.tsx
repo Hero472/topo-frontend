@@ -11,6 +11,7 @@ import { Celebration } from "./Celebration";
 import type { Ending } from "./ending";
 import { GameTable } from "./GameTable";
 import { useNow } from "./useNow";
+import { useTurnTab } from "./useTurnTab";
 
 interface Props {
   state: InRoom;
@@ -29,7 +30,9 @@ export function LiveTable({ state, ending, onEnded, leaving, onLeave }: Readonly
   useCardMotion(you.seat);
   const turn = room.phase === "playing" ? room.game.turn : null;
   const msLeft = turn ? msUntil(state, turn.ends_at, now) : 0;
+  const yourTurn = ending === undefined && turn !== null && turn.seat === you.seat;
   useGameFeedback(turn !== null && turn.seat === you.seat, msLeft);
+  useTurnTab(yourTurn);
   if (room.phase !== "playing") return null;
 
   const leave = () => {

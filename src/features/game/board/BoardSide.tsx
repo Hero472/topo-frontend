@@ -17,6 +17,10 @@ interface Props {
   className?: string;
   /** A side stack (from 0) was tapped to see all its cards. */
   onOpenStack?: (stack: number) => void;
+  /** It is this player's turn: brass for you, a quieter light for anyone else. */
+  glow?: "you" | "other" | null;
+  /** Your side while the opponent plays: a little asleep until your turn. */
+  dim?: boolean;
 }
 
 /**
@@ -24,14 +28,19 @@ interface Props {
  * side stacks fanned so every card shows, the personal pile to their
  * right, and the hand.
  */
-export function BoardSide({ board, idPrefix, size, handSize, handAbove = false, className, onOpenStack }: Readonly<Props>) {
+export function BoardSide({ board, idPrefix, size, handSize, handAbove = false, className, onOpenStack, glow = null, dim = false }: Readonly<Props>) {
   const hand = (
     <HandFan cards={board.hand} stackId={`${idPrefix}hand`} emptyLabel={t("board.noCards")} size={handSize} />
   );
 
   return (
     <section className={cn(
-        "flex flex-col items-center justify-center gap-1 sm:gap-2",
+        "flex flex-col items-center justify-center gap-1 rounded-2xl sm:gap-2",
+        // A light around the side, out of the layout, so nothing moves when the turn passes.
+        "transition-[box-shadow,opacity,filter] duration-300 ease-out motion-reduce:transition-none",
+        glow === "you" && "shadow-[0_0_36px_6px_rgb(217_180_95/0.28)]",
+        glow === "other" && "shadow-[0_0_32px_4px_rgb(169_201_184/0.14)]",
+        dim && "opacity-80 saturate-75",
         // Where height is scarce the hand lies to the right instead.
         handAbove
           ? "beside-far:flex-row-reverse beside-far:items-start beside-far:gap-3 beside:gap-6 flat:gap-3"
