@@ -5,6 +5,7 @@ import { cn } from "../../../shared/lib/cn";
 import { Alert, IconButton, Input, SendIcon } from "../../../shared/ui";
 import { cardLabel, type LogEntry } from "./log";
 import { reactionEmoji, reactions } from "./reactions";
+import { seatName } from "../seatName";
 
 export type PanelTab = "chat" | "log" | "reactions";
 
@@ -151,7 +152,7 @@ function LogTab({ log, seats }: Readonly<{ log: LogEntry[]; seats: InRoom["room"
     <Lines empty={log.length === 0 ? t("table.panel.noLog") : null} label={t("table.panel.log")}>
       {log.map((entry, i) => (
         <li key={i} className="text-foreground-secondary">
-          {"seat" in entry && <span className="font-semibold text-foreground-primary">{seats[entry.seat]?.name ?? t("table.result.gone")} </span>}
+          {"seat" in entry && <span className="font-semibold text-foreground-primary">{seatName(seats[entry.seat]) ?? t("table.result.gone")} </span>}
           {logText(entry)}
         </li>
       ))}

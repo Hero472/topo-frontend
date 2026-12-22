@@ -47,5 +47,6 @@ export function toRoomSettings(choices: TableChoices, turnSeconds: number, name:
     visibility: choices.visibility,
     allow_spectators: choices.spectators,
     chat: choices.chat,
+    bot: null,
   };
 }

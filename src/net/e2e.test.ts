@@ -140,4 +140,51 @@ describe.skipIf(!baseUrl)("protocol v1 against a real backend", () => {
     expect(guest.getStatus()).toMatchObject({ state: "closed", reason: "left" });
     host.disconnect();
   });
+
+  it("plays a bot: it is ready at once, takes its turns, and the table closes when you leave", { timeout: 30_000 }, async () => {
+    const api = createApi(baseUrl);
+    const alice = await api.createSession("Alice");
+    const { invite_code } = await api.createRoom(alice.token, { turn_seconds: 60, bot: "rules" });
+
+    const client = clientFor(alice, invite_code);
+    client.connect();
+    await until(client, (s) => s.status === "in_room", "Alice's welcome");
+    const welcome = client.getState();
+    if (welcome.status !== "in_room") throw new Error("unreachable");
+    expect(welcome.you.seat).toBe(0);
+    expect(welcome.room.settings).toMatchObject({ bot: "rules", visibility: "private" });
+    expect(welcome.room.seats[1]).toMatchObject({ bot: "rules", ready: true, connected: true });
+
+    await client.ready();
+    await until(client, (s) => currentGame(s) !== null, "the game to start", 10_000);
+
+    // Whoever starts, play until the bot has had a turn and it is ours again.
+    const firstNumber = currentGame(client.getState())!.turn.number;
+    for (;;) {
+      const game = currentGame(client.getState())!;
+      if (game.turn.seat === 0) {
+        if (game.turn.number > firstNumber) break;
+        await client.draw();
+        await playWhatFits(client);
+        await client.moveToSide(0, 0);
+      }
+      const number = currentGame(client.getState())!.turn.number;
+      await until(client, (s) => (currentGame(s)?.turn.number ?? 0) > number, "the bot's turn to end", 15_000);
+    }
+    const game = currentGame(client.getState())!;
+    expect(game.turn.seat).toBe(0);
+    // The bot drew at the start of its turn.
+    expect(boardOf(game, 1)!.hand.length).toBeGreaterThan(0);
+
+    // Our event-built state equals the server's.
+    const built = currentGame(client.getState())!;
+    await client.resync();
+    const fresh = currentGame(client.getState())!;
+    expect({ ...fresh, turn: { ...fresh.turn, ends_at: 0 } }).toEqual({ ...built, turn: { ...built.turn, ends_at: 0 } });
+
+    await client.leave();
+    await until(client, () => client.getStatus().state === "closed", "the socket to close");
+    // Nobody else can come in: the table is gone with its only person.
+    await expect(api.previewInvite(invite_code, undefined, alice.token)).rejects.toThrow();
+  });
 });

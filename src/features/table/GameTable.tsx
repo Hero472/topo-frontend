@@ -9,6 +9,7 @@ import { PlayerBar } from "../game/board/PlayerBar";
 import { FeedbackToggles } from "../game/feedback/FeedbackToggles";
 import { usePlay } from "../game/play/PlayContext";
 import { useFitTable } from "./useFitTable";
+import { seatName } from "./seatName";
 
 /** The pile shown in full: a seat's side stack or a scale (both count from 0), or the discard. */
 type Opened = { seat: number; stack: number } | { scale: number } | "discard";
@@ -59,14 +60,14 @@ export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, over 
       return { title: `${t("board.scaleTitle")} ${opened.scale + 1}`, cards: game.scales[opened.scale]?.cards ?? [] };
     }
     return {
-      title: `${seats[opened.seat]?.name ?? "…"} · ${t("board.sideTitle")} ${opened.stack + 1}`,
+      title: `${seatName(seats[opened.seat]) ?? "…"} · ${t("board.sideTitle")} ${opened.stack + 1}`,
       cards: boardOf(game, opened.seat)?.side[opened.stack] ?? [],
     };
   };
 
   const bar = (seat: number) => (
     <PlayerBar
-      name={seats[seat]?.name ?? "…"}
+      name={seatName(seats[seat]) ?? "…"}
       you={seat === you}
       connected={seats[seat]?.connected ?? true}
       active={!over && game.turn.seat === seat}
