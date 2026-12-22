@@ -94,11 +94,11 @@ export function roomReducer(state: RoomState, event: ServerEvent | LocalAction, 
     case "game_started":
       return { ...withPhase(withRoom(state, { last_result: null }), { phase: "playing", game: event.game }), turnDrawn: false };
     case "game_over": {
-      const seats = room.seats.map((s) => (s ? { ...s, ready: false } : s)) as RoomView["seats"];
+      const seats = unready(room.seats);
       return withPhase(withRoom(state, { last_result: event.result, score: event.score, seats }), { phase: "lobby" });
     }
     case "settings_changed": {
-      const seats = room.seats.map((s) => (s ? { ...s, ready: false } : s)) as RoomView["seats"];
+      const seats = unready(room.seats);
       const next = withRoom(state, { settings: event.settings, seats });
       return room.phase === "countdown" ? withPhase(next, { phase: "lobby" }) : next;
     }
@@ -162,6 +162,11 @@ function withPhase(state: InRoom, phase: PhaseView): InRoom {
 
 function setSeat(seats: RoomView["seats"], seat: number, value: SeatView | null): RoomView["seats"] {
   return seats.map((s, i) => (i === seat ? value : s)) as RoomView["seats"];
+}
+
+/** Everyone has to get ready again. A bot is always ready. */
+function unready(seats: RoomView["seats"]): RoomView["seats"] {
+  return seats.map((s) => (s ? { ...s, ready: s.bot !== undefined } : s)) as RoomView["seats"];
 }
 
 function updateSeat(state: InRoom, seat: number, patch: Partial<SeatView>): InRoom {

@@ -109,6 +109,15 @@ describe("roomReducer", () => {
     expect(after.room.seats.every((s) => s === null || !s.ready)).toBe(true);
   });
 
+  it("keeps a bot ready when everyone else has to get ready again", () => {
+    const withBot = apply(initialRoomState, event("welcome, to a player in a room with a bot")) as InRoom;
+    expect(withBot.room.seats[1]).toMatchObject({ bot: "search", ready: true, connected: true });
+    for (const name of ["settings_changed", "game_over"]) {
+      const after = apply(withBot, event(name)) as InRoom;
+      expect(after.room.seats.map((s) => s?.ready)).toEqual([false, true]);
+    }
+  });
+
   it("runs the lobby: ready, countdown, and a drop that stops it", () => {
     const ready = apply(lobby(), event("player_ready"), event("countdown")) as InRoom;
     expect(ready.room.seats[0]?.ready).toBe(true);

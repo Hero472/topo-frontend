@@ -148,3 +148,11 @@ export const VibrateOffIcon = (p: IconProps) => (
     <path d="M9 4h6a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM3 3l18 18" />
   </Icon>
 );
+
+export const BotIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="4" y="8" width="16" height="12" rx="3" />
+    <path d="M12 8V4M9 13v1M15 13v1M2 13v3M22 13v3" />
+    <circle cx="12" cy="3" r="1" />
+  </Icon>
+);

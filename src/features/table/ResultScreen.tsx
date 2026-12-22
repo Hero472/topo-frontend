@@ -4,6 +4,7 @@ import { t } from "../../shared/i18n";
 import { TrophyIcon } from "../../shared/ui";
 import { formatDuration } from "./result";
 import { Screen } from "./Screen";
+import { seatName } from "./seatName";
 
 interface Props {
   result: GameResult;
@@ -19,7 +20,7 @@ interface Props {
 export function ResultScreen({ result, score, seats, you, children }: Readonly<Props>) {
   const left = you ?? 0;
   const right = 1 - left;
-  const name = (seat: number) => seats[seat]?.name ?? t("table.result.gone");
+  const name = (seat: number) => seatName(seats[seat]) ?? t("table.result.gone");
 
   let title: string;
   if (result.winner === null) title = t("table.result.draw");

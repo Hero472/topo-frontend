@@ -30,6 +30,7 @@ describe("toRoomSettings", () => {
       visibility: "public",
       allow_spectators: true,
       chat: false,
+      bot: null,
     });
   });
 });
