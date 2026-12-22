@@ -2,7 +2,7 @@ import type { SeatView } from "../../net";
 import { t } from "../../shared/i18n";
 
 /**
- * The name to show for a seat: a bot's in the reader's language, a person's as they chose
+ * The name to show for a seat: a bot's own name (Bartolo, Ysolde), a person's as they chose
  * it. Nothing for an empty seat.
  */
 export function seatName(seat: SeatView | null | undefined): string | undefined {

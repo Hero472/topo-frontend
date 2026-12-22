@@ -241,7 +241,7 @@ function SeatRow({ seat, you = false }: Readonly<{ seat: SeatView; you?: boolean
   const name = seatName(seat) ?? seat.name;
   let badge = <Badge tone="neutral">{t("table.seat.notReady")}</Badge>;
   // A bot is always there and always ready: say what it is instead.
-  if (seat.bot) badge = <Badge tone="neutral">{t("table.seat.bot")}</Badge>;
+  if (seat.bot) badge = <Badge tone="neutral">{t(`table.bot.level.${seat.bot}`)}</Badge>;
   else if (!seat.connected) badge = <Badge tone="warning">{t("table.seat.away")}</Badge>;
   else if (seat.ready) badge = <Badge tone="success">{t("table.seat.ready")}</Badge>;
 
