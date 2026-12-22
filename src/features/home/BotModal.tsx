@@ -5,7 +5,7 @@ import { paths } from "../../app/paths";
 import { withSession, type BotChoice } from "../../net";
 import { t, useLanguage } from "../../shared/i18n";
 import { cn } from "../../shared/lib/cn";
-import { Alert, Button, Modal } from "../../shared/ui";
+import { Alert, Badge, Button, Modal } from "../../shared/ui";
 import { TurnTimePicker } from "../player/TurnTimePicker";
 import { botRoomSettings, BOTS, loadBotChoice, saveBotChoice } from "./botTable";
 
@@ -91,7 +91,10 @@ function BotPicker({ value, onChange }: Readonly<{ value: BotChoice; onChange: (
             )}
           >
             <input type="radio" name={name} value={bot} checked={bot === value} onChange={() => onChange(bot)} className="sr-only" />
-            <span className={cn("font-semibold", bot === value ? "text-brand-secondary" : "text-foreground-primary")}>{t(`table.bot.${bot}`)}</span>
+            <span className="flex flex-wrap items-center justify-between gap-1">
+              <span className={cn("font-semibold", bot === value ? "text-brand-secondary" : "text-foreground-primary")}>{t(`table.bot.${bot}`)}</span>
+              <Badge tone="neutral">{t(`table.bot.level.${bot}`)}</Badge>
+            </span>
             <span className="text-sm leading-snug text-foreground-tertiary">{t(`home.bot.${bot}Hint`)}</span>
           </label>
         ))}

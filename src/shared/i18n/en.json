@@ -121,8 +121,8 @@
       "title": "Play a bot",
       "which": "Opponent",
       "submit": "Play",
-      "rulesHint": "Plays by simple rules. A good first game.",
-      "searchHint": "Looks ahead before each move. Plays to win."
+      "rulesHint": "Plays by habit and doesn't think far ahead. A friendly first opponent.",
+      "searchHint": "Counts every card and plans her moves. She plays to win."
     },
     "startFailed": "Could not start a game. Check your connection and try again.",
     "learn": "New to Topo? Learn the rules",
@@ -184,8 +184,7 @@
       "you": "you",
       "ready": "Ready",
       "notReady": "Not ready",
-      "away": "Away",
-      "bot": "Bot"
+      "away": "Away"
     },
     "closed": {
       "title": "You are not at the table",
@@ -263,8 +262,12 @@
       "vibration": "Vibration"
     },
     "bot": {
-      "rules": "Rules bot",
-      "search": "Search bot",
+      "rules": "Bartolo",
+      "search": "Ysolde",
+      "level": {
+        "rules": "Easy CPU",
+        "search": "Hard CPU"
+      },
       "title": "Ready when you are"
     }
   },

@@ -121,8 +121,8 @@
       "title": "Jugar contra un bot",
       "which": "Rival",
       "submit": "Jugar",
-      "rulesHint": "Juega con reglas simples. Ideal para empezar.",
-      "searchHint": "Piensa antes de cada jugada. Juega para ganar."
+      "rulesHint": "Juega por costumbre y no piensa mucho. Un rival amable para empezar.",
+      "searchHint": "Cuenta cada carta y planea sus jugadas. Juega para ganar."
     },
     "startFailed": "No se pudo iniciar la partida. Revisa tu conexión e inténtalo de nuevo.",
     "learn": "¿Nuevo en Topo? Aprende las reglas",
@@ -184,8 +184,7 @@
       "you": "tú",
       "ready": "Listo",
       "notReady": "No listo",
-      "away": "Ausente",
-      "bot": "Bot"
+      "away": "Ausente"
     },
     "closed": {
       "title": "No estás en la mesa",
@@ -263,8 +262,12 @@
       "vibration": "Vibración"
     },
     "bot": {
-      "rules": "Bot de reglas",
-      "search": "Bot buscador",
+      "rules": "Bartolo",
+      "search": "Ysolde",
+      "level": {
+        "rules": "CPU fácil",
+        "search": "CPU difícil"
+      },
       "title": "Listo cuando tú lo estés"
     }
   },
