@@ -101,6 +101,7 @@
     "title": "Play",
     "quickMatch": "Quick match",
     "createTable": "Create table",
+    "playBot": "Play a bot",
     "create": {
       "title": "New table",
       "who": "Who can join",
@@ -115,6 +116,13 @@
       "cancel": "Cancel",
       "submit": "Create table",
       "failed": "Could not create the table. Check your connection and try again."
+    },
+    "bot": {
+      "title": "Play a bot",
+      "which": "Opponent",
+      "submit": "Play",
+      "rulesHint": "Plays by simple rules. A good first game.",
+      "searchHint": "Looks ahead before each move. Plays to win."
     },
     "startFailed": "Could not start a game. Check your connection and try again.",
     "learn": "New to Topo? Learn the rules",
@@ -176,7 +184,8 @@
       "you": "you",
       "ready": "Ready",
       "notReady": "Not ready",
-      "away": "Away"
+      "away": "Away",
+      "bot": "Bot"
     },
     "closed": {
       "title": "You are not at the table",
@@ -252,6 +261,11 @@
     "feedback": {
       "sound": "Sound",
       "vibration": "Vibration"
+    },
+    "bot": {
+      "rules": "Rules bot",
+      "search": "Search bot",
+      "title": "Ready when you are"
     }
   },
   "invite": {

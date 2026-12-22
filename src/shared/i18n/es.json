@@ -101,6 +101,7 @@
     "title": "Jugar",
     "quickMatch": "Partida rápida",
     "createTable": "Crear mesa",
+    "playBot": "Jugar contra un bot",
     "create": {
       "title": "Nueva mesa",
       "who": "Quién puede entrar",
@@ -115,6 +116,13 @@
       "cancel": "Cancelar",
       "submit": "Crear mesa",
       "failed": "No se pudo crear la mesa. Revisa tu conexión e inténtalo de nuevo."
+    },
+    "bot": {
+      "title": "Jugar contra un bot",
+      "which": "Rival",
+      "submit": "Jugar",
+      "rulesHint": "Juega con reglas simples. Ideal para empezar.",
+      "searchHint": "Piensa antes de cada jugada. Juega para ganar."
     },
     "startFailed": "No se pudo iniciar la partida. Revisa tu conexión e inténtalo de nuevo.",
     "learn": "¿Nuevo en Topo? Aprende las reglas",
@@ -176,7 +184,8 @@
       "you": "tú",
       "ready": "Listo",
       "notReady": "No listo",
-      "away": "Ausente"
+      "away": "Ausente",
+      "bot": "Bot"
     },
     "closed": {
       "title": "No estás en la mesa",
@@ -252,6 +261,11 @@
     "feedback": {
       "sound": "Sonido",
       "vibration": "Vibración"
+    },
+    "bot": {
+      "rules": "Bot de reglas",
+      "search": "Bot buscador",
+      "title": "Listo cuando tú lo estés"
     }
   },
   "invite": {

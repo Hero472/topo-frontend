@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { paths } from "../../app/paths";
 import { msUntil, useConnectionStatus, useRoom, useRoomActions, type InRoom, type SeatView } from "../../net";
 import { t, useLanguage, type TranslationKeys } from "../../shared/i18n";
-import { Alert, Badge, Button, ClockIcon } from "../../shared/ui";
+import { Alert, Badge, BotIcon, Button, ClockIcon } from "../../shared/ui";
 import { forgetRoom, rememberRoom } from "../home/lastRoom";
 import { formatTurnTime } from "../player/turnTime";
 import { closeMessage } from "./closeMessage";
@@ -11,6 +11,7 @@ import { InvitePanel } from "./InvitePanel";
 import { LiveTable } from "./LiveTable";
 import { TableLayout } from "./panel/TableLayout";
 import { resultToShow } from "./result";
+import { seatName } from "./seatName";
 import { ResultScreen } from "./ResultScreen";
 import { Screen } from "./Screen";
 import { useEnding } from "./useEnding";
@@ -209,7 +210,7 @@ function Lobby({ state, code, leaving, onLeave }: Readonly<{ state: InRoom; code
     );
   }
 
-  let title: TranslationKeys = "table.found.title";
+  let title: TranslationKeys = theirs.bot ? "table.bot.title" : "table.found.title";
   let action: ReactNode = (
     <Button variant={mine?.ready ? "secondary" : "primary"} size="lg" fullWidth loading={busy} onClick={toggleReady}>
       {mine?.ready ? t("table.found.notReady") : t("table.found.ready")}
@@ -237,17 +238,20 @@ function Lobby({ state, code, leaving, onLeave }: Readonly<{ state: InRoom; code
 }
 
 function SeatRow({ seat, you = false }: Readonly<{ seat: SeatView; you?: boolean }>) {
+  const name = seatName(seat) ?? seat.name;
   let badge = <Badge tone="neutral">{t("table.seat.notReady")}</Badge>;
-  if (!seat.connected) badge = <Badge tone="warning">{t("table.seat.away")}</Badge>;
+  // A bot is always there and always ready: say what it is instead.
+  if (seat.bot) badge = <Badge tone="neutral">{t("table.seat.bot")}</Badge>;
+  else if (!seat.connected) badge = <Badge tone="warning">{t("table.seat.away")}</Badge>;
   else if (seat.ready) badge = <Badge tone="success">{t("table.seat.ready")}</Badge>;
 
   return (
     <li className="flex items-center gap-3 rounded-xl bg-background-tertiary p-3">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-border-secondary font-bold text-foreground-primary" aria-hidden="true">
-        {seat.name.charAt(0).toUpperCase()}
+        {seat.bot ? <BotIcon /> : name.charAt(0).toUpperCase()}
       </span>
       <span className="flex min-w-0 flex-1 items-baseline gap-1 font-semibold text-foreground-primary">
-        <span className="truncate">{seat.name}</span>
+        <span className="truncate">{name}</span>
         {you && <span className="shrink-0 font-normal text-foreground-tertiary">({t("table.seat.you")})</span>}
       </span>
       {badge}
