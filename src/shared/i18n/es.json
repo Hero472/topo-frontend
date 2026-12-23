@@ -100,6 +100,8 @@
   "home": {
     "title": "Jugar",
     "quickMatch": "Partida rápida",
+    "waiting": "Jugadores esperando con este tiempo de turno:",
+    "noneWaiting": "Nadie espera todavía con este tiempo de turno. Abrirás una mesa y esperarás rival.",
     "createTable": "Crear mesa",
     "playBot": "Jugar contra un bot",
     "create": {
@@ -141,6 +143,8 @@
     "tables": {
       "title": "Mesas abiertas",
       "refresh": "Actualizar",
+      "active": "Mesas públicas:",
+      "connected": "Conectados:",
       "sit": "Sentarse",
       "empty": "No hay mesas abiertas ahora. Empieza una partida rápida y el próximo jugador te encontrará.",
       "error": "No se pudieron cargar las mesas. Revisa tu conexión."

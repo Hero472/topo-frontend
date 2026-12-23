@@ -4,7 +4,7 @@ The web client for Topo. React 19 + Vite + Tailwind v4 + Zustand. Installs with 
 
 ```sh
 pnpm install
-pnpm dev          # http://localhost:5173, proxies /api and /ws to localhost:8080
+pnpm dev          # http://localhost:5173, proxies /api, /ws and /health to localhost:8080
 pnpm test         # Vitest
 pnpm lint
 pnpm build        # typecheck + production build
@@ -16,7 +16,7 @@ Cloudflare builds from the repository root:
 
 - **Root directory:** `/` (empty)
 - **Build command:** `pnpm install --frozen-lockfile && pnpm build`
-- **Output:** `dist/`. The Worker (`worker.ts`, configured in `wrangler.toml`) serves it and proxies `/api` and `/ws` to the backend. The Pages project uses `functions/` for the same proxy.
+- **Output:** `dist/`. The Worker (`worker.ts`, configured in `wrangler.toml`) serves it and proxies `/api`, `/ws` and `/health` to the backend. The Pages project uses `functions/` for the same proxy.
 
 - **Secret:** `PROXY_SECRET` (32 or more random characters), the same in the Worker and in the backend. With it, the Worker tells the backend each player's IP, so the limits per IP count players and not Cloudflare. Without it everything works, but players share those limits.
 - **Logs:** errors in the Worker show in the Cloudflare dashboard (`[observability]` in `wrangler.toml`).

@@ -3,21 +3,30 @@ import { paths } from "../../app/paths";
 import { t, useLanguage } from "../../shared/i18n";
 import { Badge, Button, buttonClasses, Card, ClockIcon, Spinner } from "../../shared/ui";
 import { formatTurnTime } from "../player/turnTime";
-import { useOpenTables } from "./useOpenTables";
+import type { Lobby } from "./useLobby";
+
+interface Props extends Pick<Lobby, "tables" | "health" | "refreshing"> {
+  onRefresh: () => void;
+}
 
 /** Public tables with one player waiting. Tap one to sit down. */
-export function OpenTables() {
+export function OpenTables({ tables, health, refreshing, onRefresh }: Readonly<Props>) {
   useLanguage();
-  const { tables, refresh } = useOpenTables();
 
   return (
     <Card className="gap-4">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-display text-2xl text-foreground-primary">{t("home.tables.title")}</h2>
-        <Button variant="ghost" size="sm" onClick={refresh}>
+        <Button variant="ghost" size="sm" loading={refreshing} onClick={onRefresh}>
           {t("home.tables.refresh")}
         </Button>
       </div>
+
+      {health && (
+        <p className="-mt-2 text-sm text-foreground-tertiary">
+          {t("home.tables.active")} {health.rooms} · {t("home.tables.connected")} {health.connections}
+        </p>
+      )}
 
       {tables.state === "loading" && (
         <div className="flex justify-center py-8 text-brand-primary">

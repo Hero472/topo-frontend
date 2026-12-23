@@ -100,6 +100,8 @@
   "home": {
     "title": "Play",
     "quickMatch": "Quick match",
+    "waiting": "Players waiting at this turn time:",
+    "noneWaiting": "No one is waiting at this turn time. You will open a table and wait for a rival.",
     "createTable": "Create table",
     "playBot": "Play a bot",
     "create": {
@@ -141,6 +143,8 @@
     "tables": {
       "title": "Open tables",
       "refresh": "Refresh",
+      "active": "Public tables:",
+      "connected": "Connected:",
       "sit": "Sit down",
       "empty": "No open tables right now. Start a quick match and the next player will find you.",
       "error": "Could not load the tables. Check your connection."
