@@ -144,7 +144,7 @@ describe.skipIf(!baseUrl)("protocol v1 against a real backend", () => {
   it("plays a bot: it is ready at once, takes its turns, and the table closes when you leave", { timeout: 30_000 }, async () => {
     const api = createApi(baseUrl);
     const alice = await api.createSession("Alice");
-    const { invite_code } = await api.createRoom(alice.token, { turn_seconds: 60, bot: "rules" });
+    const { invite_code } = await api.createRoom(alice.token, { turn_seconds: 60, bot: "rex" });
 
     const client = clientFor(alice, invite_code);
     client.connect();
@@ -152,8 +152,8 @@ describe.skipIf(!baseUrl)("protocol v1 against a real backend", () => {
     const welcome = client.getState();
     if (welcome.status !== "in_room") throw new Error("unreachable");
     expect(welcome.you.seat).toBe(0);
-    expect(welcome.room.settings).toMatchObject({ bot: "rules", visibility: "private" });
-    expect(welcome.room.seats[1]).toMatchObject({ bot: "rules", ready: true, connected: true });
+    expect(welcome.room.settings).toMatchObject({ bot: "rex", visibility: "private" });
+    expect(welcome.room.seats[1]).toMatchObject({ bot: "rex", ready: true, connected: true });
 
     await client.ready();
     await until(client, (s) => currentGame(s) !== null, "the game to start", 10_000);

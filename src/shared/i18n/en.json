@@ -121,8 +121,10 @@
       "title": "Play a bot",
       "which": "Opponent",
       "submit": "Play",
-      "rulesHint": "Plays by habit and doesn't think far ahead. A friendly first opponent.",
-      "searchHint": "Counts every card and plans her moves. She plays to win."
+      "rexHint": "Plays by habit and doesn't think far ahead. A friendly first opponent.",
+      "lenoraHint": "Counts every card and plans her moves. She plays to win.",
+      "jouleHint": "Learned the game by playing tens of thousands of games against itself. Hard to surprise.",
+      "winstonHint": "Trained the longest of them all. The strongest at the table: bring your best game."
     },
     "startFailed": "Could not start a game. Check your connection and try again.",
     "learn": "New to Topo? Learn the rules",
@@ -262,11 +264,15 @@
       "vibration": "Vibration"
     },
     "bot": {
-      "rules": "Bartolo",
-      "search": "Ysolde",
+      "rex": "Rex",
+      "lenora": "Lenora",
+      "joule": "Joule",
+      "winston": "Winston",
       "level": {
-        "rules": "Easy CPU",
-        "search": "Hard CPU"
+        "rex": "Level 1",
+        "lenora": "Level 2",
+        "joule": "Level 3",
+        "winston": "Level 4"
       },
       "title": "Ready when you are"
     }
