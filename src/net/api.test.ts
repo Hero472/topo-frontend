@@ -32,6 +32,15 @@ describe("createApi", () => {
     expect((error as ApiError).message).toBe("Missing or unknown session token");
   });
 
+  it("reads the server's health, and refuses a page served in its place", async () => {
+    const { fetch, calls } = fakeFetch({ body: { status: "ok", version: "dev", uptime_seconds: 5, rooms: 3, connections: 4 } });
+    expect(await createApi("", fetch).health()).toEqual({ rooms: 3, connections: 4 });
+    expect(calls[0].url).toBe("/health");
+
+    const page = (async () => new Response("<!doctype html>")) as unknown as typeof fetch;
+    await expect(createApi("", page).health()).rejects.toBeInstanceOf(ApiError);
+  });
+
   it("reports a network failure as status 0", async () => {
     const failing = (() => Promise.reject(new TypeError("Failed to fetch"))) as unknown as typeof fetch;
     const error = await createApi("", failing).listRooms().catch((e: unknown) => e);

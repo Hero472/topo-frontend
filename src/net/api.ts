@@ -19,6 +19,12 @@ export interface QuickMatch {
   created: boolean;
 }
 
+/** How busy the server is: every open room (private, in play and against bots too) and every open socket. */
+export interface ServerHealth {
+  rooms: number;
+  connections: number;
+}
+
 /** Fields left out keep the server's defaults. */
 export type SettingsInput = Partial<RoomSettings>;
 
@@ -89,6 +95,13 @@ export function createApi(baseUrl: string = apiBase(), fetchImpl: typeof fetch =
 
     /** Public rooms waiting for a second player, newest first. */
     listRooms: () => request<PublicRoom[]>("GET", "/api/rooms"),
+
+    /** How busy the server is. Fails if something other than the server answers, such as a host that serves the page for any address. */
+    health: async (): Promise<ServerHealth> => {
+      const data = await request<Partial<ServerHealth> | null>("GET", "/health");
+      if (typeof data?.rooms !== "number" || typeof data.connections !== "number") throw new ApiError(0, "Not the server's health");
+      return { rooms: data.rooms, connections: data.connections };
+    },
 
     /** The longest-waiting public room with these settings, or a new one. */
     quickMatch: (token: string, settings: SettingsInput = {}) =>
