@@ -7,7 +7,7 @@
  *   Helpers  selectors (isMyTurn, turnStep, msUntil, ...) and rules (scaleAccepts)
  */
 export type * from "./bindings";
-export { ApiError, createApi, type CreatedRoom, type QuickMatch, type Session, type SettingsInput, type TopoApi } from "./api";
+export { ApiError, createApi, type CreatedRoom, type QuickMatch, type ServerHealth, type Session, type SettingsInput, type TopoApi } from "./api";
 export { ensureSession, loadSession, renewSession, savedName, setPlayerName, withSession } from "./session";
 export { closePolicy, type CloseReason } from "./closeCodes";
 export { RequestError, type ConnectionStatus } from "./RoomConnection";

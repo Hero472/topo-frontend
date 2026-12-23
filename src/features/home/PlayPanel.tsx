@@ -2,17 +2,24 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../../app/api";
 import { paths } from "../../app/paths";
-import { withSession } from "../../net";
+import { withSession, type PublicRoom } from "../../net";
 import { t, useLanguage } from "../../shared/i18n";
+import { cn } from "../../shared/lib/cn";
 import { Alert, BotIcon, Button, Card, PlayIcon, UsersIcon } from "../../shared/ui";
 import { NameEditor } from "../player/NameEditor";
 import { TurnTimePicker } from "../player/TurnTimePicker";
 import { useTurnSeconds } from "../player/turnTime";
 import { BotModal } from "./BotModal";
 import { CreateTableModal } from "./CreateTableModal";
+import { quickMatchRooms } from "./quickMatchRooms";
+
+interface Props {
+  /** The open tables, or null while they aren't known. */
+  rooms: PublicRoom[] | null;
+}
 
 /** Who you are, how long turns last, and the ways to start a game: with someone, or against a bot. */
-export function PlayPanel() {
+export function PlayPanel({ rooms }: Readonly<Props>) {
   useLanguage();
   const navigate = useNavigate();
   const [turnSeconds, setTurnSeconds] = useTurnSeconds();
@@ -20,6 +27,8 @@ export function PlayPanel() {
   const [failed, setFailed] = useState(false);
   const [creating, setCreating] = useState(false);
   const [vsBot, setVsBot] = useState(false);
+
+  const waiting = rooms && quickMatchRooms(rooms, turnSeconds).length;
 
   const quickMatch = async () => {
     if (busy) return;
@@ -38,9 +47,15 @@ export function PlayPanel() {
     <Card className="gap-5">
       <NameEditor />
 
-      <Button variant="primary" size="lg" fullWidth icon={<PlayIcon />} loading={busy} onClick={quickMatch}>
-        {t("home.quickMatch")}
-      </Button>
+      <div className="flex flex-col gap-2">
+        <Button variant="primary" size="lg" fullWidth icon={<PlayIcon />} loading={busy} onClick={quickMatch}>
+          {t("home.quickMatch")}
+        </Button>
+        {/* Keeps its line while loading, so nothing below jumps. */}
+        <p className={cn("min-h-5 text-center text-sm", waiting ? "font-medium text-brand-secondary" : "text-foreground-tertiary")}>
+          {waiting === null ? "" : waiting > 0 ? `${t("home.waiting")} ${waiting}` : t("home.noneWaiting")}
+        </p>
+      </div>
 
       <TurnTimePicker value={turnSeconds} onChange={setTurnSeconds} />
 

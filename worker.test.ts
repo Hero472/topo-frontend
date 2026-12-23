@@ -5,11 +5,11 @@ const SECRET = "s".repeat(32);
 const assets = { fetch: async () => new Response("page") };
 
 /** Sends a request through the worker and returns what the backend would get. */
-async function proxied(headers: Record<string, string>, secret?: string): Promise<Request> {
+async function proxied(headers: Record<string, string>, secret?: string, path = "/api/rooms?a=1"): Promise<Request> {
   const backend = vi.fn<(request: Request) => Promise<Response>>(async () => new Response("{}"));
   vi.stubGlobal("fetch", backend);
   const env = secret === undefined ? { ASSETS: assets } : { ASSETS: assets, PROXY_SECRET: secret };
-  await worker.fetch(new Request("https://playtopo.cl/api/rooms?a=1", { headers }), env);
+  await worker.fetch(new Request(`https://playtopo.cl${path}`, { headers }), env);
   return backend.mock.calls[0]![0];
 }
 
@@ -21,6 +21,11 @@ test("the backend gets the player's IP next to the secret", async () => {
   expect(request.headers.get("X-Topo-Client-IP")).toBe("203.0.113.7");
   expect(request.headers.get("X-Topo-Proxy-Secret")).toBe(SECRET);
   expect(request.headers.get("Authorization")).toBe("Bearer t");
+});
+
+test("the server's health comes from the backend, not the page", async () => {
+  const request = await proxied({}, undefined, "/health");
+  expect(request.url).toBe("https://topo.fly.dev/health");
 });
 
 test("a client can't choose its own IP", async () => {

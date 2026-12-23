@@ -35,8 +35,8 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    // Proxy /api/* and /ws/* requests to the Fly.io backend
-    if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/ws/")) {
+    // Proxy /api/*, /ws/* and /health to the Fly.io backend
+    if (url.pathname === "/health" || url.pathname.startsWith("/api/") || url.pathname.startsWith("/ws/")) {
       const backendUrl = `https://topo.fly.dev${url.pathname}${url.search}`;
       const headers = backendHeaders(request, env);
 
