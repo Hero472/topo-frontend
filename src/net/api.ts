@@ -19,7 +19,7 @@ export interface QuickMatch {
   created: boolean;
 }
 
-/** How busy the server is: every open room (private, in play and against bots too) and every open socket. */
+/** How busy the server is: public rooms, waiting or playing, and every open socket. */
 export interface ServerHealth {
   rooms: number;
   connections: number;
