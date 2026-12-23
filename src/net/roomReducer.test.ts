@@ -111,7 +111,7 @@ describe("roomReducer", () => {
 
   it("keeps a bot ready when everyone else has to get ready again", () => {
     const withBot = apply(initialRoomState, event("welcome, to a player in a room with a bot")) as InRoom;
-    expect(withBot.room.seats[1]).toMatchObject({ bot: "search", ready: true, connected: true });
+    expect(withBot.room.seats[1]).toMatchObject({ bot: "lenora", ready: true, connected: true });
     for (const name of ["settings_changed", "game_over"]) {
       const after = apply(withBot, event(name)) as InRoom;
       expect(after.room.seats.map((s) => s?.ready)).toEqual([false, true]);

@@ -7,19 +7,28 @@ describe("parseBotChoice", () => {
   });
 
   it("falls back to the easiest bot", () => {
-    for (const raw of [null, "", "neural", "SEARCH"]) expect(parseBotChoice(raw)).toBe("rules");
+    for (const raw of [null, "", "neural", "SEARCH", "net-128-64-v1", "toString"]) expect(parseBotChoice(raw)).toBe("rex");
+  });
+
+  it("keeps a choice saved under the old names", () => {
+    expect(parseBotChoice("rules")).toBe("rex");
+    expect(parseBotChoice("search")).toBe("lenora");
+  });
+
+  it("offers the four levels in order", () => {
+    expect(BOTS).toEqual(["rex", "lenora", "joule", "winston"]);
   });
 });
 
 describe("botRoomSettings", () => {
   it("makes a private table with the bot, nobody watching", () => {
-    expect(botRoomSettings("search", 90)).toEqual({
+    expect(botRoomSettings("winston", 90)).toEqual({
       name: "",
       turn_seconds: 90,
       visibility: "private",
       allow_spectators: false,
       chat: true,
-      bot: "search",
+      bot: "winston",
     });
   });
 });

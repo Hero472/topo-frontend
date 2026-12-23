@@ -121,8 +121,10 @@
       "title": "Jogar contra um bot",
       "which": "Adversário",
       "submit": "Jogar",
-      "rulesHint": "Joga por hábito e não pensa muito à frente. Um adversário gentil para começar.",
-      "searchHint": "Conta cada carta e planeja suas jogadas. Ela joga para ganhar."
+      "rexHint": "Joga por hábito e não pensa muito à frente. Um adversário gentil para começar.",
+      "lenoraHint": "Conta cada carta e planeja suas jogadas. Ela joga para ganhar.",
+      "jouleHint": "Aprendeu o jogo jogando dezenas de milhares de partidas contra si mesmo. Difícil de surpreender.",
+      "winstonHint": "O que mais treinou. O adversário mais forte da mesa: traga o seu melhor jogo."
     },
     "startFailed": "Não foi possível iniciar a partida. Verifique sua conexão e tente de novo.",
     "learn": "Novo no Topo? Aprenda as regras",
@@ -262,11 +264,15 @@
       "vibration": "Vibração"
     },
     "bot": {
-      "rules": "Bartolo",
-      "search": "Ysolde",
+      "rex": "Rex",
+      "lenora": "Lenora",
+      "joule": "Joule",
+      "winston": "Winston",
       "level": {
-        "rules": "CPU fácil",
-        "search": "CPU difícil"
+        "rex": "Nível 1",
+        "lenora": "Nível 2",
+        "joule": "Nível 3",
+        "winston": "Nível 4"
       },
       "title": "Pronto quando você estiver"
     }
