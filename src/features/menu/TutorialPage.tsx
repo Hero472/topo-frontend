@@ -1,7 +1,10 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { paths } from "../../app/paths";
 import { t, useLanguage } from "../../shared/i18n";
 import { usePageTitle } from "../../shared/hooks/usePageTitle";
-import { Button, Card, ChevronLeftIcon, Page } from "../../shared/ui";
+import { nextLesson } from "../learn/lessons";
+import { loadFinished } from "../learn/progress";
+import { Button, buttonClasses, Card, ChevronLeftIcon, Page } from "../../shared/ui";
 
 export default function TutorialPage() {
   const navigate = useNavigate();
@@ -27,6 +30,9 @@ export default function TutorialPage() {
           <h1 className="text-2xl md:text-3xl font-bold text-foreground-primary">
             {t("tutorial.title")}
           </h1>
+          <Link to={paths.lesson(nextLesson(loadFinished()).id)} className={buttonClasses({ variant: "primary", className: "sm:ml-auto" })}>
+            {t("learn.play")}
+          </Link>
         </div>
 
         {/* Main Content Area */}

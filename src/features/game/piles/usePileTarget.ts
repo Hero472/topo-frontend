@@ -34,6 +34,7 @@ export function usePileTarget(stackId: string, onOpen?: () => void) {
       "rounded-[7%/5%] ring-offset-2 ring-offset-background-primary transition-shadow",
       onOpen && "cursor-zoom-in",
       hint && cn("cursor-pointer", glow[hint]),
+      play.cue?.(stackId, null) && cn(brass, "animate-cue motion-reduce:animate-none"),
       over && "ring-4 ring-brand-primary",
     ),
     onClick: (e: MouseEvent) => {

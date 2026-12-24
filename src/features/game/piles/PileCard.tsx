@@ -38,7 +38,7 @@ export function PileCard({ card, stackId, index, pickable = false, size, classNa
   const picked = !dragging && play.isPicked(stackId, index);
 
   const refuse = (e: MouseEvent<HTMLElement>) => {
-    if (play.nudge(stackId)) shake(e.currentTarget);
+    if (play.nudge(stackId, index)) shake(e.currentTarget);
   };
   // The tap was handled on pointer up; keep the pile and the table from handling it again.
   const onClick = canPick ? (e: MouseEvent) => e.stopPropagation() : pickable ? refuse : undefined;
@@ -49,6 +49,7 @@ export function PileCard({ card, stackId, index, pickable = false, size, classNa
       className={cn(
         "rounded-[7%/5%] transition-transform duration-150",
         canPick && "cursor-grab touch-none active:cursor-grabbing",
+        !picked && play.cue?.(stackId, index) && "-translate-y-2 animate-cue ring-2 ring-brand-primary motion-reduce:animate-none",
         picked && "relative z-10 -translate-y-2 shadow-lg ring-2 ring-brand-primary",
         className,
       )}
