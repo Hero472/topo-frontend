@@ -101,6 +101,27 @@
       box-shadow: 0 0 0 3px var(--color-brand-primary), 0 0 24px 4px rgb(217 180 95 / 0.7);
     }
   }
+  --animate-star: star 600ms ease-out 350ms both;
+
+  /* A lesson's star, earned. */
+  @keyframes star {
+    from {
+      transform: scale(0.4) rotate(-40deg);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.5) rotate(8deg);
+      opacity: 1;
+    }
+  }
+  --animate-cue: cue 1.4s ease-in-out infinite;
+
+  /* What a lesson wants you to look at or touch. */
+  @keyframes cue {
+    50% {
+      box-shadow: 0 0 0 4px rgb(217 180 95 / 0.55), 0 0 22px 6px rgb(217 180 95 / 0.6);
+    }
+  }
   /* A card picked up off the table. */
   @keyframes lift {
     from {

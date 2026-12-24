@@ -1,52 +1,4 @@
 {
-  "common": {
-    "back": "Atrás"
-  },
-  "tutorial": {
-    "title": "Tutorial de Topo",
-    "objective": {
-      "title": "Objetivo",
-      "text": "Tu objetivo es vaciar tu pila personal de 13 cartas. Para hacerlo, construye escalas en las pilas centrales desde el As hasta la Reina y juega las cartas de tu pila personal sobre ellas."
-    },
-    "board": {
-      "title": "El tablero",
-      "central": "Pilas centrales",
-      "centralText": "Construye escalas aquí desde el As (A) hasta la Reina (Q). Los Reyes (K) funcionan como comodines.",
-      "side": "Pilas laterales",
-      "sideText": "Tienes 4 pilas laterales. Las cartas colocadas aquí forman pilas y pueden ayudarte a organizar tu mano y preparar futuras jugadas.",
-      "personal": "Pila personal",
-      "personalText": "Comienzas con 13 cartas en tu pila personal. Tu objetivo es jugar todas esas cartas en las pilas centrales."
-    },
-    "howToPlay": {
-      "title": "Cómo jugar",
-      "step1": "Roba cartas hasta tener 5 cartas en tu mano.",
-      "step2": "Juega tantas cartas como puedas. Si tienes un As, puedes usarlo para comenzar una nueva escala central. Luego continúa la escala en orden.",
-      "step3": "Usa tus pilas laterales para guardar cartas y preparar futuras jugadas.",
-      "step4": "Termina tu turno colocando una carta en una de tus 4 pilas laterales."
-    },
-    "scales": {
-      "title": "Construyendo escalas",
-      "text": "Las pilas centrales deben construirse en orden, comenzando con un As y continuando hasta la Reina.",
-      "example": "A → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → J → Q",
-      "ace": "Un As solo puede utilizarse para comenzar una nueva escala.",
-      "king": "Un Rey es un comodín y puede representar cualquier carta necesaria para continuar una escala."
-    },
-    "king": {
-      "title": "El Rey",
-      "text": "Los Reyes son comodines. Pueden utilizarse como cualquier carta necesaria para continuar una escala.",
-      "cannotStart": "Un Rey no puede utilizarse para comenzar una nueva escala. Toda escala debe comenzar con un As.",
-      "noDoubleKing": "No puedes usar Reyes dos veces seguidas en la misma escala."
-    },
-    "turn": {
-      "title": "Tu turno",
-      "text": "Al comienzo de tu turno, roba cartas hasta tener 5 cartas. Luego juega cartas de tu mano y de tu pila personal siempre que sea posible.",
-      "ending": "Cuando termines de jugar, coloca una carta en una de tus 4 pilas laterales. Esto termina tu turno."
-    },
-    "winning": {
-      "title": "Cómo ganar",
-      "text": "Sigue colocando cartas de tu pila personal en las escalas centrales. ¡El primer jugador que vacíe completamente su pila personal de 13 cartas y termine el turno con su última carta en la mano gana!"
-    }
-  },
   "nav": {
     "main": "Principal",
     "play": "Jugar",
@@ -329,5 +281,126 @@
     "scaleTitle": "Escala",
     "stackOrder": "De la carta de abajo a la de arriba",
     "discardTitle": "Pila de descarte"
+  },
+  "learn": {
+    "guest": "Visita",
+    "step": "Paso {step} de {steps}",
+    "restart": "Empezar de nuevo",
+    "exit": "Salir de la lección",
+    "next": "Seguir",
+    "star": "Estrella ganada",
+    "playRex": "Jugar",
+    "playFailed": "No pude abrir la mesa. Revisa tu conexión.",
+    "start": "Empezar",
+    "continue": "Continuar: {lesson}",
+    "stars": "{stars} de {of} estrellas",
+    "upNext": "Siguiente",
+    "noStar": "Sin terminar",
+    "hero": {
+      "none": {
+        "title": "Aprende jugando",
+        "text": "¡Soy Rex! Seis lecciones cortas en la mesa y sabrás jugar."
+      },
+      "some": {
+        "title": "¡Buen trabajo!",
+        "text": "Sigamos donde lo dejaste."
+      },
+      "all": {
+        "title": "¡Ya sabes jugar!",
+        "text": "Todas las estrellas son tuyas. ¿Listo para una partida de verdad?"
+      }
+    },
+    "rules": {
+      "title": "Las reglas de un vistazo",
+      "goal": {
+        "title": "Ganar",
+        "text": "Vacía tu mazo personal y guarda tu última carta de la mano en una pila lateral."
+      },
+      "turn": {
+        "title": "Tu turno",
+        "text": "Primero roba una carta, y más hasta tener cinco."
+      },
+      "scales": {
+        "title": "Escalas",
+        "text": "Solo un As abre una. Luego se sube de uno en uno, con cualquier palo."
+      },
+      "full": {
+        "title": "Escala completa",
+        "text": "Con la Q se retira y deja libre su lugar."
+      },
+      "kings": {
+        "title": "Reyes",
+        "text": "Valen por cualquier carta, pero no abren escalas ni van sobre otro Rey."
+      },
+      "refill": {
+        "title": "Mano vacía",
+        "text": "¿Jugaste tu última carta en una escala? Recibe cinco más y sigue jugando."
+      },
+      "side": {
+        "title": "Pilas laterales",
+        "text": "Guardar una carta de la mano termina tu turno. Solo se juega la de arriba."
+      },
+      "pile": {
+        "title": "Un Rey en tu mazo",
+        "text": "También puede ir a una pila lateral, y tu turno sigue."
+      }
+    },
+    "lessons": {
+      "goal": {
+        "title": "El objetivo",
+        "hello": "¡Hola, soy Rex! Te muestro la mesa antes de jugar.",
+        "hand": "Estas son tus cartas. Yo solo veo el reverso.",
+        "scales": "Aquí construimos las escalas, del As a la Q.",
+        "side": "Tus pilas laterales guardan cartas para después.",
+        "personal": "Este es tu mazo personal. Para ganar debes vaciarlo. ¡Tócalo!",
+        "end": "Ese es el objetivo. ¡Ahora hagamos una escala!"
+      },
+      "scales": {
+        "title": "Las escalas",
+        "draw": "Cada turno empieza robando. Toca la pila que brilla.",
+        "ace": "Un As abre una escala. Tócalo y luego toca el espacio que brilla.",
+        "two": "Sobre el As va un 2, de cualquier palo.",
+        "three": "Ahora juega el 3 que robaste. También puedes arrastrarlo.",
+        "end": "¡Muy bien! La escala termina con la Q y se retira."
+      },
+      "pile": {
+        "title": "Tu mazo personal",
+        "top": "La carta de arriba de tu mazo puede ir a una escala. Juega el 4.",
+        "next": "Se dio vuelta la siguiente carta. ¡El 7 también sirve!",
+        "hand": "Ahora vaciemos tu mano. Juega el 5.",
+        "last": "Y el 8, tu última carta.",
+        "end": "Mano vacía: recibes cinco cartas y tu turno sigue."
+      },
+      "kings": {
+        "title": "Los Reyes",
+        "gap": "Un Rey puede ser cualquier carta. Aquí ocupa el lugar del 4.",
+        "try": "Ahora intenta poner tu otro Rey encima.",
+        "between": "Dos Reyes no pueden tocarse. Pon primero el 5.",
+        "again": "Ahora sí va el otro Rey, como si fuera el 6.",
+        "end": "Un Rey llena huecos, pero solo un As abre escalas."
+      },
+      "side": {
+        "title": "Pilas laterales",
+        "draw": "Juguemos un turno completo. Primero roba, como siempre.",
+        "store": "Nada sirve. Guarda el 6 en una pila lateral: eso termina tu turno.",
+        "watch": "¡Mi turno! Mira lo que hago.",
+        "again": "Te toca otra vez. ¡Roba!",
+        "use": "Mi 5 te ayuda: juega el 6 que guardaste.",
+        "end": "Solo se juega la carta de arriba de cada pila."
+      },
+      "win": {
+        "title": "Gana la partida",
+        "play": "Para ganar, vacía tu mazo y guarda tu última carta. ¡Sin pistas!",
+        "end": "¡Ganaste! Ahora juega conmigo de verdad.",
+        "again": "Eso terminó tu turno. Aún puedes ganar, o empezar de nuevo."
+      }
+    },
+    "no": {
+      "draw": "Primero tienes que robar. Toca la pila que brilla.",
+      "needs": "Todavía no: {card} va encima de {below}.",
+      "king": "Un Rey no puede abrir una escala. Solo un As.",
+      "glow": "Buena idea, pero juega primero la carta que brilla.",
+      "place": "Ahí no. Ponla en el espacio que brilla."
+    }
   }
 }

@@ -4,7 +4,8 @@ import TablePage from "../features/table/TablePage";
 import InvitePage from "../features/invite/InvitePage";
 import DebugPage from "../features/debug/DebugPage";
 import DebugTable from "../features/debug/DebugTable";
-import TutorialPage from "../features/menu/TutorialPage";
+import LearnPage from "../features/learn/LearnPage";
+import LessonPage from "../features/learn/LessonPage";
 import ComingSoonPage from "../features/placeholder/ComingSoonPage";
 import ErrorPage from "./ErrorPage";
 import NotFoundPage from "./NotFoundPage";
@@ -23,7 +24,7 @@ export const router = createBrowserRouter([
       { path: "/", element: <HomePage /> },
       { path: "/join", element: <Navigate to="/" replace /> },
       { path: "/join/:code", element: <InvitePage /> },
-      { path: "/learn", element: <TutorialPage /> },
+      { path: "/learn", element: <LearnPage /> },
       { path: "/tutorial", element: <Navigate to="/learn" replace /> },
       { path: "/friends", element: <ComingSoonPage title="nav.friends" /> },
       { path: "/leaderboard", element: <ComingSoonPage title="nav.leaderboard" /> },
@@ -35,11 +36,12 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    // A room, lobby and table: the whole screen on phones, the icon rail on desktop.
+    // A room, lobby and table, or a lesson at the table: the whole screen on phones, the icon rail on desktop.
     element: <GameShell />,
     errorElement: <ErrorPage />,
     children: [
       { path: "/table/:code", element: <TablePage /> },
+      { path: "/learn/:lesson", element: <LessonPage /> },
       ...(dev ? [{ path: "/debug/table", element: <DebugTable /> }] : []),
     ],
   },

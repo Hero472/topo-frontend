@@ -1,52 +1,4 @@
 {
-  "common": {
-    "back": "Voltar"
-  },
-  "tutorial": {
-    "title": "Tutorial do Topo",
-    "objective": {
-      "title": "Objetivo",
-      "text": "Seu objetivo é esvaziar sua pilha pessoal de 13 cartas. Para fazer isso, construa sequências nas pilhas centrais, do Ás até a Dama, e jogue as cartas da sua pilha pessoal sobre elas."
-    },
-    "board": {
-      "title": "O tabuleiro",
-      "central": "Pilhas centrais",
-      "centralText": "Construa sequências aqui, começando pelo Ás (A) e indo até a Dama (Q). Os Reis (K) funcionam como curingas.",
-      "side": "Pilhas laterais",
-      "sideText": "Você tem 4 pilhas laterais. As cartas colocadas aqui formam pilhas e podem ajudar a organizar sua mão e preparar jogadas futuras.",
-      "personal": "Pilha pessoal",
-      "personalText": "Você começa com 13 cartas na sua pilha pessoal. Seu objetivo é jogar todas essas cartas nas pilhas centrais."
-    },
-    "howToPlay": {
-      "title": "Como jogar",
-      "step1": "Compre cartas até ter 5 cartas na sua mão.",
-      "step2": "Jogue o máximo de cartas que puder. Se você tiver um Ás, pode usá-lo para começar uma nova sequência central. Depois, continue a sequência em ordem.",
-      "step3": "Use suas pilhas laterais para guardar cartas e preparar jogadas futuras.",
-      "step4": "Termine seu turno colocando uma carta em uma das suas 4 pilhas laterais."
-    },
-    "scales": {
-      "title": "Construindo sequências",
-      "text": "As pilhas centrais devem ser construídas em ordem, começando com um Ás e continuando até a Dama.",
-      "example": "A → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → J → Q",
-      "ace": "Um Ás só pode ser usado para começar uma nova sequência.",
-      "king": "Um Rei é um curinga e pode representar qualquer carta necessária para continuar uma sequência."
-    },
-    "king": {
-      "title": "O Rei",
-      "text": "Os Reis são curingas. Eles podem ser usados como qualquer carta necessária para continuar uma sequência.",
-      "cannotStart": "Um Rei não pode ser usado para começar uma nova sequência. Toda sequência deve começar com um Ás.",
-      "noDoubleKing": "Você não pode usar Reis duas vezes seguidas na mesma sequência."
-    },
-    "turn": {
-      "title": "Seu turno",
-      "text": "No início do seu turno, compre cartas até ter 5 cartas. Depois, jogue cartas da sua mão e da sua pilha pessoal sempre que possível.",
-      "ending": "Quando terminar de jogar, coloque uma carta em uma das suas 4 pilhas laterais. Isso encerra seu turno."
-    },
-    "winning": {
-      "title": "Como vencer",
-      "text": "Continue colocando cartas da sua pilha pessoal nas sequências centrais. O primeiro jogador a esvaziar completamente sua pilha pessoal de 13 cartas e terminar o turno com sua última carta na mão vence!"
-    }
-  },
   "nav": {
     "main": "Principal",
     "play": "Jogar",
@@ -329,5 +281,126 @@
     "scaleTitle": "Escala",
     "stackOrder": "Da carta de baixo à de cima",
     "discardTitle": "Pilha de descarte"
+  },
+  "learn": {
+    "guest": "Visitante",
+    "step": "Passo {step} de {steps}",
+    "restart": "Começar de novo",
+    "exit": "Sair da lição",
+    "next": "Próximo",
+    "star": "Estrela conquistada",
+    "playRex": "Jogar",
+    "playFailed": "Não consegui abrir a mesa. Verifique a conexão.",
+    "start": "Começar",
+    "continue": "Continuar: {lesson}",
+    "stars": "{stars} de {of} estrelas",
+    "upNext": "Próxima",
+    "noStar": "Não concluída",
+    "hero": {
+      "none": {
+        "title": "Aprenda jogando",
+        "text": "Eu sou o Rex! Seis lições curtas na mesa e você saberá jogar."
+      },
+      "some": {
+        "title": "Bom trabalho!",
+        "text": "Vamos continuar de onde você parou."
+      },
+      "all": {
+        "title": "Você já sabe jogar!",
+        "text": "Todas as estrelas são suas. Vamos a uma partida de verdade?"
+      }
+    },
+    "rules": {
+      "title": "As regras num relance",
+      "goal": {
+        "title": "Vencer",
+        "text": "Esvazie seu monte pessoal e guarde a última carta da mão em uma pilha lateral."
+      },
+      "turn": {
+        "title": "Sua vez",
+        "text": "Primeiro compre uma carta, e mais até ter cinco."
+      },
+      "scales": {
+        "title": "Escalas",
+        "text": "Só um Ás abre uma. Depois suba de um em um, com qualquer naipe."
+      },
+      "full": {
+        "title": "Escala completa",
+        "text": "Com a Q ela sai da mesa e deixa o lugar livre."
+      },
+      "kings": {
+        "title": "Reis",
+        "text": "Valem por qualquer carta, mas não abrem escalas nem vão sobre outro Rei."
+      },
+      "refill": {
+        "title": "Mão vazia",
+        "text": "Jogou a última carta da mão em uma escala? Receba mais cinco e continue."
+      },
+      "side": {
+        "title": "Pilhas laterais",
+        "text": "Guardar uma carta da mão encerra sua vez. Só a de cima pode ser jogada."
+      },
+      "pile": {
+        "title": "Um Rei no seu monte",
+        "text": "Ele também pode ir para uma pilha lateral, e sua vez continua."
+      }
+    },
+    "lessons": {
+      "goal": {
+        "title": "O objetivo",
+        "hello": "Oi, eu sou o Rex! Vou mostrar a mesa antes de jogar.",
+        "hand": "Estas são as suas cartas. Eu só vejo o verso.",
+        "scales": "Nós dois construímos estas escalas, do Ás à Q.",
+        "side": "Suas quatro pilhas laterais guardam cartas para depois.",
+        "personal": "Este é o seu monte pessoal. Para vencer, esvazie-o. Toque nele!",
+        "end": "Esse é o objetivo. Agora vamos montar uma escala!"
+      },
+      "scales": {
+        "title": "As escalas",
+        "draw": "Todo turno começa comprando. Toque na pilha que brilha.",
+        "ace": "Um Ás abre uma escala. Toque nele e depois no espaço que brilha.",
+        "two": "Sobre o Ás vai um 2, de qualquer naipe.",
+        "three": "Agora jogue o 3 que você comprou. Também dá para arrastar.",
+        "end": "Muito bem! A escala termina com a Q e sai da mesa."
+      },
+      "pile": {
+        "title": "Seu monte pessoal",
+        "top": "A carta de cima do seu monte pode ir para uma escala. Jogue o 4.",
+        "next": "A próxima carta virou. O 7 também serve!",
+        "hand": "Agora vamos esvaziar sua mão. Jogue o 5.",
+        "last": "E o 8, sua última carta.",
+        "end": "Mão vazia: você recebe cinco cartas e continua."
+      },
+      "kings": {
+        "title": "Os Reis",
+        "gap": "Um Rei pode ser qualquer carta. Aqui ele fica no lugar do 4.",
+        "try": "Agora tente pôr o outro Rei em cima.",
+        "between": "Dois Reis não podem se tocar. Ponha o 5 primeiro.",
+        "again": "Agora o outro Rei serve, como se fosse o 6.",
+        "end": "Um Rei preenche vazios, mas só um Ás abre escalas."
+      },
+      "side": {
+        "title": "Pilhas laterais",
+        "draw": "Vamos jogar um turno inteiro. Primeiro compre, como sempre.",
+        "store": "Nada serve. Guarde o 6 em uma pilha lateral: isso encerra sua vez.",
+        "watch": "Minha vez! Veja o que eu faço.",
+        "again": "Sua vez de novo. Compre!",
+        "use": "Meu 5 ajuda você: jogue o 6 que guardou.",
+        "end": "Só dá para jogar a carta de cima de cada pilha."
+      },
+      "win": {
+        "title": "Vença o jogo",
+        "play": "Para vencer, esvazie o monte e guarde sua última carta. Sem dicas!",
+        "end": "Você venceu! Agora jogue comigo para valer.",
+        "again": "Isso encerrou sua vez. Você ainda pode vencer, ou recomeçar."
+      }
+    },
+    "no": {
+      "draw": "Primeiro você precisa comprar. Toque na pilha que brilha.",
+      "needs": "Ainda não: {card} vai em cima de {below}.",
+      "king": "Um Rei não pode abrir uma escala. Só um Ás.",
+      "glow": "Boa ideia, mas jogue primeiro a carta que brilha.",
+      "place": "Aí não. Coloque no espaço que brilha."
+    }
   }
 }
