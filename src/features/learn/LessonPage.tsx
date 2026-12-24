@@ -24,7 +24,7 @@ function LessonRoom({ lesson, onRestart }: Readonly<{ lesson: Lesson; onRestart:
   usePageTitle(t(lesson.title));
   const navigate = useNavigate();
   const [client] = useState(() =>
-    new PracticeRoom({ setup: lesson.setup, names: { you: savedName() ?? t("learn.guest"), opponent: "Rex" } }).createClient(),
+    new PracticeRoom({ setup: lesson.setup, opponentTurns: lesson.opponentTurns, names: { you: savedName() ?? t("learn.guest"), opponent: "Rex" } }).createClient(),
   );
 
   return (

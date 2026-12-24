@@ -1,13 +1,13 @@
 import { useId, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../../app/api";
 import { paths } from "../../app/paths";
-import { withSession, type BotChoice } from "../../net";
+import type { BotChoice } from "../../net";
 import { t, useLanguage } from "../../shared/i18n";
 import { cn } from "../../shared/lib/cn";
 import { Alert, Badge, Button, Modal } from "../../shared/ui";
 import { TurnTimePicker } from "../player/TurnTimePicker";
-import { botRoomSettings, BOTS, loadBotChoice, saveBotChoice } from "./botTable";
+import { BOTS, loadBotChoice, saveBotChoice } from "./botTable";
+import { openBotTable } from "./openBotTable";
 
 interface BotModalProps {
   open: boolean;
@@ -32,9 +32,7 @@ export function BotModal({ open, onClose, turnSeconds, onTurnSecondsChange }: Re
     setFailed(false);
     saveBotChoice(bot);
     try {
-      const settings = botRoomSettings(bot, turnSeconds);
-      const { invite_code } = await withSession(api, (token) => api.createRoom(token, settings));
-      navigate(paths.table(invite_code));
+      navigate(paths.table(await openBotTable(bot, turnSeconds)));
     } catch {
       setFailed(true);
       setBusy(false);

@@ -82,6 +82,12 @@ describe("drawing", () => {
     expect(refusal(game, { type: "draw" })).toBe("invalid_move");
   });
 
+  it("can have happened already", () => {
+    const game = start({ scales: [run("As")], drawn: true });
+    expect(refusal(game, { type: "draw" })).toBe("invalid_move");
+    expect(refusal(game, { type: "play_hand", hand_idx: 0, scale_idx: 0 })).toBe("accepted");
+  });
+
   it("gives one card even with a full hand", () => {
     const game = start({ draw: cards("Qs Qh") });
     const events = game.play(YOU, { type: "draw" });

@@ -5,6 +5,7 @@ import { cn } from "../../shared/lib/cn";
 import { Button, buttonClasses, CloseIcon, IconButton, RestartIcon, StarIcon } from "../../shared/ui";
 import { fill } from "./fill";
 import type { Lesson } from "./lessons";
+import { PlayRexButton } from "./PlayRexButton";
 import { Rex } from "./Rex";
 
 interface Props {
@@ -19,13 +20,15 @@ interface Props {
   after: Lesson | null;
   onRestart: () => void;
   onExit: () => void;
+  /** The table for a real game couldn't be opened. */
+  onPlayFailed: () => void;
 }
 
 /**
  * Rex over the table: what to do now, how far along you are, and the way
  * out. Its height never changes, so the table under it doesn't move.
  */
-export function CoachBar({ lesson, at, text, refusing, onNext, after, onRestart, onExit }: Readonly<Props>) {
+export function CoachBar({ lesson, at, text, refusing, onNext, after, onRestart, onExit, onPlayFailed }: Readonly<Props>) {
   const steps = lesson.steps.length;
   const done = at >= steps;
 
@@ -77,11 +80,12 @@ export function CoachBar({ lesson, at, text, refusing, onNext, after, onRestart,
               {t("learn.next")}
             </Button>
           )}
-          {done && (
-            <Link to={after ? paths.lesson(after.id) : paths.learn} className={buttonClasses({ variant: "primary", size: "sm" })}>
-              {t(after ? "learn.next" : "learn.done")}
+          {done && after && (
+            <Link to={paths.lesson(after.id)} className={buttonClasses({ variant: "primary", size: "sm" })}>
+              {t("learn.next")}
             </Link>
           )}
+          {done && !after && <PlayRexButton size="sm" onFailed={onPlayFailed} />}
         </div>
       </div>
     </section>

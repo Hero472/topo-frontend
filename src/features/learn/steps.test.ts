@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { boardOf, currentGame, type GameView, type RoomClient } from "../../net";
+import { boardOf, currentGame, turnStep, type GameView, type RoomClient } from "../../net";
 import { en, es, pt } from "./testTexts";
-import { findMove } from "../game/rules/moves";
+import { findMove, legalMoves, type Move, type Source } from "../game/rules/moves";
 import { sourceOf, targetOf } from "../game/play/stackIds";
 import { LESSONS, lessonAfter, nextLesson, type Lesson, type Step } from "./lessons";
 import { PracticeRoom, YOU } from "./practice";
 import { completes, isCued, isStepCard, whyNot } from "./steps";
 
 async function sit(lesson: Lesson) {
-  const client = new PracticeRoom({ setup: lesson.setup, paceMs: 0 }).createClient();
+  const client = new PracticeRoom({ setup: lesson.setup, opponentTurns: lesson.opponentTurns, paceMs: 0 }).createClient();
   client.connect();
   await new Promise((resolve) => setTimeout(resolve, 0));
   return client;
@@ -23,6 +23,19 @@ function table(client: RoomClient): GameView {
 /** Does what a step asks, the way the table would. */
 async function follow(client: RoomClient, step: Step): Promise<void> {
   if (step.do === "draw") return client.draw();
+  if (step.do === "win") return win(client);
+  if (step.do === "watch") {
+    for (let i = 0; i < 50 && turnStep(client.getState()) === "wait"; i++) await new Promise((resolve) => setTimeout(resolve, 1));
+    return;
+  }
+  if (step.do === "try") {
+    const game = table(client);
+    const index = boardOf(game, YOU)!.hand.findIndex((_, i) => isStepCard(step, game, "hand", i));
+    expect(step.from, "only a hand card can be tried").toBe("hand");
+    expect(index).toBeGreaterThanOrEqual(0);
+    expect(findMove(game, boardOf(game, YOU)!, { from: "hand", index }, targetOf(step.to)!), "it is refused").toBeNull();
+    return;
+  }
   if (step.do !== "play") return;
   const game = table(client);
   const board = boardOf(game, YOU)!;
@@ -32,6 +45,21 @@ async function follow(client: RoomClient, step: Step): Promise<void> {
   const move = findMove(game, board, sourceOf(step.from, index!)!, targetOf(step.to)!);
   expect(move, `${step.say}: the rules allow it`).not.toBeNull();
   return client.play(move!.action);
+}
+
+/** Wins in one turn: every card that fits goes on a scale, the last one on a side stack. */
+async function win(client: RoomClient): Promise<void> {
+  await client.draw();
+  for (let i = 0; i < 20; i++) {
+    const game = table(client);
+    const board = boardOf(game, YOU)!;
+    const sources: Source[] = [{ from: "personal" }, ...board.hand.map((_, index): Source => ({ from: "hand", index }))];
+    const moves: Move[] = sources.flatMap((source) => legalMoves(game, board, source));
+    const move = moves.find((m) => m.target.to === "scale") ?? moves.find((m) => m.wins);
+    expect(move, "there is a way on").toBeDefined();
+    await client.play(move!.action);
+    if (move!.wins) return;
+  }
 }
 
 describe.each(LESSONS)("lesson $id", (lesson) => {
@@ -44,7 +72,7 @@ describe.each(LESSONS)("lesson $id", (lesson) => {
     for (const [i, step] of lesson.steps.entries()) {
       expect(at).toBe(i);
       await follow(client, step);
-      if (step.do === "look" || step.do === "tap") at += 1;
+      if (step.do === "look" || step.do === "tap" || step.do === "try") at += 1;
     }
     expect(at).toBe(lesson.steps.length);
   });
@@ -52,7 +80,7 @@ describe.each(LESSONS)("lesson $id", (lesson) => {
   it("says one short thing at a time, in every language", () => {
     for (const texts of [en, es, pt]) {
       // Next to a button there is less room. Both limits fit a 360 px phone.
-      const said = [...lesson.steps.map((step) => ({ key: step.say, most: step.do === "look" ? 55 : 75 })), { key: lesson.end, most: 55 }];
+      const said = [...lesson.steps.map((step) => ({ key: step.say, most: step.do === "look" ? 55 : 75 })), { key: lesson.end, most: 55 }, { key: "learn.playFailed", most: 55 }, { key: "learn.lessons.win.again", most: 75 }];
       for (const { key, most } of said) expect(texts(key).length, `${key}: "${texts(key)}"`).toBeLessThanOrEqual(most);
     }
   });
@@ -82,6 +110,17 @@ describe("steps", () => {
     expect(isCued(step, game, "side-2", null)).toBe(false);
     expect(isCued(step, game, "hand", 3)).toBe(true);
     expect(isCued(undefined, game, "hand", 3)).toBe(false);
+  });
+});
+
+describe("the game to win", () => {
+  it("explains a card of the personal pile that can't go yet, and the draw", async () => {
+    const lesson = LESSONS.find((l) => l.id === "win")!;
+    const client = await sit(lesson);
+    const [step] = lesson.steps;
+    expect(whyNot(step, table(client), "personal", 1, true)).toEqual({ say: "learn.no.draw" });
+    await client.draw();
+    expect(whyNot(step, table(client), "personal", 1)).toEqual({ say: "learn.no.needs", card: "4", below: "3" });
   });
 });
 
