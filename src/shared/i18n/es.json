@@ -337,8 +337,9 @@
     "restart": "Empezar de nuevo",
     "exit": "Salir de la lección",
     "next": "Seguir",
-    "done": "Listo",
     "star": "Estrella ganada",
+    "playRex": "Jugar",
+    "playFailed": "No pude abrir la mesa. Revisa tu conexión.",
     "lessons": {
       "goal": {
         "title": "El objetivo",
@@ -356,6 +357,37 @@
         "two": "Sobre el As va un 2, de cualquier palo.",
         "three": "Ahora juega el 3 que robaste. También puedes arrastrarlo.",
         "end": "¡Muy bien! La escala termina con la Q y se retira."
+      },
+      "pile": {
+        "title": "Tu mazo personal",
+        "top": "La carta de arriba de tu mazo puede ir a una escala. Juega el 4.",
+        "next": "Se dio vuelta la siguiente carta. ¡El 7 también sirve!",
+        "hand": "Ahora vaciemos tu mano. Juega el 5.",
+        "last": "Y el 8, tu última carta.",
+        "end": "Mano vacía: recibes cinco cartas y tu turno sigue."
+      },
+      "kings": {
+        "title": "Los Reyes",
+        "gap": "Un Rey puede ser cualquier carta. Aquí ocupa el lugar del 4.",
+        "try": "Ahora intenta poner tu otro Rey encima.",
+        "between": "Dos Reyes no pueden tocarse. Pon primero el 5.",
+        "again": "Ahora sí va el otro Rey, como si fuera el 6.",
+        "end": "Un Rey llena huecos, pero solo un As abre escalas."
+      },
+      "side": {
+        "title": "Pilas laterales",
+        "draw": "Juguemos un turno completo. Primero roba, como siempre.",
+        "store": "Nada sirve. Guarda el 6 en una pila lateral: eso termina tu turno.",
+        "watch": "¡Mi turno! Mira lo que hago.",
+        "again": "Te toca otra vez. ¡Roba!",
+        "use": "Mi 5 te ayuda: juega el 6 que guardaste.",
+        "end": "Solo se juega la carta de arriba de cada pila."
+      },
+      "win": {
+        "title": "Gana la partida",
+        "play": "Para ganar, vacía tu mazo y guarda tu última carta. ¡Sin pistas!",
+        "end": "¡Ganaste! Ahora juega conmigo de verdad.",
+        "again": "Eso terminó tu turno. Aún puedes ganar, o empezar de nuevo."
       }
     },
     "no": {

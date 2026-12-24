@@ -337,8 +337,9 @@
     "restart": "Start again",
     "exit": "Leave the lesson",
     "next": "Next",
-    "done": "Done",
     "star": "Star earned",
+    "playRex": "Play Rex",
+    "playFailed": "I couldn't open a table. Check your connection.",
     "lessons": {
       "goal": {
         "title": "The goal",
@@ -356,6 +357,37 @@
         "two": "A 2 goes on the Ace. Any suit will do.",
         "three": "Now play the 3 you just drew. You can drag it too.",
         "end": "Great! A scale ends with the Queen and clears away."
+      },
+      "pile": {
+        "title": "Your personal pile",
+        "top": "The top card of your personal pile can go on a scale. Play the 4.",
+        "next": "The next card turned over. The 7 fits too!",
+        "hand": "Now let's empty your hand. Play the 5.",
+        "last": "And the 8, your last card.",
+        "end": "An empty hand gets five new cards. Your turn goes on!"
+      },
+      "kings": {
+        "title": "Kings",
+        "gap": "A King can be any card. Here it takes the place of the 4.",
+        "try": "Now try your other King on top of it.",
+        "between": "Two Kings can't touch. Put the 5 on it first.",
+        "again": "Now the other King fits, as the 6.",
+        "end": "Kings fill any gap, but only an Ace opens a scale."
+      },
+      "side": {
+        "title": "Side stacks",
+        "draw": "Let's play a whole turn. Draw first, as always.",
+        "store": "Nothing fits. Store the 6 on a side stack: that ends your turn.",
+        "watch": "My turn! Watch what I do.",
+        "again": "Your turn again. Draw!",
+        "use": "My 5 helps you: play the 6 you stored.",
+        "end": "Only the top card of a side stack can be played."
+      },
+      "win": {
+        "title": "Win the game",
+        "play": "To win, clear your pile, then store your last hand card. No hints!",
+        "end": "You won! Now play me in a real game.",
+        "again": "That ended your turn. You can still win, or start again."
       }
     },
     "no": {

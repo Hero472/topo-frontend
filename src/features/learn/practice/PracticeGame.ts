@@ -51,6 +51,8 @@ export interface PracticeSetup {
   scales?: Card[][];
   /** The next cards to be drawn, by either player. The rest of the deck lies under them. */
   draw?: Card[];
+  /** Your first turn begins with its draw already done. */
+  drawn?: boolean;
 }
 
 interface Board {
@@ -85,7 +87,7 @@ export class PracticeGame {
   #recycled = 0;
   #turn = YOU;
   #turnNumber = 1;
-  #drawn = false;
+  #drawn: boolean;
   #result: GameResult | null = null;
   readonly #startedAt = Date.now();
   #endsAt = turnEnd();
@@ -102,6 +104,7 @@ export class PracticeGame {
     ];
     this.#scales = Array.from({ length: MAX_SCALES }, (_, i) => (scales[i] ? [...scales[i]] : null));
     this.#drawPile = [...draw, ...rest].reverse();
+    this.#drawn = setup.drawn ?? false;
   }
 
   get turn(): number {

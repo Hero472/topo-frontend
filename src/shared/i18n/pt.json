@@ -337,8 +337,9 @@
     "restart": "Começar de novo",
     "exit": "Sair da lição",
     "next": "Próximo",
-    "done": "Pronto",
     "star": "Estrela conquistada",
+    "playRex": "Jogar",
+    "playFailed": "Não consegui abrir a mesa. Verifique a conexão.",
     "lessons": {
       "goal": {
         "title": "O objetivo",
@@ -356,6 +357,37 @@
         "two": "Sobre o Ás vai um 2, de qualquer naipe.",
         "three": "Agora jogue o 3 que você comprou. Também dá para arrastar.",
         "end": "Muito bem! A escala termina com a Q e sai da mesa."
+      },
+      "pile": {
+        "title": "Seu monte pessoal",
+        "top": "A carta de cima do seu monte pode ir para uma escala. Jogue o 4.",
+        "next": "A próxima carta virou. O 7 também serve!",
+        "hand": "Agora vamos esvaziar sua mão. Jogue o 5.",
+        "last": "E o 8, sua última carta.",
+        "end": "Mão vazia: você recebe cinco cartas e continua."
+      },
+      "kings": {
+        "title": "Os Reis",
+        "gap": "Um Rei pode ser qualquer carta. Aqui ele fica no lugar do 4.",
+        "try": "Agora tente pôr o outro Rei em cima.",
+        "between": "Dois Reis não podem se tocar. Ponha o 5 primeiro.",
+        "again": "Agora o outro Rei serve, como se fosse o 6.",
+        "end": "Um Rei preenche vazios, mas só um Ás abre escalas."
+      },
+      "side": {
+        "title": "Pilhas laterais",
+        "draw": "Vamos jogar um turno inteiro. Primeiro compre, como sempre.",
+        "store": "Nada serve. Guarde o 6 em uma pilha lateral: isso encerra sua vez.",
+        "watch": "Minha vez! Veja o que eu faço.",
+        "again": "Sua vez de novo. Compre!",
+        "use": "Meu 5 ajuda você: jogue o 6 que guardou.",
+        "end": "Só dá para jogar a carta de cima de cada pilha."
+      },
+      "win": {
+        "title": "Vença o jogo",
+        "play": "Para vencer, esvazie o monte e guarde sua última carta. Sem dicas!",
+        "end": "Você venceu! Agora jogue comigo para valer.",
+        "again": "Isso encerrou sua vez. Você ainda pode vencer, ou recomeçar."
       }
     },
     "no": {
