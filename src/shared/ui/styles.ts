@@ -4,7 +4,7 @@
 export const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
 
-/** The look of every text field and select. */
+/** The look of every text field. */
 export const fieldBase = [
   "w-full h-touch rounded-xl border border-border-secondary bg-background-sunken px-4",
   "text-base text-foreground-primary placeholder:text-foreground-quaternary",

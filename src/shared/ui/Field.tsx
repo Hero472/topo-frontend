@@ -10,7 +10,7 @@ interface FieldProps {
   children: ReactNode;
 }
 
-/** Label, control, and hint or error text, stacked. Used by Input and Select. */
+/** Label, control, and hint or error text, stacked. Used by Input. */
 export function Field({ id, label, hint, error, className, children }: Readonly<FieldProps>) {
   const message = error || hint;
   return (

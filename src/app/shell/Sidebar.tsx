@@ -84,7 +84,7 @@ export default function Sidebar({ collapsed = false }: Readonly<SidebarProps>) {
       )}
 
       <div className={cn("mt-auto flex flex-col gap-2.5", collapsed && "items-center")}>
-        {!collapsed && <LanguageSelector />}
+        {!collapsed && <LanguageSelector up />}
         <NavLink
           to="/profile"
           aria-label={collapsed ? t("nav.profile") : undefined}
