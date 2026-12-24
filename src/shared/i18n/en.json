@@ -329,5 +329,41 @@
     "scaleTitle": "Scale",
     "stackOrder": "From the bottom card to the top one",
     "discardTitle": "Discard pile"
+  },
+  "learn": {
+    "play": "Play the lessons",
+    "guest": "Guest",
+    "step": "Step {step} of {steps}",
+    "restart": "Start again",
+    "exit": "Leave the lesson",
+    "next": "Next",
+    "done": "Done",
+    "star": "Star earned",
+    "lessons": {
+      "goal": {
+        "title": "The goal",
+        "hello": "Hi, I'm Rex! Let me show you the table before we play.",
+        "hand": "These are your cards. I only see their backs.",
+        "scales": "We both build these scales, from Ace to Queen.",
+        "side": "Your four side stacks keep cards for later.",
+        "personal": "This is your personal pile. You must empty it to win. Tap it!",
+        "end": "That's the goal. Now let's build a scale!"
+      },
+      "scales": {
+        "title": "Scales",
+        "draw": "Every turn starts with a draw. Tap the glowing pile.",
+        "ace": "An Ace opens a scale. Tap it, then the glowing space.",
+        "two": "A 2 goes on the Ace. Any suit will do.",
+        "three": "Now play the 3 you just drew. You can drag it too.",
+        "end": "Great! A scale ends with the Queen and clears away."
+      }
+    },
+    "no": {
+      "draw": "First you have to draw. Tap the glowing pile.",
+      "needs": "Not yet: a {card} needs a {below} under it.",
+      "king": "A King can't open a scale. Only an Ace can.",
+      "glow": "Good idea, but play the glowing card first.",
+      "place": "Not there. Put it on the glowing space."
+    }
   }
 }

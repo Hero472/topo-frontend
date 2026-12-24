@@ -19,9 +19,9 @@ interface Props {
   seats: (SeatView | null)[];
   /** Your seat, or null when watching. */
   you: number | null;
-  /** Time left in the turn, and a turn's full length, in ms. */
-  msLeft: number;
-  turnMs: number;
+  /** Time left in the turn, and a turn's full length, in ms. Without them there is no clock. */
+  msLeft?: number | null;
+  turnMs?: number;
   /** The table is the whole screen: close it up rather than scroll. */
   fit?: boolean;
   /** The game has ended: an open pile closes, so the end is seen. */
@@ -36,7 +36,7 @@ interface Props {
  * of you. A spectator sees seat 0 at the bottom. Moves come from the
  * play context around it; without one, nothing moves.
  */
-export function GameTable({ game, seats, you, msLeft, turnMs, fit = false, over = false, leaving = false, onLeave }: Readonly<Props>) {
+export function GameTable({ game, seats, you, msLeft = null, turnMs = 0, fit = false, over = false, leaving = false, onLeave }: Readonly<Props>) {
   const bottom = you ?? 0;
   const top = 1 - bottom;
   const near = boardOf(game, bottom);

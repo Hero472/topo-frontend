@@ -5,6 +5,7 @@ import InvitePage from "../features/invite/InvitePage";
 import DebugPage from "../features/debug/DebugPage";
 import DebugTable from "../features/debug/DebugTable";
 import TutorialPage from "../features/menu/TutorialPage";
+import LessonPage from "../features/learn/LessonPage";
 import ComingSoonPage from "../features/placeholder/ComingSoonPage";
 import ErrorPage from "./ErrorPage";
 import NotFoundPage from "./NotFoundPage";
@@ -35,11 +36,12 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    // A room, lobby and table: the whole screen on phones, the icon rail on desktop.
+    // A room, lobby and table, or a lesson at the table: the whole screen on phones, the icon rail on desktop.
     element: <GameShell />,
     errorElement: <ErrorPage />,
     children: [
       { path: "/table/:code", element: <TablePage /> },
+      { path: "/learn/:lesson", element: <LessonPage /> },
       ...(dev ? [{ path: "/debug/table", element: <DebugTable /> }] : []),
     ],
   },

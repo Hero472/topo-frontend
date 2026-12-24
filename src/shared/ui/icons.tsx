@@ -35,6 +35,20 @@ export const ChevronDownIcon = (p: IconProps) => (
   </Icon>
 );
 
+export const RestartIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+    <path d="M3 3v5h5" />
+  </Icon>
+);
+
+/** Filled when `earned`: a lesson finished. */
+export const StarIcon = ({ earned = false, ...p }: IconProps & { earned?: boolean }) => (
+  <Icon {...p} fill={earned ? "currentColor" : "none"}>
+    <path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3L2.8 9.5l6.4-.9z" />
+  </Icon>
+);
+
 export const CloseIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M18 6 6 18" />

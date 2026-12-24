@@ -329,5 +329,41 @@
     "scaleTitle": "Escala",
     "stackOrder": "De la carta de abajo a la de arriba",
     "discardTitle": "Pila de descarte"
+  },
+  "learn": {
+    "play": "Jugar las lecciones",
+    "guest": "Visita",
+    "step": "Paso {step} de {steps}",
+    "restart": "Empezar de nuevo",
+    "exit": "Salir de la lección",
+    "next": "Seguir",
+    "done": "Listo",
+    "star": "Estrella ganada",
+    "lessons": {
+      "goal": {
+        "title": "El objetivo",
+        "hello": "¡Hola, soy Rex! Te muestro la mesa antes de jugar.",
+        "hand": "Estas son tus cartas. Yo solo veo el reverso.",
+        "scales": "Aquí construimos las escalas, del As a la Q.",
+        "side": "Tus pilas laterales guardan cartas para después.",
+        "personal": "Este es tu mazo personal. Para ganar debes vaciarlo. ¡Tócalo!",
+        "end": "Ese es el objetivo. ¡Ahora hagamos una escala!"
+      },
+      "scales": {
+        "title": "Las escalas",
+        "draw": "Cada turno empieza robando. Toca la pila que brilla.",
+        "ace": "Un As abre una escala. Tócalo y luego toca el espacio que brilla.",
+        "two": "Sobre el As va un 2, de cualquier palo.",
+        "three": "Ahora juega el 3 que robaste. También puedes arrastrarlo.",
+        "end": "¡Muy bien! La escala termina con la Q y se retira."
+      }
+    },
+    "no": {
+      "draw": "Primero tienes que robar. Toca la pila que brilla.",
+      "needs": "Todavía no: {card} va encima de {below}.",
+      "king": "Un Rey no puede abrir una escala. Solo un As.",
+      "glow": "Buena idea, pero juega primero la carta que brilla.",
+      "place": "Ahí no. Ponla en el espacio que brilla."
+    }
   }
 }

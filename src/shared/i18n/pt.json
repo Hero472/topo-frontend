@@ -329,5 +329,41 @@
     "scaleTitle": "Escala",
     "stackOrder": "Da carta de baixo à de cima",
     "discardTitle": "Pilha de descarte"
+  },
+  "learn": {
+    "play": "Jogar as lições",
+    "guest": "Visitante",
+    "step": "Passo {step} de {steps}",
+    "restart": "Começar de novo",
+    "exit": "Sair da lição",
+    "next": "Próximo",
+    "done": "Pronto",
+    "star": "Estrela conquistada",
+    "lessons": {
+      "goal": {
+        "title": "O objetivo",
+        "hello": "Oi, eu sou o Rex! Vou mostrar a mesa antes de jogar.",
+        "hand": "Estas são as suas cartas. Eu só vejo o verso.",
+        "scales": "Nós dois construímos estas escalas, do Ás à Q.",
+        "side": "Suas quatro pilhas laterais guardam cartas para depois.",
+        "personal": "Este é o seu monte pessoal. Para vencer, esvazie-o. Toque nele!",
+        "end": "Esse é o objetivo. Agora vamos montar uma escala!"
+      },
+      "scales": {
+        "title": "As escalas",
+        "draw": "Todo turno começa comprando. Toque na pilha que brilha.",
+        "ace": "Um Ás abre uma escala. Toque nele e depois no espaço que brilha.",
+        "two": "Sobre o Ás vai um 2, de qualquer naipe.",
+        "three": "Agora jogue o 3 que você comprou. Também dá para arrastar.",
+        "end": "Muito bem! A escala termina com a Q e sai da mesa."
+      }
+    },
+    "no": {
+      "draw": "Primeiro você precisa comprar. Toque na pilha que brilha.",
+      "needs": "Ainda não: {card} vai em cima de {below}.",
+      "king": "Um Rei não pode abrir uma escala. Só um Ás.",
+      "glow": "Boa ideia, mas jogue primeiro a carta que brilha.",
+      "place": "Aí não. Coloque no espaço que brilha."
+    }
   }
 }

@@ -9,15 +9,15 @@ interface Props {
   connected?: boolean;
   /** It is this player's turn. */
   active: boolean;
-  /** Time left in the turn, and the turn's full length, in ms. */
-  msLeft: number;
+  /** Time left in the turn (null: there is no clock), and the turn's full length, in ms. */
+  msLeft: number | null;
   turnMs: number;
 }
 
 /** A player's name above (or below) their side, and while it is their turn, the clock running down. */
 export function PlayerBar({ name, you = false, connected = true, active, msLeft, turnMs }: Readonly<Props>) {
-  const seconds = Math.ceil(msLeft / 1000);
-  const hurry = active && seconds <= 5;
+  const seconds = msLeft === null ? null : Math.ceil(msLeft / 1000);
+  const hurry = active && seconds !== null && seconds <= 5;
 
   return (
     <div
@@ -50,17 +50,19 @@ export function PlayerBar({ name, you = false, connected = true, active, msLeft,
           <span className={cn("text-xs font-bold uppercase tracking-wider", you ? "text-brand-primary" : "text-foreground-tertiary")}>
             {you ? t("table.game.yourTurn") : t("table.game.playing")}
           </span>
-          <span
-            className={cn(
-              "min-w-[3ch] text-right font-mono text-sm font-semibold tabular-nums",
-              hurry ? "animate-pulse text-state-error" : "text-foreground-primary",
-            )}
-          >
-            {seconds}s
-          </span>
+          {seconds !== null && (
+            <span
+              className={cn(
+                "min-w-[3ch] text-right font-mono text-sm font-semibold tabular-nums",
+                hurry ? "animate-pulse text-state-error" : "text-foreground-primary",
+              )}
+            >
+              {seconds}s
+            </span>
+          )}
         </span>
       )}
-      {active && turnMs > 0 && (
+      {active && msLeft !== null && turnMs > 0 && (
         <span
           className={cn(
             "absolute bottom-0 left-0 h-0.5 transition-[width] duration-300 ease-linear",

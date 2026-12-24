@@ -18,8 +18,10 @@ export interface Play {
    * itself. False if it meant nothing to the game, so the pile may use it.
    */
   tap(stackId: string, index: number | null): boolean;
+  /** A lesson points at this: the card at `index`, or the pile itself (`null`). */
+  cue?(stackId: string, index: number | null): boolean;
   /** One of your cards that can't move was tapped. True if the tap deserves a "no"; it also points out the draw pile if that comes first. */
-  nudge(stackId: string): boolean;
+  nudge(stackId: string, index: number): boolean;
   /** A card was let go over a pile. False if it can't go there. */
   drop(event: CardDropEvent): boolean;
 }
