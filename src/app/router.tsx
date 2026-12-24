@@ -4,7 +4,7 @@ import TablePage from "../features/table/TablePage";
 import InvitePage from "../features/invite/InvitePage";
 import DebugPage from "../features/debug/DebugPage";
 import DebugTable from "../features/debug/DebugTable";
-import TutorialPage from "../features/menu/TutorialPage";
+import LearnPage from "../features/learn/LearnPage";
 import LessonPage from "../features/learn/LessonPage";
 import ComingSoonPage from "../features/placeholder/ComingSoonPage";
 import ErrorPage from "./ErrorPage";
@@ -24,7 +24,7 @@ export const router = createBrowserRouter([
       { path: "/", element: <HomePage /> },
       { path: "/join", element: <Navigate to="/" replace /> },
       { path: "/join/:code", element: <InvitePage /> },
-      { path: "/learn", element: <TutorialPage /> },
+      { path: "/learn", element: <LearnPage /> },
       { path: "/tutorial", element: <Navigate to="/learn" replace /> },
       { path: "/friends", element: <ComingSoonPage title="nav.friends" /> },
       { path: "/leaderboard", element: <ComingSoonPage title="nav.leaderboard" /> },

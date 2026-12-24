@@ -1,52 +1,4 @@
 {
-  "common": {
-    "back": "back"
-  },
-  "tutorial": {
-    "title": "Topo Tutorial",
-    "objective": {
-      "title": "Objective",
-      "text": "Your goal is to empty your 13-card personal pile. To do this, build scales in the central piles from Ace to Queen and play the cards from your personal pile onto them."
-    },
-    "board": {
-      "title": "The Board",
-      "central": "Central Piles",
-      "centralText": "Build scales here from Ace (A) to Queen (Q). Kings (K) act as wild cards.",
-      "side": "Side Piles",
-      "sideText": "You have 4 side piles. Cards placed here form stacks and can be used to help organize your hand and prepare future plays.",
-      "personal": "Personal Pile",
-      "personalText": "You start with 13 cards in your personal pile. Your objective is to play all of them onto the central piles."
-    },
-    "howToPlay": {
-      "title": "How to Play",
-      "step1": "Draw cards until you have 5 cards in your hand.",
-      "step2": "Play as many cards as you can. If you have an Ace, you can use it to start a new central scale. Then continue the scale in order.",
-      "step3": "Use your side piles to store cards and help you set up future plays.",
-      "step4": "End your turn by placing a card onto one of your 4 side piles."
-    },
-    "scales": {
-      "title": "Building Scales",
-      "text": "Central piles must be built in order, starting with an Ace and continuing through Queen.",
-      "example": "A → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → J → Q",
-      "ace": "An Ace can only be used to start a new scale.",
-      "king": "A King is a wild card and can represent any card needed to continue a scale."
-    },
-    "king": {
-      "title": "The King",
-      "text": "Kings are wild cards. They can be used as any card needed to continue a scale.",
-      "cannotStart": "A King cannot be used to start a new scale. Every scale must begin with an Ace.",
-      "noDoubleKing": "You cannot use Kings twice in a row in the same scale."
-    },
-    "turn": {
-      "title": "Your Turn",
-      "text": "At the start of your turn, draw cards until you have 5 cards. Then play cards from your hand and your personal pile whenever possible.",
-      "ending": "When you are finished playing, place one card onto one of your 4 side piles. This ends your turn."
-    },
-    "winning": {
-      "title": "How to Win",
-      "text": "Keep moving cards from your personal pile onto the central scales. The first player to completely empty their 13-card personal pile and end the turn with their last card in the hand wins!"
-    }
-  },
   "nav": {
     "main": "Main",
     "play": "Play",
@@ -331,7 +283,6 @@
     "discardTitle": "Discard pile"
   },
   "learn": {
-    "play": "Play the lessons",
     "guest": "Guest",
     "step": "Step {step} of {steps}",
     "restart": "Start again",
@@ -340,6 +291,60 @@
     "star": "Star earned",
     "playRex": "Play Rex",
     "playFailed": "I couldn't open a table. Check your connection.",
+    "start": "Start",
+    "continue": "Continue: {lesson}",
+    "stars": "{stars} of {of} stars",
+    "upNext": "Next",
+    "noStar": "Not finished yet",
+    "hero": {
+      "none": {
+        "title": "Learn by playing",
+        "text": "I'm Rex! Six short lessons at the table, and you'll know how to play."
+      },
+      "some": {
+        "title": "Good work!",
+        "text": "Let's go on where you left off."
+      },
+      "all": {
+        "title": "You know how to play!",
+        "text": "All the stars are yours. Ready for a real game?"
+      }
+    },
+    "rules": {
+      "title": "Rules at a glance",
+      "goal": {
+        "title": "Win",
+        "text": "Empty your personal pile, then store your last hand card on a side stack."
+      },
+      "turn": {
+        "title": "Your turn",
+        "text": "Draw one card first, and more until you hold five."
+      },
+      "scales": {
+        "title": "Scales",
+        "text": "Only an Ace opens one. Then go up one by one, in any suit."
+      },
+      "full": {
+        "title": "Full scale",
+        "text": "At the Queen it clears away and leaves its place free."
+      },
+      "kings": {
+        "title": "Kings",
+        "text": "They stand for any card, but can't open a scale or go on another King."
+      },
+      "refill": {
+        "title": "Empty hand",
+        "text": "Played your last hand card on a scale? Take five more and keep playing."
+      },
+      "side": {
+        "title": "Side stacks",
+        "text": "Storing a hand card ends your turn. Only the top card can be played."
+      },
+      "pile": {
+        "title": "A King on your pile",
+        "text": "It can go to a side stack too, and your turn goes on."
+      }
+    },
     "lessons": {
       "goal": {
         "title": "The goal",

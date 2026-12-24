@@ -34,16 +34,15 @@ src/
 │  ├─ i18n/     translations (en, es, pt) and the language selector
 │  ├─ hooks/    generic hooks (wake lock, page title)
 │  └─ lib/      small helpers (cn, storage, media queries)
-├─ features/
-│  ├─ home/     main menu: play, join with a code, open tables
-│  ├─ invite/   what an invite link opens
-│  ├─ table/    a room: waiting screen, live game, result, side panel
-│  ├─ game/     cards, piles, board, dragging, rules, sounds and motion
-│  ├─ player/   the player's name and turn time
-│  ├─ menu/     the tutorial
-│  ├─ placeholder/  "coming soon" pages
-│  └─ debug/    /debug and /debug/table, only with `pnpm dev`
-└─ assets/      the tutorial video
+└─ features/
+   ├─ home/     main menu: play, join with a code, open tables
+   ├─ invite/   what an invite link opens
+   ├─ table/    a room: waiting screen, live game, result, side panel
+   ├─ game/     cards, piles, board, dragging, rules, sounds and motion
+   ├─ player/   the player's name and turn time
+   ├─ learn/    the lessons with Rex, and the rules at a glance; practice/ runs their games in the browser
+   ├─ placeholder/  "coming soon" pages
+   └─ debug/    /debug and /debug/table, only with `pnpm dev`
 public/         copied as it is: icons, link preview, security headers, robots.txt
 ```
 

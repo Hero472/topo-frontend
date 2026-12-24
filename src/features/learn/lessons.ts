@@ -1,4 +1,4 @@
-import type { Action } from "../../net";
+import type { Action, CardView } from "../../net";
 import type { TranslationKeys } from "../../shared/i18n";
 import { cards, type PracticeSetup } from "./practice";
 
@@ -21,6 +21,8 @@ export interface Lesson {
   /** In the URL and the saved progress: don't change it. */
   id: string;
   title: TranslationKeys;
+  /** The cards on its card in the Learn page. */
+  picture: CardView[];
   setup: PracticeSetup;
   /** What Rex does on his turns, after drawing. */
   opponentTurns?: Action[][];
@@ -29,11 +31,14 @@ export interface Lesson {
   end: TranslationKeys;
 }
 
+const back: CardView = { deck: "red" };
+
 /** In the order we suggest; any can be played at any time. */
 export const LESSONS: readonly Lesson[] = [
   {
     id: "goal",
     title: "learn.lessons.goal.title",
+    picture: [back, back, ...cards("6h")],
     setup: {
       you: { hand: cards("4d 9s Jc* 7h 5s*"), personal: cards("6h 10c 3d* Qs 8d"), side: [cards("Qh 9d*"), cards("7c")] },
       opponent: { personal: cards("8s* 2c Jd 5h 9h 4s*"), side: [cards("10h*")] },
@@ -51,6 +56,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: "scales",
     title: "learn.lessons.scales.title",
+    picture: cards("As 2h* 3c"),
     setup: {
       you: { hand: cards("9c Ah 6d 2s*"), personal: cards("8h Jc* 4s 10d Qh*") },
       opponent: { personal: cards("7s 5c* Jd 9h 3d* Qs") },
@@ -67,6 +73,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: "pile",
     title: "learn.lessons.pile.title",
+    picture: [back, ...cards("4h")],
     setup: {
       // Two cards left in the hand, so it runs out within the turn.
       you: { hand: cards("5s* 8d"), personal: cards("4h 7c* 10d 2s Jh 9c*") },
@@ -86,6 +93,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: "kings",
     title: "learn.lessons.kings.title",
+    picture: cards("3c Kh 5s*"),
     setup: {
       you: { hand: cards("9s Kh 5c* Ks* Jd"), personal: cards("8c 3h* Qs 10h 6d*") },
       opponent: { personal: cards("9d 2h 7s* Jc 4c") },
@@ -103,6 +111,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: "side",
     title: "learn.lessons.side.title",
+    picture: cards("Jd* 9c 6s"),
     setup: {
       you: { hand: cards("9h 6s Jc* 10d Qh"), personal: cards("8d* 2c Js 4h* 9c") },
       opponent: { hand: cards("5d 10c* 9s 3s* Jh"), personal: cards("Qd 7h 2s* 6c") },
@@ -123,6 +132,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: "win",
     title: "learn.lessons.win.title",
+    picture: cards("Qs* Kd As"),
     setup: {
       // Everything goes on a scale except the 9: the last card, for a side stack.
       you: { hand: cards("5h 9c 2d* 3s"), personal: cards("4c* 6d") },
