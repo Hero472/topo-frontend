@@ -29,7 +29,7 @@ src/
 ├─ app/         entry point, router, page frames, the 404 and error pages
 ├─ net/         everything about the backend: HTTP API, WebSocket, room state, its types
 ├─ shared/      code with no game knowledge, used by every feature
-│  ├─ ui/       Button, Input, Modal, Select, Switch, Card, Badge
+│  ├─ ui/       Button, Input, Modal, Switch, Card, Badge
 │  ├─ styles/   global CSS and design tokens
 │  ├─ i18n/     translations (en, es, pt) and the language selector
 │  ├─ hooks/    generic hooks (wake lock, page title)
