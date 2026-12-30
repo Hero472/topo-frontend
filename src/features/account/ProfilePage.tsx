@@ -6,6 +6,7 @@ import { t, useLanguage } from "../../shared/i18n";
 import { Alert, Button, buttonClasses } from "../../shared/ui";
 import { NameEditor } from "../player/NameEditor";
 import { account, useAccount } from "./account";
+import { AccountSettings } from "./AccountSettings";
 import { AccountCard, AccountLoading, AccountUnavailable } from "./AccountPage";
 import { needsToVerify } from "./accountRules";
 import { comingFrom } from "./cameFrom";
@@ -87,6 +88,7 @@ function Profile({ user, result, onLeave }: Readonly<{ user: User; result: Googl
       <Button fullWidth disabled={busy} onClick={() => leave(account.logoutEverywhere)}>
         {t("account.logoutEverywhere")}
       </Button>
+      <AccountSettings user={user} />
     </AccountCard>
   );
 }
