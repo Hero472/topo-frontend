@@ -8,9 +8,10 @@
     "profile": "Profile",
     "playNow": "Play now",
     "guest": "Guest",
-    "signInSoon": "Accounts coming soon",
+    "signIn": "Log in or sign up",
     "soon": "Soon",
-    "language": "Language"
+    "language": "Language",
+    "viewProfile": "Your account"
   },
   "site": {
     "title": "Topo, the card game"
@@ -29,7 +30,7 @@
   },
   "comingSoon": {
     "title": "Coming soon",
-    "text": "This part of Topo needs player accounts, which are on the way. For now you can play with a room link.",
+    "text": "This part of Topo is on its way. Meanwhile, there is always a table to play at.",
     "cta": "Play a game"
   },
   "player": {
@@ -44,6 +45,45 @@
       "invalid": "That name can't be used. Try another.",
       "network": "Could not save. Check your connection.",
       "tooOften": "Too many changes. Try again in a few minutes."
+    }
+  },
+  "account": {
+    "haveAccount": "Have an account? Log in",
+    "noAccount": "New here? Create an account",
+    "loginTitle": "Log in",
+    "registerTitle": "Create your account",
+    "registerText": "Play as yourself on every device.",
+    "guestTitle": "You play as a guest",
+    "guestText": "With an account you keep your name and play as yourself on every device.",
+    "login": "Log in",
+    "register": "Create account",
+    "loginField": "Username or email",
+    "username": "Username",
+    "usernameHint": "3–20 letters, digits or . _ - +",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "logout": "Log out",
+    "logoutEverywhere": "Log out on every device",
+    "seat": "You have a seat at a table. If you go on, you lose it.",
+    "seatLink": "Back to the table",
+    "unavailableTitle": "Accounts are not available",
+    "unavailableText": "Try again in a moment. You can still play as a guest.",
+    "retry": "Try again",
+    "errors": {
+      "wrongLogin": "Wrong username, email or password.",
+      "loggedOut": "You are not logged in any more. Log in again.",
+      "username": "Use 3–20 letters, digits or . _ - +",
+      "usernameInvalid": "That username can't be used. Try another.",
+      "usernameTaken": "Someone already has that username.",
+      "email": "That email doesn't look right.",
+      "emailTaken": "That email already has an account. Log in instead.",
+      "passwordShort": "Use at least 8 characters.",
+      "tooMany": "Too many attempts. Wait a few minutes and try again.",
+      "blocked": "This account is blocked.",
+      "invalid": "Something there isn't right. Check it and try again.",
+      "unavailable": "Accounts are not available right now. You can still play as a guest.",
+      "network": "Could not reach the server. Check your connection."
     }
   },
   "turnTime": {

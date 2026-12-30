@@ -1,11 +1,13 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { t, useLanguage } from "../../shared/i18n";
 import { cn } from "../../shared/lib/cn";
+import { comingFrom } from "../../features/account/cameFrom";
 import { navItems } from "./navItems";
 
 /** Phone and tablet navigation: tabs along the bottom edge, clear of the home indicator. */
 export default function TabBar() {
   useLanguage();
+  const location = useLocation();
 
   return (
     <nav
@@ -16,6 +18,7 @@ export default function TabBar() {
         <NavLink
           key={item.to}
           to={item.to}
+          state={item.to === "/profile" ? comingFrom(location) : undefined}
           end={item.to === "/"}
           className={({ isActive }) =>
             cn(

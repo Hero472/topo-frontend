@@ -1,10 +1,12 @@
 import { useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { api } from "../api";
 import { t, useLanguage } from "../../shared/i18n";
 import LanguageSelector from "../../shared/i18n/LanguageSelector";
 import { cn } from "../../shared/lib/cn";
 import { buttonClasses } from "../../shared/ui";
+import { useAccount } from "../../features/account/account";
+import { comingFrom } from "../../features/account/cameFrom";
 import { loadPlayerName, usePlayerName } from "../../features/player/playerName";
 import { navItems } from "./navItems";
 
@@ -20,6 +22,8 @@ const itemBase =
 export default function Sidebar({ collapsed = false }: Readonly<SidebarProps>) {
   useLanguage();
   const name = usePlayerName();
+  const account = useAccount();
+  const location = useLocation();
 
   // The sidebar is on every page (hidden on phones), so a first-time visitor gets the
   // guest name the server picks wherever they land. Offline is fine: it says "Guest".
@@ -87,6 +91,7 @@ export default function Sidebar({ collapsed = false }: Readonly<SidebarProps>) {
         {!collapsed && <LanguageSelector up />}
         <NavLink
           to="/profile"
+          state={comingFrom(location)}
           aria-label={collapsed ? t("nav.profile") : undefined}
           className={({ isActive }) =>
             cn(
@@ -101,7 +106,7 @@ export default function Sidebar({ collapsed = false }: Readonly<SidebarProps>) {
           {!collapsed && (
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold">{name ?? t("nav.guest")}</span>
-              <span className="block text-xs text-wood-muted">{t("nav.signInSoon")}</span>
+              <span className="block text-xs text-wood-muted">{t(account.status === "user" ? "nav.viewProfile" : account.status === "guest" ? "nav.signIn" : "nav.profile")}</span>
             </span>
           )}
         </NavLink>

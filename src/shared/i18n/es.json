@@ -8,9 +8,10 @@
     "profile": "Perfil",
     "playNow": "Jugar ahora",
     "guest": "Invitado",
-    "signInSoon": "Cuentas muy pronto",
+    "signIn": "Entra o regístrate",
     "soon": "Pronto",
-    "language": "Idioma"
+    "language": "Idioma",
+    "viewProfile": "Tu cuenta"
   },
   "site": {
     "title": "Topo, el juego de cartas"
@@ -29,7 +30,7 @@
   },
   "comingSoon": {
     "title": "Muy pronto",
-    "text": "Esta parte de Topo necesita cuentas de jugador, que vienen en camino. Por ahora puedes jugar con un enlace de sala.",
+    "text": "Esta parte de Topo viene en camino. Mientras tanto, siempre hay una mesa donde jugar.",
     "cta": "Jugar una partida"
   },
   "player": {
@@ -44,6 +45,45 @@
       "invalid": "Ese nombre no se puede usar. Prueba otro.",
       "network": "No se pudo guardar. Revisa tu conexión.",
       "tooOften": "Demasiados cambios. Inténtalo en unos minutos."
+    }
+  },
+  "account": {
+    "haveAccount": "¿Tienes cuenta? Inicia sesión",
+    "noAccount": "¿Eres nuevo? Crea una cuenta",
+    "loginTitle": "Inicia sesión",
+    "registerTitle": "Crea tu cuenta",
+    "registerText": "Juega con tu identidad en todos tus dispositivos.",
+    "guestTitle": "Juegas como invitado",
+    "guestText": "Con una cuenta conservas tu nombre y juegas con tu identidad en todos tus dispositivos.",
+    "login": "Iniciar sesión",
+    "register": "Crear cuenta",
+    "loginField": "Usuario o correo",
+    "username": "Usuario",
+    "usernameHint": "De 3 a 20 letras, números o . _ - +",
+    "email": "Correo",
+    "password": "Contraseña",
+    "passwordHint": "Mínimo 8 caracteres",
+    "logout": "Cerrar sesión",
+    "logoutEverywhere": "Cerrar sesión en todos los dispositivos",
+    "seat": "Tienes un asiento en una mesa. Si sigues, lo pierdes.",
+    "seatLink": "Volver a la mesa",
+    "unavailableTitle": "Las cuentas no están disponibles",
+    "unavailableText": "Inténtalo de nuevo en un momento. Puedes seguir jugando como invitado.",
+    "retry": "Reintentar",
+    "errors": {
+      "wrongLogin": "Usuario, correo o contraseña incorrectos.",
+      "loggedOut": "Tu sesión terminó. Vuelve a iniciar sesión.",
+      "username": "Usa de 3 a 20 letras, números o . _ - +",
+      "usernameInvalid": "Ese usuario no se puede usar. Prueba otro.",
+      "usernameTaken": "Alguien ya tiene ese usuario.",
+      "email": "Ese correo no parece correcto.",
+      "emailTaken": "Ese correo ya tiene una cuenta. Inicia sesión.",
+      "passwordShort": "Usa al menos 8 caracteres.",
+      "tooMany": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+      "blocked": "Esta cuenta está bloqueada.",
+      "invalid": "Hay algo que no está bien. Revísalo e inténtalo de nuevo.",
+      "unavailable": "Las cuentas no están disponibles ahora. Puedes seguir jugando como invitado.",
+      "network": "No se pudo conectar con el servidor. Revisa tu conexión."
     }
   },
   "turnTime": {
