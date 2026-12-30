@@ -52,6 +52,7 @@ Without React, `new RoomClient({ inviteCode })` has the same actions plus
 | `bindings/` | The backend's generated types. Don't edit: run `pnpm sync:protocol` |
 | `fixtures/` | The backend's wire examples, used by the tests |
 | `api.ts`, `session.ts` | REST calls; the saved token |
+| `auth.ts` | Accounts: logging in, emails, Google |
 | `RoomConnection.ts` | The socket: envelopes, `req_id` replies, reconnecting by close code |
 | `roomReducer.ts` | Pure: state + event → state |
 | `RoomClient.ts` | Connection + state + actions |

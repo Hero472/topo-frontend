@@ -6,6 +6,8 @@ export interface Session {
   token: string;
   player_id: PlayerId;
   name: string;
+  /** Whether you play as your account, and not as a guest. */
+  account: boolean;
 }
 
 export interface CreatedRoom {
@@ -31,11 +33,14 @@ export type SettingsInput = Partial<RoomSettings>;
 /** An HTTP call the server refused. `status` is the HTTP status (0: network). */
 export class ApiError extends Error {
   readonly status: number;
+  /** Why, in a word that never changes. Only the account routes (auth.ts) send one. */
+  readonly code: string | null;
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, code: string | null = null) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.code = code;
   }
 
   /** The token is unknown, usually because the server restarted. */
@@ -49,12 +54,9 @@ interface RequestOptions {
   token?: string;
 }
 
-/**
- * The REST half of protocol v1. Every function is a single request;
- * token handling lives in `session.ts`.
- */
-export function createApi(baseUrl: string = apiBase(), fetchImpl: typeof fetch = (...args) => fetch(...args)) {
-  async function request<T>(method: string, path: string, { body, token }: RequestOptions = {}): Promise<T> {
+/** Sends JSON and reads JSON; anything but a success is an `ApiError`. */
+export function createRequest(baseUrl: string = apiBase(), fetchImpl: typeof fetch = (...args) => fetch(...args)) {
+  return async function request<T>(method: string, path: string, { body, token }: RequestOptions = {}): Promise<T> {
     const headers: Record<string, string> = {};
     if (body !== undefined) headers["Content-Type"] = "application/json";
     if (token) headers.Authorization = `Bearer ${token}`;
@@ -72,9 +74,17 @@ export function createApi(baseUrl: string = apiBase(), fetchImpl: typeof fetch =
 
     const text = await response.text();
     const data: unknown = text ? safeJson(text) : null;
-    if (!response.ok) throw new ApiError(response.status, errorMessage(data, text, response.status));
+    if (!response.ok) throw new ApiError(response.status, errorMessage(data, text, response.status), textField(data, "code"));
     return data as T;
-  }
+  };
+}
+
+/**
+ * The REST half of protocol v1. Every function is a single request;
+ * token handling lives in `session.ts`, and accounts in `auth.ts`.
+ */
+export function createApi(baseUrl?: string, fetchImpl?: typeof fetch) {
+  const request = createRequest(baseUrl, fetchImpl);
 
   return {
     /** A new session; without a name the server picks one like `guest-k3m9p`. */
@@ -120,6 +130,10 @@ function safeJson(text: string): unknown {
 }
 
 function errorMessage(data: unknown, text: string, status: number): string {
-  if (data && typeof data === "object" && "error" in data && typeof data.error === "string") return data.error;
-  return text.trim() || `HTTP ${status}`;
+  return textField(data, "error") ?? textField(data, "message") ?? (text.trim() || `HTTP ${status}`);
+}
+
+function textField(data: unknown, field: string): string | null {
+  const value = data && typeof data === "object" ? (data as Record<string, unknown>)[field] : null;
+  return typeof value === "string" ? value : null;
 }

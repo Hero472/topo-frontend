@@ -11,7 +11,8 @@ export function loadSession(): Session | null {
   try {
     const parsed = JSON.parse(raw) as Partial<Session>;
     if (typeof parsed.token === "string" && typeof parsed.player_id === "string" && typeof parsed.name === "string") {
-      return parsed as Session;
+      // Saved before there were accounts: a guest.
+      return { ...parsed, account: parsed.account === true } as Session;
     }
   } catch {
     // Corrupt: treated as no session.
@@ -21,10 +22,11 @@ export function loadSession(): Session | null {
 
 function saveSession(session: Session): void {
   writeSetting(SESSION_KEY, JSON.stringify(session));
-  writeSetting(NAME_KEY, session.name);
+  // An account keeps its own name; this device only remembers the guest's.
+  if (!session.account) writeSetting(NAME_KEY, session.name);
 }
 
-/** The name the player chose; kept apart from the session so it survives a server restart. */
+/** The name the player chose as a guest; kept apart from the session so it survives a server restart. */
 export function savedName(): string | null {
   return readSetting(NAME_KEY);
 }
@@ -47,8 +49,18 @@ export function renewSession(api: TopoApi): Promise<Session> {
   return newSession(api);
 }
 
+/**
+ * A new session after logging in or out: the server gives it to the account, or to a guest.
+ * One that was already on its way may belong to who you were before, so it is not used.
+ */
+export function restartSession(api: TopoApi): Promise<Session> {
+  pending = null;
+  return renewSession(api);
+}
+
 function newSession(api: TopoApi): Promise<Session> {
-  pending ??= api
+  if (pending) return pending;
+  const request: Promise<Session> = api
     .createSession(savedName() ?? undefined)
     .catch((error: unknown) => {
       // A saved name the server no longer accepts: let it pick one.
@@ -56,13 +68,16 @@ function newSession(api: TopoApi): Promise<Session> {
       throw error;
     })
     .then((session) => {
+      // Someone logged in or out meanwhile: theirs is the one that counts.
+      if (pending !== request) return pending ?? loadSession() ?? session;
       saveSession(session);
       return session;
     })
     .finally(() => {
-      pending = null;
+      if (pending === request) pending = null;
     });
-  return pending;
+  pending = request;
+  return request;
 }
 
 /**
@@ -92,6 +107,13 @@ export async function setPlayerName(api: TopoApi, name: string): Promise<Session
     } catch (error) {
       if (!(error instanceof ApiError) || !error.isUnauthorized) throw error;
     }
+  }
+  if (session?.account) {
+    // The server ignores the name in the request for an account, so rename the new session.
+    const renewed = await renewSession(api);
+    const updated = { ...renewed, name: (await api.renameSession(renewed.token, name)).name };
+    saveSession(updated);
+    return updated;
   }
   writeSetting(NAME_KEY, name);
   return renewSession(api);
