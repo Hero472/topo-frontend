@@ -88,7 +88,8 @@
       "code": "That code is wrong or too old. Ask for another one.",
       "link": "This link was used already, or is too old. Ask for another one.",
       "emailsOff": "Topo can't send emails right now. Try again later.",
-      "passwordLong": "That password is too long. Use a shorter one."
+      "passwordLong": "That password is too long. Use a shorter one.",
+      "loginAgain": "To be sure it is you: log out, come back with Google and try again within 10 minutes."
     },
     "google": {
       "button": "Continue with Google",
@@ -122,6 +123,23 @@
       "newPassword": "New password",
       "reset": "Save password",
       "resetDone": "Your password is changed. Log in with the new one."
+    },
+    "settings": {
+      "title": "Settings",
+      "changeUsername": "Change username",
+      "changePassword": "Change password",
+      "currentPassword": "Current password",
+      "otherDevices": "You will be logged out on your other devices.",
+      "createPassword": "Create a password",
+      "connectGoogle": "Connect Google",
+      "connectText": "Then you can also log in with Google.",
+      "disconnectGoogle": "Disconnect Google",
+      "disconnectText": "You will only log in with your password from then on.",
+      "delete": "Delete account",
+      "deleteText": "Your account and everything about it is deleted, for good. Nobody can bring it back.",
+      "save": "Save",
+      "saved": "Saved.",
+      "cancel": "Cancel"
     }
   },
   "turnTime": {

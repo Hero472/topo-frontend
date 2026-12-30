@@ -88,7 +88,8 @@
       "code": "Ese código es incorrecto o ya venció. Pide otro.",
       "link": "Este enlace ya se usó o ya venció. Pide otro.",
       "emailsOff": "Topo no puede enviar correos ahora. Inténtalo más tarde.",
-      "passwordLong": "Esa contraseña es demasiado larga. Usa una más corta."
+      "passwordLong": "Esa contraseña es demasiado larga. Usa una más corta.",
+      "loginAgain": "Para confirmar que eres tú: cierra sesión, vuelve a entrar con Google e inténtalo antes de 10 minutos."
     },
     "google": {
       "button": "Continuar con Google",
@@ -122,6 +123,23 @@
       "newPassword": "Nueva contraseña",
       "reset": "Guardar contraseña",
       "resetDone": "Tu contraseña cambió. Inicia sesión con la nueva."
+    },
+    "settings": {
+      "title": "Ajustes",
+      "changeUsername": "Cambiar usuario",
+      "changePassword": "Cambiar contraseña",
+      "currentPassword": "Contraseña actual",
+      "otherDevices": "Se cerrará tu sesión en tus otros dispositivos.",
+      "createPassword": "Crear una contraseña",
+      "connectGoogle": "Conectar Google",
+      "connectText": "Así también podrás iniciar sesión con Google.",
+      "disconnectGoogle": "Desconectar Google",
+      "disconnectText": "Desde entonces solo iniciarás sesión con tu contraseña.",
+      "delete": "Eliminar cuenta",
+      "deleteText": "Tu cuenta y todos sus datos se eliminan para siempre. Nadie puede recuperarla.",
+      "save": "Guardar",
+      "saved": "Guardado.",
+      "cancel": "Cancelar"
     }
   },
   "turnTime": {

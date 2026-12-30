@@ -88,7 +88,8 @@
       "code": "Esse código está errado ou expirou. Peça outro.",
       "link": "Este link já foi usado ou expirou. Peça outro.",
       "emailsOff": "O Topo não consegue enviar e-mails agora. Tente mais tarde.",
-      "passwordLong": "Essa senha é longa demais. Use uma mais curta."
+      "passwordLong": "Essa senha é longa demais. Use uma mais curta.",
+      "loginAgain": "Para confirmar que é você: saia, entre de novo com o Google e tente em até 10 minutos."
     },
     "google": {
       "button": "Continuar com o Google",
@@ -122,6 +123,23 @@
       "newPassword": "Nova senha",
       "reset": "Salvar senha",
       "resetDone": "Sua senha foi alterada. Entre com a nova."
+    },
+    "settings": {
+      "title": "Configurações",
+      "changeUsername": "Mudar usuário",
+      "changePassword": "Mudar senha",
+      "currentPassword": "Senha atual",
+      "otherDevices": "Você sairá dos seus outros dispositivos.",
+      "createPassword": "Criar uma senha",
+      "connectGoogle": "Conectar o Google",
+      "connectText": "Assim você também poderá entrar com o Google.",
+      "disconnectGoogle": "Desconectar o Google",
+      "disconnectText": "A partir daí você só entrará com sua senha.",
+      "delete": "Excluir conta",
+      "deleteText": "Sua conta e tudo sobre ela são excluídos para sempre. Ninguém pode recuperá-la.",
+      "save": "Salvar",
+      "saved": "Salvo.",
+      "cancel": "Cancelar"
     }
   },
   "turnTime": {
