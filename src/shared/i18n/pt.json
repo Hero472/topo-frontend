@@ -84,6 +84,17 @@
       "invalid": "Algo não está certo. Confira e tente de novo.",
       "unavailable": "As contas não estão disponíveis agora. Você ainda pode jogar como convidado.",
       "network": "Não foi possível falar com o servidor. Verifique sua conexão."
+    },
+    "google": {
+      "button": "Continuar com o Google",
+      "pickTitle": "Escolha seu usuário",
+      "pickText": "É só seu, e é o nome que os outros veem até você escolher outro para jogar.",
+      "pick": "Salvar usuário",
+      "connected": "O Google está conectado. A partir de agora você pode entrar com ele.",
+      "exists": "Seu e-mail do Google já tem uma conta aqui. Entre com sua senha; depois você pode conectar o Google a ela.",
+      "inUse": "Essa conta do Google pertence a outra conta do Topo.",
+      "cancelled": "O Google não confirmou que era você. Tente de novo.",
+      "failed": "Não foi possível concluir com o Google. Tente de novo daqui a pouco."
     }
   },
   "turnTime": {

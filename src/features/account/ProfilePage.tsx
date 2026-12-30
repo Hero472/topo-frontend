@@ -1,4 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { paths } from "../../app/paths";
 import type { User } from "../../net";
 import { t, useLanguage } from "../../shared/i18n";
@@ -7,23 +8,40 @@ import { NameEditor } from "../player/NameEditor";
 import { account, useAccount } from "./account";
 import { AccountCard, AccountLoading, AccountUnavailable } from "./AccountPage";
 import { comingFrom } from "./cameFrom";
+import { afterGoogle, googleError, googleResult, type GoogleResult } from "./google";
+import { GoogleButton } from "./GoogleButton";
+import { PickUsername } from "./PickUsername";
 import { SeatWarning } from "./SeatWarning";
 import { useSubmit } from "./useSubmit";
 
-/** `/profile`: your account, or how to get one. */
+/** `/profile`: your account, or how to get one. Google comes back here too, with `#status=…`. */
 export default function ProfilePage() {
   const state = useAccount();
+  const navigate = useNavigate();
+  const { hash, state: linkState } = useLocation();
+  const [result, setResult] = useState(() => googleResult(hash));
+  const [from] = useState(() => (result ? afterGoogle.get() : undefined));
+
+  // Shown once: not again after a reload, nor from a bookmark.
+  useEffect(() => {
+    if (hash) navigate(paths.profile, { replace: true, state: linkState });
+  }, [hash, linkState, navigate]);
+
   if (state.status === "loading") return <AccountLoading />;
   if (state.status === "unavailable") return <AccountUnavailable />;
-  return state.status === "user" ? <Profile user={state.user} /> : <GuestProfile />;
+  if (state.status === "guest") return <GuestProfile result={result} />;
+  if (!state.user.username) return <PickUsername onDone={() => from && navigate(from, { replace: true })} />;
+  if (result?.status === "logged_in" && from) return <Navigate to={from} replace />;
+  return <Profile user={state.user} result={result} onLeave={() => setResult(null)} />;
 }
 
-function GuestProfile() {
+function GuestProfile({ result }: Readonly<{ result: GoogleResult | null }>) {
   useLanguage();
   const from = comingFrom(useLocation());
 
   return (
     <AccountCard title={t("account.guestTitle")} subtitle={t("account.guestText")}>
+      {result?.status === "error" && <Alert tone="error">{t(googleError(result.code))}</Alert>}
       <PlayName />
       <Link to={paths.register} state={from} className={buttonClasses({ variant: "primary", size: "lg", fullWidth: true })}>
         {t("account.register")}
@@ -31,16 +49,23 @@ function GuestProfile() {
       <Link to={paths.login} state={from} className={buttonClasses({ variant: "secondary", fullWidth: true })}>
         {t("account.login")}
       </Link>
+      <GoogleButton />
     </AccountCard>
   );
 }
 
-function Profile({ user }: Readonly<{ user: User }>) {
+function Profile({ user, result, onLeave }: Readonly<{ user: User; result: GoogleResult | null; onLeave: () => void }>) {
   useLanguage();
   const { busy, error, submit } = useSubmit();
+  const leave = (logout: () => Promise<void>) => {
+    onLeave();
+    void submit(logout);
+  };
 
   return (
     <AccountCard title={t("nav.profile")}>
+      {result?.status === "connected" && <Alert tone="success">{t("account.google.connected")}</Alert>}
+      {result?.status === "error" && <Alert tone="error">{t(googleError(result.code))}</Alert>}
       <PlayName />
       <dl className="flex flex-col gap-3">
         {user.username && <Fact label={t("account.username")} value={user.username} />}
@@ -48,10 +73,10 @@ function Profile({ user }: Readonly<{ user: User }>) {
       </dl>
       <SeatWarning />
       {error && <Alert tone="error">{t(error)}</Alert>}
-      <Button variant="secondary" fullWidth disabled={busy} onClick={() => void submit(account.logout)}>
+      <Button variant="secondary" fullWidth disabled={busy} onClick={() => leave(account.logout)}>
         {t("account.logout")}
       </Button>
-      <Button fullWidth disabled={busy} onClick={() => void submit(account.logoutEverywhere)}>
+      <Button fullWidth disabled={busy} onClick={() => leave(account.logoutEverywhere)}>
         {t("account.logoutEverywhere")}
       </Button>
     </AccountCard>
