@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { ensureSession, loadSession, savedName, setPlayerName, type TopoApi } from "../../net";
+import { ensureSession, loadSession, restartSession, savedName, setPlayerName, type TopoApi } from "../../net";
 
 export const NAME_MIN = 2;
 export const NAME_MAX = 20;
@@ -38,6 +38,12 @@ export function usePlayerName(): string | null {
 /** Makes sure there is a session, so a first-time player sees their guest name. */
 export async function loadPlayerName(api: TopoApi): Promise<void> {
   const session = await ensureSession(api);
+  publish(session.name);
+}
+
+/** Plays as whoever is logged in now, or as a guest: after every login and logout. */
+export async function restartPlayer(api: TopoApi): Promise<void> {
+  const session = await restartSession(api);
   publish(session.name);
 }
 
