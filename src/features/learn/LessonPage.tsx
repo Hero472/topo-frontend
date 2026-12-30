@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import NotFoundPage from "../../app/NotFoundPage";
 import { paths } from "../../app/paths";
-import { RoomProvider, savedName } from "../../net";
+import { loadSession, RoomProvider, savedName } from "../../net";
 import { usePageTitle } from "../../shared/hooks/usePageTitle";
 import { t, useLanguage } from "../../shared/i18n";
 import { LESSONS, type Lesson } from "./lessons";
@@ -24,7 +24,7 @@ function LessonRoom({ lesson, onRestart }: Readonly<{ lesson: Lesson; onRestart:
   usePageTitle(t(lesson.title));
   const navigate = useNavigate();
   const [client] = useState(() =>
-    new PracticeRoom({ setup: lesson.setup, opponentTurns: lesson.opponentTurns, names: { you: savedName() ?? t("learn.guest"), opponent: "Rex" } }).createClient(),
+    new PracticeRoom({ setup: lesson.setup, opponentTurns: lesson.opponentTurns, names: { you: loadSession()?.name ?? savedName() ?? t("learn.guest"), opponent: "Rex" } }).createClient(),
   );
 
   return (

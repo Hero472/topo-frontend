@@ -6,6 +6,12 @@ import DebugPage from "../features/debug/DebugPage";
 import DebugTable from "../features/debug/DebugTable";
 import LearnPage from "../features/learn/LearnPage";
 import LessonPage from "../features/learn/LessonPage";
+import ForgotPasswordPage from "../features/account/ForgotPasswordPage";
+import LoginPage from "../features/account/LoginPage";
+import ProfilePage from "../features/account/ProfilePage";
+import RegisterPage from "../features/account/RegisterPage";
+import ResetPasswordPage from "../features/account/ResetPasswordPage";
+import VerifyEmailPage from "../features/account/VerifyEmailPage";
 import ComingSoonPage from "../features/placeholder/ComingSoonPage";
 import ErrorPage from "./ErrorPage";
 import NotFoundPage from "./NotFoundPage";
@@ -17,7 +23,7 @@ const dev = import.meta.env.DEV;
 
 export const router = createBrowserRouter([
   {
-    // Menus, learning and (later) account pages: sidebar or bottom tabs.
+    // Menus, learning and account pages: sidebar or bottom tabs.
     element: <AppShell />,
     errorElement: <ErrorPage />,
     children: [
@@ -28,7 +34,12 @@ export const router = createBrowserRouter([
       { path: "/tutorial", element: <Navigate to="/learn" replace /> },
       { path: "/friends", element: <ComingSoonPage title="nav.friends" /> },
       { path: "/leaderboard", element: <ComingSoonPage title="nav.leaderboard" /> },
-      { path: "/profile", element: <ComingSoonPage title="nav.profile" /> },
+      { path: "/profile", element: <ProfilePage /> },
+      { path: "/login", element: <LoginPage /> },
+      { path: "/register", element: <RegisterPage /> },
+      { path: "/verify-email", element: <VerifyEmailPage /> },
+      { path: "/forgot-password", element: <ForgotPasswordPage /> },
+      { path: "/reset-password", element: <ResetPasswordPage /> },
       ...(dev ? [{ path: "/debug", element: <DebugPage /> }] : []),
       // Links from the old app: those games no longer exist.
       { path: "/game/*", element: <Navigate to="/" replace /> },

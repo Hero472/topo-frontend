@@ -6,6 +6,8 @@ import { ApiError, withSession, type InvitePreview, type JoinStatus } from "../.
 import { t, useLanguage, type TranslationKeys } from "../../shared/i18n";
 import { cn } from "../../shared/lib/cn";
 import { Badge, Button, buttonClasses, Card, ClockIcon, Page, Spinner } from "../../shared/ui";
+import { useAccount } from "../account/account";
+import { comingFrom } from "../account/cameFrom";
 import { NameEditor } from "../player/NameEditor";
 import { formatTurnTime } from "../player/turnTime";
 
@@ -39,6 +41,7 @@ export default function InvitePage() {
   useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
+  const account = useAccount();
   const code = normalizeCode(useParams<{ code: string }>().code ?? "");
   const [inviteKey] = useState(() => keyFromHash(location.hash));
   const [loaded, setLoaded] = useState<Loaded>({ state: "loading" });
@@ -116,6 +119,15 @@ export default function InvitePage() {
 
       <div className="rounded-xl bg-background-tertiary p-3">
         <NameEditor />
+        {account.status === "guest" && (
+          <Link
+            to={paths.login}
+            state={comingFrom(location)}
+            className="mt-1 inline-flex min-h-touch items-center text-sm font-semibold text-brand-secondary hover:underline focus-visible:outline-2 focus-visible:outline-brand-primary"
+          >
+            {t("account.haveAccount")}
+          </Link>
+        )}
       </div>
 
       {note && <p className="text-center text-sm leading-relaxed text-foreground-tertiary">{t(note)}</p>}
