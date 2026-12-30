@@ -84,6 +84,17 @@
       "invalid": "Something there isn't right. Check it and try again.",
       "unavailable": "Accounts are not available right now. You can still play as a guest.",
       "network": "Could not reach the server. Check your connection."
+    },
+    "google": {
+      "button": "Continue with Google",
+      "pickTitle": "Choose your username",
+      "pickText": "It is yours alone, and the name others see until you pick another to play under.",
+      "pick": "Save username",
+      "connected": "Google is connected. You can log in with it from now on.",
+      "exists": "Your Google email already has an account here. Log in with your password; then you can connect Google to it.",
+      "inUse": "That Google account belongs to another Topo account.",
+      "cancelled": "Google did not confirm it was you. Try again.",
+      "failed": "Could not finish with Google. Try again in a moment."
     }
   },
   "turnTime": {

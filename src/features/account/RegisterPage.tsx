@@ -7,6 +7,7 @@ import { account } from "./account";
 import { AccountCard, GuestOnly } from "./AccountPage";
 import { checkPassword, checkUsername, USERNAME_MAX } from "./accountRules";
 import { comingFrom } from "./cameFrom";
+import { GoogleButton } from "./GoogleButton";
 import { SeatWarning } from "./SeatWarning";
 import { useSubmit } from "./useSubmit";
 
@@ -45,6 +46,7 @@ function RegisterForm() {
   return (
     <AccountCard title={t("account.registerTitle")} subtitle={t("account.registerText")}>
       <SeatWarning />
+      <GoogleButton />
       <form onSubmit={send} className="flex flex-col gap-4">
         <Input
           label={t("account.username")}

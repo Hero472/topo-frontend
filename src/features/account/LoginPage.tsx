@@ -6,6 +6,7 @@ import { Alert, Button, buttonClasses, Input } from "../../shared/ui";
 import { account } from "./account";
 import { AccountCard, GuestOnly } from "./AccountPage";
 import { comingFrom } from "./cameFrom";
+import { GoogleButton } from "./GoogleButton";
 import { SeatWarning } from "./SeatWarning";
 import { useSubmit } from "./useSubmit";
 
@@ -33,6 +34,7 @@ function LoginForm() {
   return (
     <AccountCard title={t("account.loginTitle")}>
       <SeatWarning />
+      <GoogleButton />
       <form onSubmit={send} className="flex flex-col gap-4">
         <Input
           label={t("account.loginField")}
