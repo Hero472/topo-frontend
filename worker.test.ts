@@ -37,3 +37,25 @@ test("a client can't choose its own IP", async () => {
   expect(unset.headers.has("X-Topo-Client-IP")).toBe(false);
   expect(unset.headers.has("X-Topo-Proxy-Secret")).toBe(false);
 });
+
+test("a redirect from the backend reaches the browser with its cookies, and is not followed", async () => {
+  const answer = new Response(null, { status: 302, headers: { Location: "/profile#status=logged_in" } });
+  answer.headers.append("Set-Cookie", "session=a; HttpOnly; Path=/");
+  answer.headers.append("Set-Cookie", "provider_login=; Max-Age=0; Path=/");
+  const backend = vi.fn<(request: Request) => Promise<Response>>(async () => answer);
+  vi.stubGlobal("fetch", backend);
+
+  const url = "https://playtopo.cl/api/auth/providers/google/callback?code=c&state=s";
+  const response = await worker.fetch(new Request(url, { headers: { Cookie: "provider_login=b" } }), { ASSETS: assets });
+
+  const request = backend.mock.calls[0]![0];
+  expect(request.url).toBe("https://topo.fly.dev/api/auth/providers/google/callback?code=c&state=s");
+  expect(request.redirect).toBe("manual");
+  expect(request.headers.get("Cookie")).toBe("provider_login=b");
+  expect(response.status).toBe(302);
+  expect(response.headers.get("Location")).toBe("/profile#status=logged_in");
+  expect(response.headers.getSetCookie()).toEqual([
+    "session=a; HttpOnly; Path=/",
+    "provider_login=; Max-Age=0; Path=/",
+  ]);
+});
