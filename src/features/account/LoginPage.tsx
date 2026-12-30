@@ -53,6 +53,13 @@ function LoginForm() {
           autoComplete="current-password"
           required
         />
+        <Link
+          to={paths.forgotPassword}
+          state={comingFrom(location)}
+          className="inline-flex min-h-touch items-center self-start text-sm font-semibold text-brand-secondary hover:underline focus-visible:outline-2 focus-visible:outline-brand-primary"
+        >
+          {t("account.emails.forgot")}
+        </Link>
         {error && <Alert tone="error">{t(error)}</Alert>}
         <Button type="submit" variant="primary" size="lg" fullWidth loading={busy}>
           {t("account.login")}

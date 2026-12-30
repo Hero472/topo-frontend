@@ -22,7 +22,7 @@ export default function RegisterPage() {
 
 /** Errors that belong to one field are shown under it. */
 const usernameErrors: TranslationKeys[] = ["account.errors.username", "account.errors.usernameTaken"];
-const passwordErrors: TranslationKeys[] = ["account.errors.passwordShort"];
+const passwordErrors: TranslationKeys[] = ["account.errors.passwordShort", "account.errors.passwordLong"];
 const emailErrors: TranslationKeys[] = ["account.errors.emailTaken"];
 
 function RegisterForm() {

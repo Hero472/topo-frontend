@@ -6,9 +6,12 @@ import DebugPage from "../features/debug/DebugPage";
 import DebugTable from "../features/debug/DebugTable";
 import LearnPage from "../features/learn/LearnPage";
 import LessonPage from "../features/learn/LessonPage";
+import ForgotPasswordPage from "../features/account/ForgotPasswordPage";
 import LoginPage from "../features/account/LoginPage";
 import ProfilePage from "../features/account/ProfilePage";
 import RegisterPage from "../features/account/RegisterPage";
+import ResetPasswordPage from "../features/account/ResetPasswordPage";
+import VerifyEmailPage from "../features/account/VerifyEmailPage";
 import ComingSoonPage from "../features/placeholder/ComingSoonPage";
 import ErrorPage from "./ErrorPage";
 import NotFoundPage from "./NotFoundPage";
@@ -34,6 +37,9 @@ export const router = createBrowserRouter([
       { path: "/profile", element: <ProfilePage /> },
       { path: "/login", element: <LoginPage /> },
       { path: "/register", element: <RegisterPage /> },
+      { path: "/verify-email", element: <VerifyEmailPage /> },
+      { path: "/forgot-password", element: <ForgotPasswordPage /> },
+      { path: "/reset-password", element: <ResetPasswordPage /> },
       ...(dev ? [{ path: "/debug", element: <DebugPage /> }] : []),
       // Links from the old app: those games no longer exist.
       { path: "/game/*", element: <Navigate to="/" replace /> },

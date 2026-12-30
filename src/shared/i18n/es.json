@@ -83,7 +83,12 @@
       "blocked": "Esta cuenta está bloqueada.",
       "invalid": "Hay algo que no está bien. Revísalo e inténtalo de nuevo.",
       "unavailable": "Las cuentas no están disponibles ahora. Puedes seguir jugando como invitado.",
-      "network": "No se pudo conectar con el servidor. Revisa tu conexión."
+      "network": "No se pudo conectar con el servidor. Revisa tu conexión.",
+      "wrongPassword": "Contraseña incorrecta.",
+      "code": "Ese código es incorrecto o ya venció. Pide otro.",
+      "link": "Este enlace ya se usó o ya venció. Pide otro.",
+      "emailsOff": "Topo no puede enviar correos ahora. Inténtalo más tarde.",
+      "passwordLong": "Esa contraseña es demasiado larga. Usa una más corta."
     },
     "google": {
       "button": "Continuar con Google",
@@ -95,6 +100,28 @@
       "inUse": "Esa cuenta de Google pertenece a otra cuenta de Topo.",
       "cancelled": "Google no confirmó que eras tú. Inténtalo de nuevo.",
       "failed": "No se pudo terminar con Google. Inténtalo de nuevo en un momento."
+    },
+    "emails": {
+      "verifyTitle": "Verifica tu correo",
+      "verifyText": "Enviamos un código de seis dígitos a",
+      "verifyWhy": "Tu correo aún no está verificado. Lo necesitas para cambiar tu usuario o contraseña.",
+      "code": "Código del correo",
+      "verify": "Verificar",
+      "resend": "Enviarlo de nuevo",
+      "resent": "Enviado. Puede tardar un minuto; mira también en spam.",
+      "later": "Más tarde",
+      "linkText": "Escribe tu contraseña para confirmar que eres tú.",
+      "verified": "Tu correo está verificado.",
+      "continue": "Continuar",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "forgotTitle": "Elige una nueva contraseña",
+      "forgotText": "Te enviaremos un enlace para elegir otra.",
+      "send": "Enviar el enlace",
+      "sent": "Si ese correo tiene una cuenta, el enlace va en camino. Funciona durante una hora.",
+      "resetText": "Se cerrará tu sesión en todos los dispositivos y se desconectará Google.",
+      "newPassword": "Nueva contraseña",
+      "reset": "Guardar contraseña",
+      "resetDone": "Tu contraseña cambió. Inicia sesión con la nueva."
     }
   },
   "turnTime": {

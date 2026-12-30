@@ -83,7 +83,12 @@
       "blocked": "This account is blocked.",
       "invalid": "Something there isn't right. Check it and try again.",
       "unavailable": "Accounts are not available right now. You can still play as a guest.",
-      "network": "Could not reach the server. Check your connection."
+      "network": "Could not reach the server. Check your connection.",
+      "wrongPassword": "Wrong password.",
+      "code": "That code is wrong or too old. Ask for another one.",
+      "link": "This link was used already, or is too old. Ask for another one.",
+      "emailsOff": "Topo can't send emails right now. Try again later.",
+      "passwordLong": "That password is too long. Use a shorter one."
     },
     "google": {
       "button": "Continue with Google",
@@ -95,6 +100,28 @@
       "inUse": "That Google account belongs to another Topo account.",
       "cancelled": "Google did not confirm it was you. Try again.",
       "failed": "Could not finish with Google. Try again in a moment."
+    },
+    "emails": {
+      "verifyTitle": "Verify your email",
+      "verifyText": "We sent a six-digit code to",
+      "verifyWhy": "Your email is not verified yet. You need it to change your username or password.",
+      "code": "Code from the email",
+      "verify": "Verify",
+      "resend": "Send it again",
+      "resent": "Sent. It can take a minute; look in your spam folder too.",
+      "later": "Later",
+      "linkText": "Type your password to confirm it is you.",
+      "verified": "Your email is verified.",
+      "continue": "Continue",
+      "forgot": "Forgot your password?",
+      "forgotTitle": "Choose a new password",
+      "forgotText": "We will send you a link to choose another one.",
+      "send": "Send the link",
+      "sent": "If that email has an account, the link is on its way. It works for an hour.",
+      "resetText": "You will be logged out on every device, and Google will be disconnected.",
+      "newPassword": "New password",
+      "reset": "Save password",
+      "resetDone": "Your password is changed. Log in with the new one."
     }
   },
   "turnTime": {

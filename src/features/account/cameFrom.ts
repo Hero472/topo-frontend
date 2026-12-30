@@ -6,7 +6,14 @@ export interface CameFrom {
   from?: string;
 }
 
-const accountPages: string[] = [paths.profile, paths.login, paths.register];
+const accountPages: string[] = [
+  paths.profile,
+  paths.login,
+  paths.register,
+  paths.verifyEmail,
+  paths.forgotPassword,
+  paths.resetPassword,
+];
 
 /** The state for a link from this page. Between account pages, the first one before them stays. */
 export function comingFrom(location: Location): CameFrom {

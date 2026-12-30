@@ -7,11 +7,13 @@ import { Alert, Button, buttonClasses } from "../../shared/ui";
 import { NameEditor } from "../player/NameEditor";
 import { account, useAccount } from "./account";
 import { AccountCard, AccountLoading, AccountUnavailable } from "./AccountPage";
+import { needsToVerify } from "./accountRules";
 import { comingFrom } from "./cameFrom";
 import { afterGoogle, googleError, googleResult, type GoogleResult } from "./google";
 import { GoogleButton } from "./GoogleButton";
 import { PickUsername } from "./PickUsername";
 import { SeatWarning } from "./SeatWarning";
+import { VerifyCode } from "./VerifyCode";
 import { useSubmit } from "./useSubmit";
 
 /** `/profile`: your account, or how to get one. Google comes back here too, with `#status=…`. */
@@ -71,6 +73,12 @@ function Profile({ user, result, onLeave }: Readonly<{ user: User; result: Googl
         {user.username && <Fact label={t("account.username")} value={user.username} />}
         {user.email && <Fact label={t("account.email")} value={user.email} />}
       </dl>
+      {needsToVerify(user) && (
+        <section className="flex flex-col gap-4 rounded-xl border border-border-primary p-4">
+          <p className="text-sm leading-relaxed">{t("account.emails.verifyWhy")}</p>
+          <VerifyCode />
+        </section>
+      )}
       <SeatWarning />
       {error && <Alert tone="error">{t(error)}</Alert>}
       <Button variant="secondary" fullWidth disabled={busy} onClick={() => leave(account.logout)}>
