@@ -83,7 +83,12 @@
       "blocked": "Esta conta está bloqueada.",
       "invalid": "Algo não está certo. Confira e tente de novo.",
       "unavailable": "As contas não estão disponíveis agora. Você ainda pode jogar como convidado.",
-      "network": "Não foi possível falar com o servidor. Verifique sua conexão."
+      "network": "Não foi possível falar com o servidor. Verifique sua conexão.",
+      "wrongPassword": "Senha incorreta.",
+      "code": "Esse código está errado ou expirou. Peça outro.",
+      "link": "Este link já foi usado ou expirou. Peça outro.",
+      "emailsOff": "O Topo não consegue enviar e-mails agora. Tente mais tarde.",
+      "passwordLong": "Essa senha é longa demais. Use uma mais curta."
     },
     "google": {
       "button": "Continuar com o Google",
@@ -95,6 +100,28 @@
       "inUse": "Essa conta do Google pertence a outra conta do Topo.",
       "cancelled": "O Google não confirmou que era você. Tente de novo.",
       "failed": "Não foi possível concluir com o Google. Tente de novo daqui a pouco."
+    },
+    "emails": {
+      "verifyTitle": "Verifique seu e-mail",
+      "verifyText": "Enviamos um código de seis dígitos para",
+      "verifyWhy": "Seu e-mail ainda não foi verificado. Você precisa disso para mudar seu usuário ou senha.",
+      "code": "Código do e-mail",
+      "verify": "Verificar",
+      "resend": "Enviar de novo",
+      "resent": "Enviado. Pode levar um minuto; veja também o spam.",
+      "later": "Mais tarde",
+      "linkText": "Digite sua senha para confirmar que é você.",
+      "verified": "Seu e-mail foi verificado.",
+      "continue": "Continuar",
+      "forgot": "Esqueceu sua senha?",
+      "forgotTitle": "Escolha uma nova senha",
+      "forgotText": "Vamos enviar um link para você escolher outra.",
+      "send": "Enviar o link",
+      "sent": "Se esse e-mail tiver uma conta, o link está a caminho. Ele funciona por uma hora.",
+      "resetText": "Você sairá de todos os dispositivos, e o Google será desconectado.",
+      "newPassword": "Nova senha",
+      "reset": "Salvar senha",
+      "resetDone": "Sua senha foi alterada. Entre com a nova."
     }
   },
   "turnTime": {

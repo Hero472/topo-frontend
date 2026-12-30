@@ -5,6 +5,7 @@ import { usePageTitle } from "../../shared/hooks/usePageTitle";
 import { t, useLanguage } from "../../shared/i18n";
 import { Button, Card, CardHeader, Page, Spinner } from "../../shared/ui";
 import { account, useAccount } from "./account";
+import { needsToVerify } from "./accountRules";
 import { whereFrom } from "./cameFrom";
 
 /** The card every account page is. */
@@ -45,6 +46,11 @@ export function GuestOnly({ children }: Readonly<{ children: ReactNode }>) {
   const location = useLocation();
   if (state.status === "loading") return <AccountLoading />;
   if (state.status === "unavailable") return <AccountUnavailable />;
-  if (state.status === "user") return <Navigate to={whereFrom(location) ?? paths.profile} replace />;
+  if (state.status === "user") {
+    // New here: the code is in their email by now. They can leave it for later.
+    const verify = location.pathname === paths.register && needsToVerify(state.user);
+    if (verify) return <Navigate to={paths.verifyEmail} state={location.state} replace />;
+    return <Navigate to={whereFrom(location) ?? paths.profile} replace />;
+  }
   return children;
 }

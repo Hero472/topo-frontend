@@ -5,6 +5,10 @@ export const paths = {
   profile: "/profile",
   login: "/login",
   register: "/register",
+  /** Links in emails open these two, with `?token=…`. */
+  verifyEmail: "/verify-email",
+  resetPassword: "/reset-password",
+  forgotPassword: "/forgot-password",
   lesson: (id: string) => `/learn/${id}`,
   /** Inside a room (the waiting screen, later the table). */
   table: (code: string, key?: string) => withKey(`/table/${encodeURIComponent(code)}`, key),
