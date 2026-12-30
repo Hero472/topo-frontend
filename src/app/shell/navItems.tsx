@@ -6,7 +6,7 @@ export interface NavItem {
   to: string;
   label: TranslationKeys;
   icon: ReactNode;
-  /** Shown with a "Soon" tag until player accounts exist. */
+  /** Shown with a "Soon" tag until it is there. */
   soon?: boolean;
   /** Only in the phone tab bar (desktop has the account chip instead). */
   phoneOnly?: boolean;
@@ -18,5 +18,5 @@ export const navItems: NavItem[] = [
   { to: "/friends", label: "nav.friends", icon: <UsersIcon />, soon: true },
   { to: "/leaderboard", label: "nav.leaderboard", icon: <TrophyIcon />, soon: true },
   { to: "/learn", label: "nav.learn", icon: <BookIcon /> },
-  { to: "/profile", label: "nav.profile", icon: <UserIcon />, soon: true, phoneOnly: true },
+  { to: "/profile", label: "nav.profile", icon: <UserIcon />, phoneOnly: true },
 ];

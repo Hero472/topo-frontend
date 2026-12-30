@@ -2,6 +2,9 @@
 export const paths = {
   home: "/",
   learn: "/learn",
+  profile: "/profile",
+  login: "/login",
+  register: "/register",
   lesson: (id: string) => `/learn/${id}`,
   /** Inside a room (the waiting screen, later the table). */
   table: (code: string, key?: string) => withKey(`/table/${encodeURIComponent(code)}`, key),
