@@ -2,30 +2,68 @@ import type { CardView } from "../../net";
 import type { TranslationKeys } from "../../shared/i18n";
 import { cards } from "./practice";
 
-/** A rule at a glance: a few cards and one sentence. */
+/** One part of the rules, in full: a few cards and what to know about them. */
 export interface Rule {
   id: string;
   title: TranslationKeys;
-  text: TranslationKeys;
   picture: CardView[];
+  lines: TranslationKeys[];
+  /** The line most often missed: it stands out. */
+  key?: TranslationKeys;
 }
 
 const back = { deck: "blue" } as const;
 
-const rule = (id: "goal" | "turn" | "scales" | "kings" | "refill" | "side" | "pile" | "full", picture: CardView[]): Rule => ({
-  id,
-  title: `learn.rules.${id}.title`,
-  text: `learn.rules.${id}.text`,
-  picture,
-});
-
+/** Every rule of the game, in the order to learn them. */
 export const RULES: readonly Rule[] = [
-  rule("goal", [back, back, ...cards("6h")]),
-  rule("turn", [back, ...cards("9d")]),
-  rule("scales", cards("As 2h* 3c")),
-  rule("full", cards("10s Jd Qh*")),
-  rule("kings", cards("3c Kh 5s*")),
-  rule("refill", [back, back, back, back, back]),
-  rule("side", cards("9c Jd* 6s")),
-  rule("pile", [back, ...cards("Kd")]),
+  {
+    id: "goal",
+    title: "learn.rules.goal.title",
+    picture: [back, back, ...cards("6h")],
+    lines: ["learn.rules.goal.win", "learn.rules.goal.deal", "learn.rules.goal.last"],
+  },
+  {
+    id: "turn",
+    title: "learn.rules.turn.title",
+    picture: [back, ...cards("9d")],
+    lines: ["learn.rules.turn.draw", "learn.rules.turn.play", "learn.rules.turn.end", "learn.rules.turn.clock"],
+    key: "learn.rules.turn.end",
+  },
+  {
+    id: "scales",
+    title: "learn.rules.scales.title",
+    picture: cards("As 2h* 3c"),
+    lines: ["learn.rules.scales.order", "learn.rules.scales.ace", "learn.rules.scales.queen"],
+  },
+  {
+    id: "pile",
+    title: "learn.rules.pile.title",
+    picture: [back, ...cards("4h")],
+    lines: ["learn.rules.pile.top", "learn.rules.pile.where", "learn.rules.pile.refill"],
+  },
+  {
+    id: "side",
+    title: "learn.rules.side.title",
+    picture: cards("9c Jd* 6s"),
+    lines: ["learn.rules.side.store", "learn.rules.side.top", "learn.rules.side.where"],
+  },
+  {
+    id: "kings",
+    title: "learn.rules.kings.title",
+    picture: cards("3c Kh 5s*"),
+    lines: ["learn.rules.kings.any", "learn.rules.kings.open", "learn.rules.kings.row", "learn.rules.kings.pile"],
+    key: "learn.rules.kings.row",
+  },
+  {
+    id: "win",
+    title: "learn.rules.win.title",
+    picture: cards("9c"),
+    lines: ["learn.rules.win.order", "learn.rules.win.scale", "learn.rules.win.stuck"],
+  },
+  {
+    id: "deck",
+    title: "learn.rules.deck.title",
+    picture: [back, back, back, back, back],
+    lines: ["learn.rules.deck.shuffle"],
+  },
 ];

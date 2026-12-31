@@ -407,38 +407,54 @@
       }
     },
     "rules": {
-      "title": "Las reglas de un vistazo",
+      "title": "Las reglas",
       "goal": {
-        "title": "Ganar",
-        "text": "Vacía tu mazo personal y guarda tu última carta de la mano en una pila lateral."
+        "title": "El objetivo",
+        "win": "Topo es un juego de cartas para dos. Ganas si te deshaces de tu mazo personal antes que tu rival.",
+        "deal": "Se juega con dos barajas completas, 104 cartas. Cada jugador empieza con 13 cartas en su mazo personal, con solo la de arriba a la vista, y 5 cartas en la mano.",
+        "last": "Para ganar, vacía tu mazo personal y luego pon la última carta de tu mano en una de tus pilas laterales."
       },
       "turn": {
         "title": "Tu turno",
-        "text": "Primero roba una carta, y más hasta tener cinco."
+        "draw": "Empieza cada turno robando. Robas hasta tener 5 cartas, y siempre al menos 1.",
+        "play": "Luego juega todas las cartas que quieras en las escalas. Jugar en una escala nunca termina tu turno, y nunca estás obligado a jugar una carta.",
+        "end": "Para terminar tu turno, pon una carta de tu mano en una pila lateral. Entonces juega tu rival.",
+        "clock": "Los turnos tienen tiempo límite. Si se acaba, tu turno termina. Si se te acaba 3 turnos seguidos, pierdes."
       },
       "scales": {
         "title": "Escalas",
-        "text": "Solo un As abre una. Luego se sube de uno en uno, con cualquier palo."
+        "order": "Una escala sube de uno en uno: A, 2, 3 y así hasta 10, J, Q. El palo y el color no importan. Los dos jugadores construyen en las mismas escalas.",
+        "ace": "Solo un As abre una escala nueva. Puede haber hasta 8 abiertas a la vez.",
+        "queen": "La Q completa la escala, que se retira y deja libre su lugar."
       },
-      "full": {
-        "title": "Escala completa",
-        "text": "Con la Q se retira y deja libre su lugar."
-      },
-      "kings": {
-        "title": "Reyes",
-        "text": "Valen por cualquier carta, pero no abren escalas ni van sobre otro Rey."
-      },
-      "refill": {
-        "title": "Mano vacía",
-        "text": "¿Jugaste tu última carta en una escala? Recibe cinco más y sigue jugando."
+      "pile": {
+        "title": "Tu mazo personal",
+        "top": "Solo puedes jugar la carta de arriba de tu mazo personal. Cuando se va, se da vuelta la siguiente.",
+        "where": "Sus cartas van a las escalas, no a tus pilas laterales. Solo los Reyes pueden ir a las dos.",
+        "refill": "Si juegas la última carta de tu mano en una escala, robas 5 cartas nuevas al instante y tu turno sigue."
       },
       "side": {
         "title": "Pilas laterales",
-        "text": "Guardar una carta de la mano termina tu turno. Solo se juega la de arriba."
+        "store": "Cualquier carta de tu mano puede ir a cualquiera de tus cuatro pilas laterales, en cualquier orden. Al hacerlo, termina tu turno.",
+        "top": "Solo puedes jugar la carta de arriba de cada pila. Las de abajo esperan hasta que se vaya.",
+        "where": "Una carta guardada solo puede ir a una escala. Nunca vuelve a tu mano ni pasa a otra pila."
       },
-      "pile": {
-        "title": "Un Rey en tu mazo",
-        "text": "También puede ir a una pila lateral, y tu turno sigue."
+      "kings": {
+        "title": "Reyes",
+        "any": "Un Rey vale por la carta que la escala necesita. Sobre un 3, cuenta como un 4. Incluso puede tomar el lugar de la Q y completar una escala.",
+        "open": "Un Rey no puede abrir una escala. Solo un As puede.",
+        "row": "No puedes poner dos Reyes seguidos en la misma escala. Tiene que haber otra carta entre ellos. Después, la escala puede recibir otro Rey.",
+        "pile": "Si hay un Rey arriba de tu mazo personal, también puedes moverlo a una pila lateral. Esto no termina tu turno."
+      },
+      "win": {
+        "title": "Cómo ganar",
+        "order": "Necesitas dos cosas, en este orden. Primero, tu mazo personal debe estar vacío. Después, pon la última carta de tu mano en una pila lateral.",
+        "scale": "Jugar la última carta de tu mano en una escala no te da la victoria. Robas 5 cartas nuevas y sigues jugando.",
+        "stuck": "Es raro, pero si un jugador no puede robar ni jugar nada, se salta su turno. Si ninguno de los dos puede, la partida es un empate."
+      },
+      "deck": {
+        "title": "El mazo para robar",
+        "shuffle": "Las cartas de las escalas completas no se van para siempre. Cuando quedan 10 cartas o menos para robar, se barajan y vuelven al mazo."
       }
     },
     "lessons": {
