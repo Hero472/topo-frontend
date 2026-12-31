@@ -383,6 +383,8 @@
     "step": "Step {step} of {steps}",
     "restart": "Start again",
     "exit": "Leave the lesson",
+    "readRule": "Read the rule",
+    "gotIt": "Got it",
     "next": "Next",
     "star": "Star earned",
     "playRex": "Play Rex",
@@ -395,7 +397,7 @@
     "hero": {
       "none": {
         "title": "Learn by playing",
-        "text": "I'm Rex! Six short lessons at the table, and you'll know how to play."
+        "text": "I'm Rex! A few short lessons at the table, and you'll know how to play."
       },
       "some": {
         "title": "Good work!",
@@ -460,28 +462,39 @@
     "lessons": {
       "goal": {
         "title": "The goal",
-        "hello": "Hi, I'm Rex! Let me show you the table before we play.",
-        "hand": "These are your cards. I only see their backs.",
-        "scales": "We both build these scales, from Ace to Queen.",
-        "side": "Your four side stacks keep cards for later.",
-        "personal": "This is your personal pile. You must empty it to win. Tap it!",
-        "end": "That's the goal. Now let's build a scale!"
+        "hello": "Hi, I'm Rex! First, a look at the table.",
+        "hand": "Your hand. I only see the backs of these cards.",
+        "scales": "The scales. We share them: both of us build here.",
+        "side": "Your four side stacks. Only you can use them.",
+        "personal": "And your personal pile. Empty it to win! Tap it.",
+        "end": "That's the table. Now let's play a turn!"
+      },
+      "turn": {
+        "title": "Your turn",
+        "draw": "You hold 3 cards, so you draw 2. Tap the glowing pile.",
+        "play": "This scale is at 4. Tap your 5, then the scale.",
+        "more": "It's still your turn! Play the 6 too. You can also drag it.",
+        "store": "Nothing else fits. Put the 9 on a side stack to end your turn.",
+        "watch": "Now it's my turn. I draw, I play, and I store a card.",
+        "again": "Your turn again! You hold 2 cards, so you draw 3.",
+        "end": "Draw, play, store. That's every turn!"
       },
       "scales": {
         "title": "Scales",
-        "draw": "Every turn starts with a draw. Tap the glowing pile.",
-        "ace": "An Ace opens a scale. Tap it, then the glowing space.",
-        "two": "A 2 goes on the Ace. Any suit will do.",
-        "three": "Now play the 3 you just drew. You can drag it too.",
-        "end": "Great! A scale ends with the Queen and clears away."
+        "draw": "Draw first, as always.",
+        "ace": "Only an Ace opens a scale. Put yours on the free space.",
+        "two": "After the Ace comes a 2. Any suit will do.",
+        "jack": "The other scale is at 10. After the 10 comes the Jack.",
+        "queen": "The Queen is the last card. Play it and watch!",
+        "end": "The scale is full, so it clears away."
       },
       "pile": {
         "title": "Your personal pile",
-        "top": "The top card of your personal pile can go on a scale. Play the 4.",
-        "next": "The next card turned over. The 7 fits too!",
-        "hand": "Now let's empty your hand. Play the 5.",
-        "last": "And the 8, your last card.",
-        "end": "An empty hand gets five new cards. Your turn goes on!"
+        "top": "The top card of your pile is a 4, and it fits. Play it!",
+        "next": "The next card turned over: a 7. It fits too!",
+        "hand": "Now empty your hand. Play the 5.",
+        "last": "And the 8, the last card in your hand.",
+        "end": "Empty hand, five new cards. It's still your turn!"
       },
       "kings": {
         "title": "Kings",

@@ -1,6 +1,7 @@
 import type { Action, CardView } from "../../net";
 import type { TranslationKeys } from "../../shared/i18n";
 import { cards, type PracticeSetup } from "./practice";
+import { ruleOf, type Rule } from "./rules";
 
 /** One thing Rex says, and what you do about it. Piles go by their ids on the table (see `stackIds.ts`). */
 export type Step = { say: TranslationKeys } & (
@@ -23,6 +24,8 @@ export interface Lesson {
   title: TranslationKeys;
   /** The cards on its card in the Learn page. */
   picture: CardView[];
+  /** Explained in full before the first step, and whenever you ask again. */
+  rule: Rule;
   setup: PracticeSetup;
   /** What Rex does on his turns, after drawing. */
   opponentTurns?: Action[][];
@@ -39,6 +42,7 @@ export const LESSONS: readonly Lesson[] = [
     id: "goal",
     title: "learn.lessons.goal.title",
     picture: [back, back, ...cards("6h")],
+    rule: ruleOf("goal"),
     setup: {
       you: { hand: cards("4d 9s Jc* 7h 5s*"), personal: cards("6h 10c 3d* Qs 8d"), side: [cards("Qh 9d*"), cards("7c")] },
       opponent: { personal: cards("8s* 2c Jd 5h 9h 4s*"), side: [cards("10h*")] },
@@ -54,19 +58,46 @@ export const LESSONS: readonly Lesson[] = [
     end: "learn.lessons.goal.end",
   },
   {
+    id: "turn",
+    title: "learn.lessons.turn.title",
+    picture: [back, ...cards("5h 9s")],
+    rule: ruleOf("turn"),
+    setup: {
+      // Three cards, so the first draw is of two; after the turn two are left, so the next is of three.
+      you: { hand: cards("5h 6c* 9s"), personal: cards("Qs 3c 8d* 2h Jh*") },
+      opponent: { hand: cards("7s 3d* Qh 10s"), personal: cards("2c* 9d 4h Jd* 6s") },
+      scales: [cards("Ad 2s* 3s 4c")],
+      // Yours, Rex's, and yours again. Neither of the first two fits, so the 9 is a card to store.
+      draw: cards("Jc 10d* 4s* 8s 3h 6d"),
+    },
+    opponentTurns: [[{ type: "play_hand", hand_idx: 0, scale_idx: 0 }, { type: "move_to_side", hand_idx: 0, stack_idx: 0 }]],
+    steps: [
+      { say: "learn.lessons.turn.draw", do: "draw" },
+      { say: "learn.lessons.turn.play", do: "play", from: "hand", value: 5, to: "center-1" },
+      { say: "learn.lessons.turn.more", do: "play", from: "hand", value: 6, to: "center-1" },
+      { say: "learn.lessons.turn.store", do: "play", from: "hand", value: 9, to: "side-1" },
+      { say: "learn.lessons.turn.watch", do: "watch" },
+      { say: "learn.lessons.turn.again", do: "draw" },
+    ],
+    end: "learn.lessons.turn.end",
+  },
+  {
     id: "scales",
     title: "learn.lessons.scales.title",
     picture: cards("As 2h* 3c"),
+    rule: ruleOf("scales"),
     setup: {
-      you: { hand: cards("9c Ah 6d 2s*"), personal: cards("8h Jc* 4s 10d Qh*") },
-      opponent: { personal: cards("7s 5c* Jd 9h 3d* Qs") },
-      draw: cards("3c"),
+      you: { hand: cards("9c Ah 2s* Jd"), personal: cards("8h Jc* 4s 10d Qh*") },
+      opponent: { personal: cards("7s 5c* Jh 9h 3d* Qs") },
+      scales: [cards("As 2h 3c* 4d 5s 6h* 7c 8s 9d* 10h")],
+      draw: cards("Qc"),
     },
     steps: [
       { say: "learn.lessons.scales.draw", do: "draw" },
-      { say: "learn.lessons.scales.ace", do: "play", from: "hand", value: 1, to: "center-1" },
-      { say: "learn.lessons.scales.two", do: "play", from: "hand", value: 2, to: "center-1" },
-      { say: "learn.lessons.scales.three", do: "play", from: "hand", value: 3, to: "center-1" },
+      { say: "learn.lessons.scales.ace", do: "play", from: "hand", value: 1, to: "center-2" },
+      { say: "learn.lessons.scales.two", do: "play", from: "hand", value: 2, to: "center-2" },
+      { say: "learn.lessons.scales.jack", do: "play", from: "hand", value: 11, to: "center-1" },
+      { say: "learn.lessons.scales.queen", do: "play", from: "hand", value: 12, to: "center-1" },
     ],
     end: "learn.lessons.scales.end",
   },
@@ -74,6 +105,7 @@ export const LESSONS: readonly Lesson[] = [
     id: "pile",
     title: "learn.lessons.pile.title",
     picture: [back, ...cards("4h")],
+    rule: ruleOf("pile"),
     setup: {
       // Two cards left in the hand, so it runs out within the turn.
       you: { hand: cards("5s* 8d"), personal: cards("4h 7c* 10d 2s Jh 9c*") },
@@ -94,6 +126,7 @@ export const LESSONS: readonly Lesson[] = [
     id: "kings",
     title: "learn.lessons.kings.title",
     picture: cards("3c Kh 5s*"),
+    rule: ruleOf("kings"),
     setup: {
       you: { hand: cards("9s Kh 5c* Ks* Jd"), personal: cards("8c 3h* Qs 10h 6d*") },
       opponent: { personal: cards("9d 2h 7s* Jc 4c") },
@@ -112,6 +145,7 @@ export const LESSONS: readonly Lesson[] = [
     id: "side",
     title: "learn.lessons.side.title",
     picture: cards("Jd* 9c 6s"),
+    rule: ruleOf("side"),
     setup: {
       you: { hand: cards("9h 6s Jc* 10d Qh"), personal: cards("8d* 2c Js 4h* 9c") },
       opponent: { hand: cards("5d 10c* 9s 3s* Jh"), personal: cards("Qd 7h 2s* 6c") },
@@ -133,6 +167,7 @@ export const LESSONS: readonly Lesson[] = [
     id: "win",
     title: "learn.lessons.win.title",
     picture: cards("Qs* Kd As"),
+    rule: ruleOf("win"),
     setup: {
       // Everything goes on a scale except the 9: the last card, for a side stack.
       you: { hand: cards("5h 9c 2d* 3s"), personal: cards("4c* 6d") },

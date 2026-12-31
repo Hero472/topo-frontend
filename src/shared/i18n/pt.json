@@ -383,6 +383,8 @@
     "step": "Passo {step} de {steps}",
     "restart": "Começar de novo",
     "exit": "Sair da lição",
+    "readRule": "Ler a regra",
+    "gotIt": "Entendi",
     "next": "Próximo",
     "star": "Estrela conquistada",
     "playRex": "Jogar",
@@ -395,7 +397,7 @@
     "hero": {
       "none": {
         "title": "Aprenda jogando",
-        "text": "Eu sou o Rex! Seis lições curtas na mesa e você saberá jogar."
+        "text": "Eu sou o Rex! Umas lições curtas na mesa e você saberá jogar."
       },
       "some": {
         "title": "Bom trabalho!",
@@ -460,28 +462,39 @@
     "lessons": {
       "goal": {
         "title": "O objetivo",
-        "hello": "Oi, eu sou o Rex! Vou mostrar a mesa antes de jogar.",
-        "hand": "Estas são as suas cartas. Eu só vejo o verso.",
-        "scales": "Nós dois construímos estas escalas, do Ás à Q.",
-        "side": "Suas quatro pilhas laterais guardam cartas para depois.",
-        "personal": "Este é o seu monte pessoal. Para vencer, esvazie-o. Toque nele!",
-        "end": "Esse é o objetivo. Agora vamos montar uma escala!"
+        "hello": "Oi, eu sou o Rex! Primeiro, uma olhada na mesa.",
+        "hand": "Sua mão. Eu só vejo o verso destas cartas.",
+        "scales": "As escalas são de nós dois: ambos jogamos aqui.",
+        "side": "Suas quatro pilhas laterais. Só você pode usá-las.",
+        "personal": "E o seu monte pessoal. Esvazie-o para vencer! Toque nele.",
+        "end": "Essa é a mesa. Agora vamos jogar uma rodada!"
+      },
+      "turn": {
+        "title": "Sua vez",
+        "draw": "Você tem 3 cartas, então compra 2. Toque na pilha que brilha.",
+        "play": "Esta escala está no 4. Toque no seu 5 e depois na escala.",
+        "more": "Ainda é a sua vez! Jogue o 6 também. Dá para arrastar.",
+        "store": "Nada mais serve. Ponha o 9 em uma pilha lateral e encerre sua vez.",
+        "watch": "Agora é a minha vez. Compro, jogo e guardo uma carta.",
+        "again": "Sua vez de novo! Você tem 2 cartas, então compra 3.",
+        "end": "Comprar, jogar, guardar. Toda vez é assim!"
       },
       "scales": {
         "title": "As escalas",
-        "draw": "Todo turno começa comprando. Toque na pilha que brilha.",
-        "ace": "Um Ás abre uma escala. Toque nele e depois no espaço que brilha.",
-        "two": "Sobre o Ás vai um 2, de qualquer naipe.",
-        "three": "Agora jogue o 3 que você comprou. Também dá para arrastar.",
-        "end": "Muito bem! A escala termina com a Q e sai da mesa."
+        "draw": "Primeiro compre, como sempre.",
+        "ace": "Só um Ás abre uma escala. Ponha o seu no espaço livre.",
+        "two": "Depois do Ás vem um 2, de qualquer naipe.",
+        "jack": "A outra escala está no 10. Depois do 10 vem o J.",
+        "queen": "A Q é a última carta. Jogue e veja!",
+        "end": "A escala está completa, então sai da mesa."
       },
       "pile": {
         "title": "Seu monte pessoal",
-        "top": "A carta de cima do seu monte pode ir para uma escala. Jogue o 4.",
-        "next": "A próxima carta virou. O 7 também serve!",
-        "hand": "Agora vamos esvaziar sua mão. Jogue o 5.",
-        "last": "E o 8, sua última carta.",
-        "end": "Mão vazia: você recebe cinco cartas e continua."
+        "top": "A carta de cima do seu monte é um 4, e serve. Jogue!",
+        "next": "A próxima carta virou: um 7. Também serve!",
+        "hand": "Agora esvazie sua mão. Jogue o 5.",
+        "last": "E o 8, a última carta da sua mão.",
+        "end": "Mão vazia, cinco cartas novas. Ainda é a sua vez!"
       },
       "kings": {
         "title": "Os Reis",

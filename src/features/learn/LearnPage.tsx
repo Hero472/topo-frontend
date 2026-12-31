@@ -11,6 +11,7 @@ import { LESSONS, nextLesson, type Lesson } from "./lessons";
 import { PlayRexButton } from "./PlayRexButton";
 import { loadFinished } from "./progress";
 import { Rex } from "./Rex";
+import { RuleLines } from "./RuleLines";
 import { RULES } from "./rules";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
@@ -138,13 +139,7 @@ function Rules() {
               <CardRow cards={rule.picture} width={36} className="w-25 shrink-0 py-1" />
               <h2 className="min-w-0 font-display text-xl leading-tight text-foreground-primary">{t(rule.title)}</h2>
             </div>
-            <ul className="flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-foreground-secondary marker:text-brand-primary">
-              {rule.lines.map((line) => (
-                <li key={line} className={cn(line === rule.key && "font-semibold text-foreground-primary")}>
-                  {t(line)}
-                </li>
-              ))}
-            </ul>
+            <RuleLines rule={rule} className="text-sm" />
           </li>
         ))}
       </ol>
