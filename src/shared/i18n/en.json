@@ -407,38 +407,54 @@
       }
     },
     "rules": {
-      "title": "Rules at a glance",
+      "title": "The rules",
       "goal": {
-        "title": "Win",
-        "text": "Empty your personal pile, then store your last hand card on a side stack."
+        "title": "The goal",
+        "win": "Topo is a card game for two. You win by getting rid of your personal pile before your opponent does.",
+        "deal": "It uses two full decks, 104 cards. Each player starts with 13 cards in a personal pile, with only the top one face up, and 5 cards in hand.",
+        "last": "To win, empty your personal pile, then put the last card of your hand on one of your side stacks."
       },
       "turn": {
         "title": "Your turn",
-        "text": "Draw one card first, and more until you hold five."
+        "draw": "Start every turn by drawing. You draw until you hold 5 cards, and always at least 1.",
+        "play": "Then play as many cards as you like on the scales. Playing on a scale never ends your turn, and you never have to play a card.",
+        "end": "To end your turn, put one card from your hand on a side stack. Then your opponent plays.",
+        "clock": "Turns are timed. If the clock runs out, your turn ends. Let it run out 3 turns in a row and you lose."
       },
       "scales": {
         "title": "Scales",
-        "text": "Only an Ace opens one. Then go up one by one, in any suit."
+        "order": "A scale goes up one by one: A, 2, 3 and so on, then 10, J, Q. Suits and colors don't matter. Both players build on the same scales.",
+        "ace": "Only an Ace opens a new scale. Up to 8 can be open at once.",
+        "queen": "The Queen finishes a scale. It clears away and leaves its place free."
       },
-      "full": {
-        "title": "Full scale",
-        "text": "At the Queen it clears away and leaves its place free."
-      },
-      "kings": {
-        "title": "Kings",
-        "text": "They stand for any card, but can't open a scale or go on another King."
-      },
-      "refill": {
-        "title": "Empty hand",
-        "text": "Played your last hand card on a scale? Take five more and keep playing."
+      "pile": {
+        "title": "Your personal pile",
+        "top": "You can only play the top card of your personal pile. Once it's gone, the next one turns over.",
+        "where": "Its cards go on the scales, not on your side stacks. Only Kings can go on both.",
+        "refill": "If you play the last card of your hand on a scale, you draw 5 new cards at once and your turn goes on."
       },
       "side": {
         "title": "Side stacks",
-        "text": "Storing a hand card ends your turn. Only the top card can be played."
+        "store": "Any card from your hand can go on any of your four side stacks, in any order. Doing it ends your turn.",
+        "top": "You can only play the top card of each stack. The cards under it wait until it's gone.",
+        "where": "A stored card can only go to a scale. It never goes back to your hand or to another stack."
       },
-      "pile": {
-        "title": "A King on your pile",
-        "text": "It can go to a side stack too, and your turn goes on."
+      "kings": {
+        "title": "Kings",
+        "any": "A King stands for whatever card the scale needs next. On a 3, it counts as a 4. It can even take the Queen's place and finish a scale.",
+        "open": "A King can't open a scale. Only an Ace can.",
+        "row": "You can't put two Kings in a row on the same scale. Another card has to go between them. After that, the scale can take another King.",
+        "pile": "If a King is on top of your personal pile, you can also move it to a side stack. This doesn't end your turn."
+      },
+      "win": {
+        "title": "How to win",
+        "order": "You need two things, in this order. First, your personal pile must be empty. Then, put the last card of your hand on a side stack.",
+        "scale": "Playing your last hand card on a scale doesn't win. You draw 5 new cards and keep playing.",
+        "stuck": "It's rare, but if a player can't draw or play anything, their turn is skipped. If neither player can, the game is a draw."
+      },
+      "deck": {
+        "title": "The draw pile",
+        "shuffle": "The cards of finished scales aren't gone for good. When 10 cards or fewer are left to draw, they are shuffled back into the draw pile."
       }
     },
     "lessons": {

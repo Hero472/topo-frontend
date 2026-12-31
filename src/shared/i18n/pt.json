@@ -407,38 +407,54 @@
       }
     },
     "rules": {
-      "title": "As regras num relance",
+      "title": "As regras",
       "goal": {
-        "title": "Vencer",
-        "text": "Esvazie seu monte pessoal e guarde a última carta da mão em uma pilha lateral."
+        "title": "O objetivo",
+        "win": "Topo é um jogo de cartas para dois. Você vence ao se livrar do seu monte pessoal antes do adversário.",
+        "deal": "Usa dois baralhos completos, 104 cartas. Cada jogador começa com 13 cartas no monte pessoal, só com a de cima virada para cima, e 5 cartas na mão.",
+        "last": "Para vencer, esvazie seu monte pessoal e depois coloque a última carta da mão em uma das suas pilhas laterais."
       },
       "turn": {
         "title": "Sua vez",
-        "text": "Primeiro compre uma carta, e mais até ter cinco."
+        "draw": "Comece cada vez comprando. Você compra até ter 5 cartas, e sempre pelo menos 1.",
+        "play": "Depois jogue quantas cartas quiser nas escalas. Jogar em uma escala nunca encerra sua vez, e você nunca é obrigado a jogar uma carta.",
+        "end": "Para encerrar sua vez, coloque uma carta da mão em uma pilha lateral. Então o adversário joga.",
+        "clock": "Cada vez tem um limite de tempo. Se ele acabar, sua vez termina. Se acabar 3 vezes seguidas, você perde."
       },
       "scales": {
         "title": "Escalas",
-        "text": "Só um Ás abre uma. Depois suba de um em um, com qualquer naipe."
+        "order": "Uma escala sobe de um em um: A, 2, 3 e assim até 10, J, Q. O naipe e a cor não importam. Os dois jogadores constroem nas mesmas escalas.",
+        "ace": "Só um Ás abre uma escala nova. Pode haver até 8 abertas ao mesmo tempo.",
+        "queen": "A Q completa a escala, que sai da mesa e deixa o lugar livre."
       },
-      "full": {
-        "title": "Escala completa",
-        "text": "Com a Q ela sai da mesa e deixa o lugar livre."
-      },
-      "kings": {
-        "title": "Reis",
-        "text": "Valem por qualquer carta, mas não abrem escalas nem vão sobre outro Rei."
-      },
-      "refill": {
-        "title": "Mão vazia",
-        "text": "Jogou a última carta da mão em uma escala? Receba mais cinco e continue."
+      "pile": {
+        "title": "Seu monte pessoal",
+        "top": "Você só pode jogar a carta de cima do seu monte pessoal. Quando ela sai, a próxima é virada.",
+        "where": "As cartas dele vão para as escalas, não para as suas pilhas laterais. Só os Reis podem ir para as duas.",
+        "refill": "Se você jogar a última carta da mão em uma escala, compra 5 cartas novas na hora e sua vez continua."
       },
       "side": {
         "title": "Pilhas laterais",
-        "text": "Guardar uma carta da mão encerra sua vez. Só a de cima pode ser jogada."
+        "store": "Qualquer carta da mão pode ir para qualquer uma das suas quatro pilhas laterais, em qualquer ordem. Isso encerra sua vez.",
+        "top": "Você só pode jogar a carta de cima de cada pilha. As de baixo esperam até ela sair.",
+        "where": "Uma carta guardada só pode ir para uma escala. Ela nunca volta para a mão nem vai para outra pilha."
       },
-      "pile": {
-        "title": "Um Rei no seu monte",
-        "text": "Ele também pode ir para uma pilha lateral, e sua vez continua."
+      "kings": {
+        "title": "Reis",
+        "any": "Um Rei vale pela carta de que a escala precisa. Sobre um 3, conta como um 4. Ele pode até ocupar o lugar da Q e completar uma escala.",
+        "open": "Um Rei não pode abrir uma escala. Só um Ás pode.",
+        "row": "Você não pode colocar dois Reis seguidos na mesma escala. É preciso haver outra carta entre eles. Depois disso, a escala pode receber outro Rei.",
+        "pile": "Se houver um Rei no topo do seu monte pessoal, você também pode movê-lo para uma pilha lateral. Isso não encerra sua vez."
+      },
+      "win": {
+        "title": "Como vencer",
+        "order": "Você precisa de duas coisas, nesta ordem. Primeiro, seu monte pessoal deve estar vazio. Depois, coloque a última carta da mão em uma pilha lateral.",
+        "scale": "Jogar a última carta da mão em uma escala não dá a vitória. Você compra 5 cartas novas e continua jogando.",
+        "stuck": "É raro, mas se um jogador não puder comprar nem jogar nada, perde a vez. Se nenhum dos dois puder, o jogo termina empatado."
+      },
+      "deck": {
+        "title": "O monte de compra",
+        "shuffle": "As cartas das escalas completas não saem do jogo para sempre. Quando restam 10 cartas ou menos para comprar, elas são embaralhadas e voltam ao monte."
       }
     },
     "lessons": {
