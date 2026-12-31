@@ -16,6 +16,7 @@ import { fill } from "./fill";
 import { lessonAfter, type Lesson } from "./lessons";
 import { YOU } from "./practice";
 import { saveFinished } from "./progress";
+import { RuleCard } from "./RuleCard";
 import { completes, type Refusal } from "./steps";
 import { useLessonPlay } from "./useLessonPlay";
 
@@ -38,6 +39,8 @@ type Change = { type: "event"; event: ServerEvent } | { type: "next" } | { type:
 
 interface Props {
   lesson: Lesson;
+  /** Starts with the lesson's rule open. */
+  intro: boolean;
   onRestart: () => void;
   onExit: () => void;
 }
@@ -69,7 +72,7 @@ export function LessonTable(props: Readonly<Props>) {
   );
 }
 
-function Playing({ lesson, onRestart, onExit, state, game, over }: Readonly<Props & { state: InRoom; game: GameView; over: boolean }>) {
+function Playing({ lesson, intro, onRestart, onExit, state, game, over }: Readonly<Props & { state: InRoom; game: GameView; over: boolean }>) {
   const [{ at, refusal, passed }, change] = useReducer((progress: Progress, action: Change): Progress => {
     switch (action.type) {
       case "event":
@@ -83,6 +86,7 @@ function Playing({ lesson, onRestart, onExit, state, game, over }: Readonly<Prop
         return { ...progress, refusal: null };
     }
   }, START);
+  const [reading, setReading] = useState(intro);
   const step = lesson.steps.at(at);
   const done = at >= lesson.steps.length;
 
@@ -114,7 +118,7 @@ function Playing({ lesson, onRestart, onExit, state, game, over }: Readonly<Prop
   useGameFeedback(false, Infinity);
 
   let text = t(step?.say ?? lesson.end);
-  if (step?.do === "win" && passed) text = t("learn.lessons.win.again");
+  if (step?.do === "win" && passed) text = t("learn.lessons.tips.again");
   if (refusal) text = fill(t(refusal.say), { card: refusal.card, below: refusal.below });
 
   return (
@@ -126,6 +130,7 @@ function Playing({ lesson, onRestart, onExit, state, game, over }: Readonly<Prop
         refusing={refusal !== null}
         onNext={step?.do === "look" ? next : undefined}
         after={lessonAfter(lesson)}
+        onReadRule={() => setReading(true)}
         onRestart={onRestart}
         onExit={onExit}
         onPlayFailed={playFailed}
@@ -133,6 +138,7 @@ function Playing({ lesson, onRestart, onExit, state, game, over }: Readonly<Prop
       <GameTable fit over={over} game={game} seats={state.room.seats} you={YOU} />
       <MotionLayer />
       <DragOverlay />
+      <RuleCard rule={lesson.rule} open={reading} onClose={() => setReading(false)} />
     </PlayContext.Provider>
   );
 }

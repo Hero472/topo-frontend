@@ -383,6 +383,8 @@
     "step": "Step {step} of {steps}",
     "restart": "Start again",
     "exit": "Leave the lesson",
+    "readRule": "Read the rule",
+    "gotIt": "Got it",
     "next": "Next",
     "star": "Star earned",
     "playRex": "Play Rex",
@@ -395,7 +397,7 @@
     "hero": {
       "none": {
         "title": "Learn by playing",
-        "text": "I'm Rex! Six short lessons at the table, and you'll know how to play."
+        "text": "I'm Rex! A few short lessons at the table, and you'll know how to play."
       },
       "some": {
         "title": "Good work!",
@@ -407,87 +409,130 @@
       }
     },
     "rules": {
-      "title": "Rules at a glance",
+      "title": "The rules",
       "goal": {
-        "title": "Win",
-        "text": "Empty your personal pile, then store your last hand card on a side stack."
+        "title": "The goal",
+        "win": "Topo is a card game for two. You win by getting rid of your personal pile before your opponent does.",
+        "deal": "It uses two full decks, 104 cards. Each player starts with 13 cards in a personal pile, with only the top one face up, and 5 cards in hand.",
+        "last": "To win, empty your personal pile, then put the last card of your hand on one of your side stacks."
       },
       "turn": {
         "title": "Your turn",
-        "text": "Draw one card first, and more until you hold five."
+        "draw": "Start every turn by drawing. You draw until you hold 5 cards, and always at least 1.",
+        "play": "Then play as many cards as you like on the scales. Playing on a scale never ends your turn, and you never have to play a card.",
+        "end": "To end your turn, put one card from your hand on a side stack. Then your opponent plays.",
+        "clock": "Turns are timed. If the clock runs out, your turn ends. Let it run out 3 turns in a row and you lose."
       },
       "scales": {
         "title": "Scales",
-        "text": "Only an Ace opens one. Then go up one by one, in any suit."
+        "order": "A scale goes up one by one: A, 2, 3 and so on, then 10, J, Q. Suits and colors don't matter. Both players build on the same scales.",
+        "ace": "Only an Ace opens a new scale. Up to 8 can be open at once.",
+        "queen": "The Queen finishes a scale. It clears away and leaves its place free."
       },
-      "full": {
-        "title": "Full scale",
-        "text": "At the Queen it clears away and leaves its place free."
-      },
-      "kings": {
-        "title": "Kings",
-        "text": "They stand for any card, but can't open a scale or go on another King."
-      },
-      "refill": {
-        "title": "Empty hand",
-        "text": "Played your last hand card on a scale? Take five more and keep playing."
+      "pile": {
+        "title": "Your personal pile",
+        "top": "You can only play the top card of your personal pile. Once it's gone, the next one turns over.",
+        "where": "Its cards go on the scales, not on your side stacks. Only Kings can go on both.",
+        "refill": "If you play the last card of your hand on a scale, you draw 5 new cards at once and your turn goes on."
       },
       "side": {
         "title": "Side stacks",
-        "text": "Storing a hand card ends your turn. Only the top card can be played."
+        "store": "Any card from your hand can go on any of your four side stacks, in any order. Doing it ends your turn.",
+        "top": "You can only play the top card of each stack. The cards under it wait until it's gone.",
+        "where": "A stored card can only go to a scale. It never goes back to your hand or to another stack."
       },
-      "pile": {
-        "title": "A King on your pile",
-        "text": "It can go to a side stack too, and your turn goes on."
+      "kings": {
+        "title": "Kings",
+        "any": "A King stands for whatever card the scale needs next. On a 3, it counts as a 4. It can even take the Queen's place and finish a scale.",
+        "open": "A King can't open a scale. Only an Ace can.",
+        "row": "You can't put two Kings in a row on the same scale. Another card has to go between them. After that, the scale can take another King.",
+        "pile": "If a King is on top of your personal pile, you can also move it to a side stack. This doesn't end your turn."
+      },
+      "win": {
+        "title": "How to win",
+        "order": "You need two things, in this order. First, your personal pile must be empty. Then, put the last card of your hand on a side stack.",
+        "scale": "Playing your last hand card on a scale doesn't win. You draw 5 new cards and keep playing.",
+        "stuck": "It's rare, but if a player can't draw or play anything, their turn is skipped. If neither player can, the game is a draw."
+      },
+      "deck": {
+        "title": "The draw pile",
+        "shuffle": "The cards of finished scales aren't gone for good. When 10 cards or fewer are left to draw, they are shuffled back into the draw pile."
+      },
+      "tips": {
+        "title": "Play well",
+        "pile": "Play from your personal pile first. Emptying it is the only way to win.",
+        "store": "On your side stacks, put low cards on top of high ones. Low cards usually get played first.",
+        "opponent": "Look at the top of your opponent's personal pile. Try not to leave a scale ready for that card.",
+        "kings": "Keep your Kings for when they help you play a card from your personal pile."
       }
     },
     "lessons": {
       "goal": {
         "title": "The goal",
-        "hello": "Hi, I'm Rex! Let me show you the table before we play.",
-        "hand": "These are your cards. I only see their backs.",
-        "scales": "We both build these scales, from Ace to Queen.",
-        "side": "Your four side stacks keep cards for later.",
-        "personal": "This is your personal pile. You must empty it to win. Tap it!",
-        "end": "That's the goal. Now let's build a scale!"
+        "hello": "Hi, I'm Rex! First, a look at the table.",
+        "hand": "Your hand. I only see the backs of these cards.",
+        "scales": "The scales. We share them: both of us build here.",
+        "side": "Your four side stacks. Only you can use them.",
+        "personal": "And your personal pile. Empty it to win! Tap it.",
+        "end": "That's the table. Now let's play a turn!"
+      },
+      "turn": {
+        "title": "Your turn",
+        "draw": "You hold 3 cards, so you draw 2. Tap the glowing pile.",
+        "play": "This scale is at 4. Tap your 5, then the scale.",
+        "more": "It's still your turn! Play the 6 too. You can also drag it.",
+        "store": "Nothing else fits. Put the 9 on a side stack to end your turn.",
+        "watch": "Now it's my turn. I draw, I play, and I store a card.",
+        "again": "Your turn again! You hold 2 cards, so you draw 3.",
+        "end": "Draw, play, store. That's every turn!"
       },
       "scales": {
         "title": "Scales",
-        "draw": "Every turn starts with a draw. Tap the glowing pile.",
-        "ace": "An Ace opens a scale. Tap it, then the glowing space.",
-        "two": "A 2 goes on the Ace. Any suit will do.",
-        "three": "Now play the 3 you just drew. You can drag it too.",
-        "end": "Great! A scale ends with the Queen and clears away."
+        "draw": "Draw first, as always.",
+        "ace": "Only an Ace opens a scale. Put yours on the free space.",
+        "two": "After the Ace comes a 2. Any suit will do.",
+        "jack": "The other scale is at 10. After the 10 comes the Jack.",
+        "queen": "The Queen is the last card. Play it and watch!",
+        "end": "The scale is full, so it clears away."
       },
       "pile": {
         "title": "Your personal pile",
-        "top": "The top card of your personal pile can go on a scale. Play the 4.",
-        "next": "The next card turned over. The 7 fits too!",
-        "hand": "Now let's empty your hand. Play the 5.",
-        "last": "And the 8, your last card.",
-        "end": "An empty hand gets five new cards. Your turn goes on!"
-      },
-      "kings": {
-        "title": "Kings",
-        "gap": "A King can be any card. Here it takes the place of the 4.",
-        "try": "Now try your other King on top of it.",
-        "between": "Two Kings can't touch. Put the 5 on it first.",
-        "again": "Now the other King fits, as the 6.",
-        "end": "Kings fill any gap, but only an Ace opens a scale."
+        "top": "The top card of your pile is a 4, and it fits. Play it!",
+        "next": "The next card turned over: a 7. It fits too!",
+        "hand": "Now empty your hand. Play the 5.",
+        "last": "And the 8, the last card in your hand.",
+        "end": "Empty hand, five new cards. It's still your turn!"
       },
       "side": {
         "title": "Side stacks",
-        "draw": "Let's play a whole turn. Draw first, as always.",
-        "store": "Nothing fits. Store the 6 on a side stack: that ends your turn.",
-        "watch": "My turn! Watch what I do.",
-        "again": "Your turn again. Draw!",
-        "use": "My 5 helps you: play the 6 you stored.",
-        "end": "Only the top card of a side stack can be played."
+        "draw": "Draw first. Then we'll use your side stacks.",
+        "store": "Nothing fits. Store the Jack on the glowing stack to end your turn.",
+        "watch": "My turn. Watch the scale!",
+        "again": "I played a 5. Your turn: draw!",
+        "use": "Now your stored 6 fits. Play it.",
+        "under": "The 7 was under it. Now it's free, so play it too!",
+        "end": "Playing stored cards doesn't end your turn."
+      },
+      "kings": {
+        "title": "Kings",
+        "gap": "This scale needs a 4. Your King can take its place.",
+        "try": "Now try to put your other King right on top of it.",
+        "between": "Not allowed: never two Kings in a row. Play the 5 first.",
+        "again": "Now there's a card between them. Your King fits as the 6!",
+        "pile": "Your pile shows a King. Move it to a side stack.",
+        "end": "Your turn goes on. Only Kings can do that!"
       },
       "win": {
-        "title": "Win the game",
-        "play": "To win, clear your pile, then store your last hand card. No hints!",
-        "end": "You won! Now play me in a real game.",
+        "title": "How to win",
+        "pile": "One card left in your pile. Play it!",
+        "hand": "Your pile is empty! Now get down to one card. Play the 5.",
+        "last": "This is your last card. Put it on a side stack to win!",
+        "end": "You won! One more lesson, and you're ready."
+      },
+      "tips": {
+        "title": "Play well",
+        "play": "Now you're on your own. Finish this game and win!",
+        "end": "You're ready! Now play me in a real game.",
         "again": "That ended your turn. You can still win, or start again."
       }
     },

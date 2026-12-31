@@ -383,6 +383,8 @@
     "step": "Passo {step} de {steps}",
     "restart": "Começar de novo",
     "exit": "Sair da lição",
+    "readRule": "Ler a regra",
+    "gotIt": "Entendi",
     "next": "Próximo",
     "star": "Estrela conquistada",
     "playRex": "Jogar",
@@ -395,7 +397,7 @@
     "hero": {
       "none": {
         "title": "Aprenda jogando",
-        "text": "Eu sou o Rex! Seis lições curtas na mesa e você saberá jogar."
+        "text": "Eu sou o Rex! Umas lições curtas na mesa e você saberá jogar."
       },
       "some": {
         "title": "Bom trabalho!",
@@ -407,87 +409,130 @@
       }
     },
     "rules": {
-      "title": "As regras num relance",
+      "title": "As regras",
       "goal": {
-        "title": "Vencer",
-        "text": "Esvazie seu monte pessoal e guarde a última carta da mão em uma pilha lateral."
+        "title": "O objetivo",
+        "win": "Topo é um jogo de cartas para dois. Você vence ao se livrar do seu monte pessoal antes do adversário.",
+        "deal": "Usa dois baralhos completos, 104 cartas. Cada jogador começa com 13 cartas no monte pessoal, só com a de cima virada para cima, e 5 cartas na mão.",
+        "last": "Para vencer, esvazie seu monte pessoal e depois coloque a última carta da mão em uma das suas pilhas laterais."
       },
       "turn": {
         "title": "Sua vez",
-        "text": "Primeiro compre uma carta, e mais até ter cinco."
+        "draw": "Comece cada vez comprando. Você compra até ter 5 cartas, e sempre pelo menos 1.",
+        "play": "Depois jogue quantas cartas quiser nas escalas. Jogar em uma escala nunca encerra sua vez, e você nunca é obrigado a jogar uma carta.",
+        "end": "Para encerrar sua vez, coloque uma carta da mão em uma pilha lateral. Então o adversário joga.",
+        "clock": "Cada vez tem um limite de tempo. Se ele acabar, sua vez termina. Se acabar 3 vezes seguidas, você perde."
       },
       "scales": {
         "title": "Escalas",
-        "text": "Só um Ás abre uma. Depois suba de um em um, com qualquer naipe."
+        "order": "Uma escala sobe de um em um: A, 2, 3 e assim até 10, J, Q. O naipe e a cor não importam. Os dois jogadores constroem nas mesmas escalas.",
+        "ace": "Só um Ás abre uma escala nova. Pode haver até 8 abertas ao mesmo tempo.",
+        "queen": "A Q completa a escala, que sai da mesa e deixa o lugar livre."
       },
-      "full": {
-        "title": "Escala completa",
-        "text": "Com a Q ela sai da mesa e deixa o lugar livre."
-      },
-      "kings": {
-        "title": "Reis",
-        "text": "Valem por qualquer carta, mas não abrem escalas nem vão sobre outro Rei."
-      },
-      "refill": {
-        "title": "Mão vazia",
-        "text": "Jogou a última carta da mão em uma escala? Receba mais cinco e continue."
+      "pile": {
+        "title": "Seu monte pessoal",
+        "top": "Você só pode jogar a carta de cima do seu monte pessoal. Quando ela sai, a próxima é virada.",
+        "where": "As cartas dele vão para as escalas, não para as suas pilhas laterais. Só os Reis podem ir para as duas.",
+        "refill": "Se você jogar a última carta da mão em uma escala, compra 5 cartas novas na hora e sua vez continua."
       },
       "side": {
         "title": "Pilhas laterais",
-        "text": "Guardar uma carta da mão encerra sua vez. Só a de cima pode ser jogada."
+        "store": "Qualquer carta da mão pode ir para qualquer uma das suas quatro pilhas laterais, em qualquer ordem. Isso encerra sua vez.",
+        "top": "Você só pode jogar a carta de cima de cada pilha. As de baixo esperam até ela sair.",
+        "where": "Uma carta guardada só pode ir para uma escala. Ela nunca volta para a mão nem vai para outra pilha."
       },
-      "pile": {
-        "title": "Um Rei no seu monte",
-        "text": "Ele também pode ir para uma pilha lateral, e sua vez continua."
+      "kings": {
+        "title": "Reis",
+        "any": "Um Rei vale pela carta de que a escala precisa. Sobre um 3, conta como um 4. Ele pode até ocupar o lugar da Q e completar uma escala.",
+        "open": "Um Rei não pode abrir uma escala. Só um Ás pode.",
+        "row": "Você não pode colocar dois Reis seguidos na mesma escala. É preciso haver outra carta entre eles. Depois disso, a escala pode receber outro Rei.",
+        "pile": "Se houver um Rei no topo do seu monte pessoal, você também pode movê-lo para uma pilha lateral. Isso não encerra sua vez."
+      },
+      "win": {
+        "title": "Como vencer",
+        "order": "Você precisa de duas coisas, nesta ordem. Primeiro, seu monte pessoal deve estar vazio. Depois, coloque a última carta da mão em uma pilha lateral.",
+        "scale": "Jogar a última carta da mão em uma escala não dá a vitória. Você compra 5 cartas novas e continua jogando.",
+        "stuck": "É raro, mas se um jogador não puder comprar nem jogar nada, perde a vez. Se nenhum dos dois puder, o jogo termina empatado."
+      },
+      "deck": {
+        "title": "O monte de compra",
+        "shuffle": "As cartas das escalas completas não saem do jogo para sempre. Quando restam 10 cartas ou menos para comprar, elas são embaralhadas e voltam ao monte."
+      },
+      "tips": {
+        "title": "Jogue bem",
+        "pile": "Jogue primeiro do seu monte pessoal. Esvaziá-lo é o único jeito de vencer.",
+        "store": "Nas pilhas laterais, ponha as cartas baixas em cima das altas. As baixas costumam ser jogadas antes.",
+        "opponent": "Olhe a carta de cima do monte pessoal do adversário. Tente não deixar uma escala pronta para ela.",
+        "kings": "Guarde seus Reis para quando ajudarem você a jogar uma carta do seu monte pessoal."
       }
     },
     "lessons": {
       "goal": {
         "title": "O objetivo",
-        "hello": "Oi, eu sou o Rex! Vou mostrar a mesa antes de jogar.",
-        "hand": "Estas são as suas cartas. Eu só vejo o verso.",
-        "scales": "Nós dois construímos estas escalas, do Ás à Q.",
-        "side": "Suas quatro pilhas laterais guardam cartas para depois.",
-        "personal": "Este é o seu monte pessoal. Para vencer, esvazie-o. Toque nele!",
-        "end": "Esse é o objetivo. Agora vamos montar uma escala!"
+        "hello": "Oi, eu sou o Rex! Primeiro, uma olhada na mesa.",
+        "hand": "Sua mão. Eu só vejo o verso destas cartas.",
+        "scales": "As escalas são de nós dois: ambos jogamos aqui.",
+        "side": "Suas quatro pilhas laterais. Só você pode usá-las.",
+        "personal": "E o seu monte pessoal. Esvazie-o para vencer! Toque nele.",
+        "end": "Essa é a mesa. Agora vamos jogar uma rodada!"
+      },
+      "turn": {
+        "title": "Sua vez",
+        "draw": "Você tem 3 cartas, então compra 2. Toque na pilha que brilha.",
+        "play": "Esta escala está no 4. Toque no seu 5 e depois na escala.",
+        "more": "Ainda é a sua vez! Jogue o 6 também. Dá para arrastar.",
+        "store": "Nada mais serve. Ponha o 9 em uma pilha lateral e encerre sua vez.",
+        "watch": "Agora é a minha vez. Compro, jogo e guardo uma carta.",
+        "again": "Sua vez de novo! Você tem 2 cartas, então compra 3.",
+        "end": "Comprar, jogar, guardar. Toda vez é assim!"
       },
       "scales": {
         "title": "As escalas",
-        "draw": "Todo turno começa comprando. Toque na pilha que brilha.",
-        "ace": "Um Ás abre uma escala. Toque nele e depois no espaço que brilha.",
-        "two": "Sobre o Ás vai um 2, de qualquer naipe.",
-        "three": "Agora jogue o 3 que você comprou. Também dá para arrastar.",
-        "end": "Muito bem! A escala termina com a Q e sai da mesa."
+        "draw": "Primeiro compre, como sempre.",
+        "ace": "Só um Ás abre uma escala. Ponha o seu no espaço livre.",
+        "two": "Depois do Ás vem um 2, de qualquer naipe.",
+        "jack": "A outra escala está no 10. Depois do 10 vem o J.",
+        "queen": "A Q é a última carta. Jogue e veja!",
+        "end": "A escala está completa, então sai da mesa."
       },
       "pile": {
         "title": "Seu monte pessoal",
-        "top": "A carta de cima do seu monte pode ir para uma escala. Jogue o 4.",
-        "next": "A próxima carta virou. O 7 também serve!",
-        "hand": "Agora vamos esvaziar sua mão. Jogue o 5.",
-        "last": "E o 8, sua última carta.",
-        "end": "Mão vazia: você recebe cinco cartas e continua."
-      },
-      "kings": {
-        "title": "Os Reis",
-        "gap": "Um Rei pode ser qualquer carta. Aqui ele fica no lugar do 4.",
-        "try": "Agora tente pôr o outro Rei em cima.",
-        "between": "Dois Reis não podem se tocar. Ponha o 5 primeiro.",
-        "again": "Agora o outro Rei serve, como se fosse o 6.",
-        "end": "Um Rei preenche vazios, mas só um Ás abre escalas."
+        "top": "A carta de cima do seu monte é um 4, e serve. Jogue!",
+        "next": "A próxima carta virou: um 7. Também serve!",
+        "hand": "Agora esvazie sua mão. Jogue o 5.",
+        "last": "E o 8, a última carta da sua mão.",
+        "end": "Mão vazia, cinco cartas novas. Ainda é a sua vez!"
       },
       "side": {
         "title": "Pilhas laterais",
-        "draw": "Vamos jogar um turno inteiro. Primeiro compre, como sempre.",
-        "store": "Nada serve. Guarde o 6 em uma pilha lateral: isso encerra sua vez.",
-        "watch": "Minha vez! Veja o que eu faço.",
-        "again": "Sua vez de novo. Compre!",
-        "use": "Meu 5 ajuda você: jogue o 6 que guardou.",
-        "end": "Só dá para jogar a carta de cima de cada pilha."
+        "draw": "Primeiro compre. Depois usaremos suas pilhas laterais.",
+        "store": "Nada serve. Guarde o J na pilha que brilha e encerre sua vez.",
+        "watch": "Minha vez. Olhe a escala!",
+        "again": "Joguei um 5. Sua vez: compre!",
+        "use": "Agora o 6 que você guardou serve. Jogue!",
+        "under": "O 7 estava embaixo. Agora está livre, jogue também!",
+        "end": "Jogar cartas guardadas não encerra sua vez."
+      },
+      "kings": {
+        "title": "Os Reis",
+        "gap": "Esta escala precisa de um 4. Seu Rei pode ocupar o lugar dele.",
+        "try": "Agora tente pôr o outro Rei bem em cima dele.",
+        "between": "Não pode: nunca dois Reis seguidos. Jogue o 5 primeiro.",
+        "again": "Agora há uma carta entre eles. Seu Rei serve como o 6!",
+        "pile": "Seu monte mostra um Rei. Mova-o para uma pilha lateral.",
+        "end": "Sua vez continua. Só os Reis podem fazer isso!"
       },
       "win": {
-        "title": "Vença o jogo",
-        "play": "Para vencer, esvazie o monte e guarde sua última carta. Sem dicas!",
-        "end": "Você venceu! Agora jogue comigo para valer.",
+        "title": "Como vencer",
+        "pile": "Resta uma carta no seu monte. Jogue!",
+        "hand": "Seu monte está vazio! Agora fique com uma carta só. Jogue o 5.",
+        "last": "É a sua última carta. Ponha em uma pilha lateral para vencer!",
+        "end": "Você venceu! Só falta uma lição."
+      },
+      "tips": {
+        "title": "Jogue bem",
+        "play": "Agora é com você. Termine esta partida e vença!",
+        "end": "Você já sabe jogar! Agora jogue comigo para valer.",
         "again": "Isso encerrou sua vez. Você ainda pode vencer, ou recomeçar."
       }
     },

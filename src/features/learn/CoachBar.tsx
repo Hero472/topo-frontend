@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { paths } from "../../app/paths";
 import { t } from "../../shared/i18n";
 import { cn } from "../../shared/lib/cn";
-import { Button, buttonClasses, CloseIcon, IconButton, RestartIcon, StarIcon } from "../../shared/ui";
+import { BookIcon, Button, buttonClasses, CloseIcon, IconButton, RestartIcon, StarIcon } from "../../shared/ui";
 import { fill } from "./fill";
 import type { Lesson } from "./lessons";
 import { PlayRexButton } from "./PlayRexButton";
@@ -18,6 +18,7 @@ interface Props {
   /** This step only asks to look: a button goes on. */
   onNext?: () => void;
   after: Lesson | null;
+  onReadRule: () => void;
   onRestart: () => void;
   onExit: () => void;
   /** The table for a real game couldn't be opened. */
@@ -28,7 +29,7 @@ interface Props {
  * Rex over the table: what to do now, how far along you are, and the way
  * out. Its height never changes, so the table under it doesn't move.
  */
-export function CoachBar({ lesson, at, text, refusing, onNext, after, onRestart, onExit, onPlayFailed }: Readonly<Props>) {
+export function CoachBar({ lesson, at, text, refusing, onNext, after, onReadRule, onRestart, onExit, onPlayFailed }: Readonly<Props>) {
   const steps = lesson.steps.length;
   const done = at >= steps;
 
@@ -39,8 +40,8 @@ export function CoachBar({ lesson, at, text, refusing, onNext, after, onRestart,
     >
       <div className="flex items-center gap-2">
         <IconButton aria-label={t("learn.exit")} icon={<CloseIcon />} onClick={onExit} className="-ml-1 flat:order-last" />
-        <h1 className="min-w-0 truncate font-display text-lg text-foreground-primary flat:hidden">{t(lesson.title)}</h1>
-        <div className="ml-auto flex items-center gap-1.5 flat:ml-0" role="img" aria-label={fill(t("learn.step"), { step: Math.min(at + 1, steps), steps })}>
+        <h1 className="min-w-0 truncate font-display text-base text-foreground-primary sm:text-lg flat:hidden">{t(lesson.title)}</h1>
+        <div className="ml-auto flex items-center gap-1 sm:gap-1.5 flat:ml-0" role="img" aria-label={fill(t("learn.step"), { step: Math.min(at + 1, steps), steps })}>
           {lesson.steps.map((step, i) => (
             <span
               key={step.say}
@@ -53,14 +54,16 @@ export function CoachBar({ lesson, at, text, refusing, onNext, after, onRestart,
             />
           ))}
         </div>
+        {/* On phones the title needs its room until the star is earned. */}
         <span
           role="img"
           aria-label={done ? t("learn.star") : undefined}
           aria-hidden={!done}
-          className={cn("text-xl", done ? "animate-star text-brand-primary motion-reduce:animate-none" : "text-border-secondary")}
+          className={cn("text-xl", done ? "animate-star text-brand-primary motion-reduce:animate-none" : "text-border-secondary max-sm:hidden")}
         >
           <StarIcon earned={done} />
         </span>
+        <IconButton aria-label={t("learn.readRule")} icon={<BookIcon />} onClick={onReadRule} />
         <IconButton aria-label={t("learn.restart")} icon={<RestartIcon />} onClick={onRestart} />
       </div>
 

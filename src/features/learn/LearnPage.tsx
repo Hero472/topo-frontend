@@ -11,6 +11,7 @@ import { LESSONS, nextLesson, type Lesson } from "./lessons";
 import { PlayRexButton } from "./PlayRexButton";
 import { loadFinished } from "./progress";
 import { Rex } from "./Rex";
+import { RuleLines } from "./RuleLines";
 import { RULES } from "./rules";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
@@ -117,7 +118,7 @@ function LessonCard({ lesson, number, done, next }: Readonly<LessonCardProps>) {
   );
 }
 
-/** For looking something up later: each rule as a few cards and a sentence. */
+/** For looking something up later: every rule in full, in the order to learn them. */
 function Rules() {
   return (
     <details className="group">
@@ -131,17 +132,17 @@ function Rules() {
         {t("learn.rules.title")}
         <ChevronDownIcon className="transition-transform group-open:rotate-180 motion-reduce:transition-none" />
       </summary>
-      <ul className="mt-2 grid gap-3 sm:grid-cols-2">
+      <ol className="mt-2 grid gap-3 sm:grid-cols-2">
         {RULES.map((rule) => (
-          <li key={rule.id} className="flex items-center gap-4 rounded-2xl border border-border-primary bg-background-secondary p-3">
-            <CardRow cards={rule.picture} width={36} className="w-25 shrink-0 py-1" />
-            <div className="min-w-0">
-              <h2 className="font-semibold text-foreground-primary">{t(rule.title)}</h2>
-              <p className="text-sm leading-snug text-foreground-tertiary">{t(rule.text)}</p>
+          <li key={rule.id} className="flex flex-col gap-3 rounded-2xl border border-border-primary bg-background-secondary p-4">
+            <div className="flex items-center gap-4">
+              <CardRow cards={rule.picture} width={36} className="w-25 shrink-0 py-1" />
+              <h2 className="min-w-0 font-display text-xl leading-tight text-foreground-primary">{t(rule.title)}</h2>
             </div>
+            <RuleLines rule={rule} className="text-sm" />
           </li>
         ))}
-      </ul>
+      </ol>
     </details>
   );
 }
