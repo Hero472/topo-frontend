@@ -86,6 +86,25 @@ describe.each(LESSONS)("lesson $id", (lesson) => {
   });
 });
 
+it("explains a different rule before each lesson", () => {
+  expect(new Set(LESSONS.map((lesson) => lesson.rule.id)).size).toBe(LESSONS.length);
+});
+
+describe("the lesson on turns", () => {
+  it("draws up to five cards, as Rex says", async () => {
+    const client = await sit(LESSONS.find((lesson) => lesson.id === "turn")!);
+    const held = () => boardOf(table(client), YOU)!.hand.length;
+    const { steps } = LESSONS.find((lesson) => lesson.id === "turn")!;
+    expect(held()).toBe(3);
+    await follow(client, steps[0]);
+    expect(held()).toBe(5);
+    for (const step of steps.slice(1, -1)) await follow(client, step);
+    expect(held()).toBe(2);
+    await follow(client, steps.at(-1)!);
+    expect(held()).toBe(5);
+  });
+});
+
 describe("steps", () => {
   const scales = LESSONS.find((lesson) => lesson.id === "scales")!;
 
@@ -94,7 +113,7 @@ describe("steps", () => {
     const [draw, ace, two] = scales.steps;
     expect(whyNot(draw, table(client), "hand", 1)).toEqual({ say: "learn.no.draw" });
     await client.draw();
-    // The hand: 9 A 6 2 3
+    // The hand: 9 A 2 J Q
     const game = table(client);
     expect(isCued(ace, game, "hand", 1)).toBe(true);
     expect(isCued(ace, game, "hand", 0)).toBe(false);
@@ -127,7 +146,7 @@ describe("the game to win", () => {
 describe("the order of lessons", () => {
   it("goes on with the first one not finished", () => {
     expect(nextLesson(new Set()).id).toBe("goal");
-    expect(nextLesson(new Set(["goal"])).id).toBe("scales");
+    expect(nextLesson(new Set(["goal"])).id).toBe("turn");
     expect(nextLesson(new Set(LESSONS.map((l) => l.id)))).toBe(LESSONS[0]);
     expect(lessonAfter(LESSONS[0])).toBe(LESSONS[1]);
     expect(lessonAfter(LESSONS.at(-1)!)).toBeNull();

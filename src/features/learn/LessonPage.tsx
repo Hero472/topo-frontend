@@ -12,14 +12,16 @@ import { PracticeRoom } from "./practice";
 /** `/learn/:lesson`: a lesson at the table. It all runs in the browser, with no server. */
 export default function LessonPage() {
   const { lesson: id } = useParams<{ lesson: string }>();
-  const [round, setRound] = useState(0);
+  /** The lesson dealt again, and how many times. */
+  const [again, setAgain] = useState({ id: "", round: 0 });
   const lesson = LESSONS.find((l) => l.id === id);
   if (!lesson) return <NotFoundPage />;
-  // Another lesson, or the same one again, is a table laid anew.
-  return <LessonRoom key={`${lesson.id}-${round}`} lesson={lesson} onRestart={() => setRound(round + 1)} />;
+  const round = again.id === lesson.id ? again.round : 0;
+  // Another lesson, or the same one again, is a table laid anew. Its rule is read out only the first time.
+  return <LessonRoom key={`${lesson.id}-${round}`} lesson={lesson} intro={round === 0} onRestart={() => setAgain({ id: lesson.id, round: round + 1 })} />;
 }
 
-function LessonRoom({ lesson, onRestart }: Readonly<{ lesson: Lesson; onRestart: () => void }>) {
+function LessonRoom({ lesson, intro, onRestart }: Readonly<{ lesson: Lesson; intro: boolean; onRestart: () => void }>) {
   useLanguage();
   usePageTitle(t(lesson.title));
   const navigate = useNavigate();
@@ -29,7 +31,7 @@ function LessonRoom({ lesson, onRestart }: Readonly<{ lesson: Lesson; onRestart:
 
   return (
     <RoomProvider client={client} inviteCode={client.inviteCode}>
-      <LessonTable lesson={lesson} onRestart={onRestart} onExit={() => navigate(paths.learn)} />
+      <LessonTable lesson={lesson} intro={intro} onRestart={onRestart} onExit={() => navigate(paths.learn)} />
     </RoomProvider>
   );
 }

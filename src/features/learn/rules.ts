@@ -2,9 +2,11 @@ import type { CardView } from "../../net";
 import type { TranslationKeys } from "../../shared/i18n";
 import { cards } from "./practice";
 
+export type RuleId = "goal" | "turn" | "scales" | "pile" | "side" | "kings" | "win" | "deck";
+
 /** One part of the rules, in full: a few cards and what to know about them. */
 export interface Rule {
-  id: string;
+  id: RuleId;
   title: TranslationKeys;
   picture: CardView[];
   lines: TranslationKeys[];
@@ -67,3 +69,9 @@ export const RULES: readonly Rule[] = [
     lines: ["learn.rules.deck.shuffle"],
   },
 ];
+
+export function ruleOf(id: RuleId): Rule {
+  const rule = RULES.find((r) => r.id === id);
+  if (!rule) throw new Error(`No rule "${id}"`);
+  return rule;
+}
