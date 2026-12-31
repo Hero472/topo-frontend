@@ -80,7 +80,7 @@ describe.each(LESSONS)("lesson $id", (lesson) => {
   it("says one short thing at a time, in every language", () => {
     for (const texts of [en, es, pt]) {
       // Next to a button there is less room. Both limits fit a 360 px phone.
-      const said = [...lesson.steps.map((step) => ({ key: step.say, most: step.do === "look" ? 55 : 75 })), { key: lesson.end, most: 55 }, { key: "learn.playFailed", most: 55 }, { key: "learn.lessons.win.again", most: 75 }];
+      const said = [...lesson.steps.map((step) => ({ key: step.say, most: step.do === "look" ? 55 : 75 })), { key: lesson.end, most: 55 }, { key: "learn.playFailed", most: 55 }, { key: "learn.lessons.tips.again", most: 75 }];
       for (const { key, most } of said) expect(texts(key).length, `${key}: "${texts(key)}"`).toBeLessThanOrEqual(most);
     }
   });
@@ -134,7 +134,7 @@ describe("steps", () => {
 
 describe("the game to win", () => {
   it("explains a card of the personal pile that can't go yet, and the draw", async () => {
-    const lesson = LESSONS.find((l) => l.id === "win")!;
+    const lesson = LESSONS.find((l) => l.id === "tips")!;
     const client = await sit(lesson);
     const [step] = lesson.steps;
     expect(whyNot(step, table(client), "personal", 1, true)).toEqual({ say: "learn.no.draw" });

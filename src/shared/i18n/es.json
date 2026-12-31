@@ -457,6 +457,13 @@
       "deck": {
         "title": "El mazo para robar",
         "shuffle": "Las cartas de las escalas completas no se van para siempre. Cuando quedan 10 cartas o menos para robar, se barajan y vuelven al mazo."
+      },
+      "tips": {
+        "title": "Juega bien",
+        "pile": "Juega primero desde tu mazo personal. Vaciarlo es la única forma de ganar.",
+        "store": "En tus pilas laterales, pon las cartas bajas encima de las altas. Las bajas suelen jugarse antes.",
+        "opponent": "Mira la carta de arriba del mazo personal de tu rival. Intenta no dejar una escala lista para esa carta.",
+        "kings": "Guarda tus Reyes para cuando te ayuden a jugar una carta de tu mazo personal."
       }
     },
     "lessons": {
@@ -496,27 +503,36 @@
         "last": "Y el 8, la última carta de tu mano.",
         "end": "Mano vacía, cinco cartas nuevas. ¡Tu turno sigue!"
       },
-      "kings": {
-        "title": "Los Reyes",
-        "gap": "Un Rey puede ser cualquier carta. Aquí ocupa el lugar del 4.",
-        "try": "Ahora intenta poner tu otro Rey encima.",
-        "between": "Dos Reyes no pueden tocarse. Pon primero el 5.",
-        "again": "Ahora sí va el otro Rey, como si fuera el 6.",
-        "end": "Un Rey llena huecos, pero solo un As abre escalas."
-      },
       "side": {
         "title": "Pilas laterales",
-        "draw": "Juguemos un turno completo. Primero roba, como siempre.",
-        "store": "Nada sirve. Guarda el 6 en una pila lateral: eso termina tu turno.",
-        "watch": "¡Mi turno! Mira lo que hago.",
-        "again": "Te toca otra vez. ¡Roba!",
-        "use": "Mi 5 te ayuda: juega el 6 que guardaste.",
-        "end": "Solo se juega la carta de arriba de cada pila."
+        "draw": "Primero roba. Luego usaremos tus pilas laterales.",
+        "store": "Nada sirve. Guarda la J en la pila que brilla y termina tu turno.",
+        "watch": "Mi turno. ¡Mira la escala!",
+        "again": "Jugué un 5. Te toca: ¡roba!",
+        "use": "Ahora sirve el 6 que tenías guardado. Juégalo.",
+        "under": "El 7 estaba debajo. Ya está libre, ¡juégalo también!",
+        "end": "Jugar cartas guardadas no termina tu turno."
+      },
+      "kings": {
+        "title": "Los Reyes",
+        "gap": "Esta escala necesita un 4. Tu Rey puede tomar su lugar.",
+        "try": "Ahora intenta poner tu otro Rey justo encima.",
+        "between": "No se puede: nunca dos Reyes seguidos. Juega primero el 5.",
+        "again": "Ya hay una carta entre ellos. ¡Tu Rey sirve como el 6!",
+        "pile": "Tu mazo muestra un Rey. Muévelo a una pila lateral.",
+        "end": "Tu turno sigue. ¡Solo los Reyes pueden hacer eso!"
       },
       "win": {
-        "title": "Gana la partida",
-        "play": "Para ganar, vacía tu mazo y guarda tu última carta. ¡Sin pistas!",
-        "end": "¡Ganaste! Ahora juega conmigo de verdad.",
+        "title": "Cómo ganar",
+        "pile": "Queda una carta en tu mazo. ¡Juégala!",
+        "hand": "¡Tu mazo está vacío! Ahora quédate con una carta. Juega el 5.",
+        "last": "Es tu última carta. ¡Ponla en una pila lateral para ganar!",
+        "end": "¡Ganaste! Una lección más y estarás listo."
+      },
+      "tips": {
+        "title": "Juega bien",
+        "play": "Ahora te toca jugar sin ayuda. ¡Termina esta partida y gana!",
+        "end": "¡Ya sabes jugar! Ahora juega conmigo de verdad.",
         "again": "Eso terminó tu turno. Aún puedes ganar, o empezar de nuevo."
       }
     },

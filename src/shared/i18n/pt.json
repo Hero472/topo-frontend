@@ -457,6 +457,13 @@
       "deck": {
         "title": "O monte de compra",
         "shuffle": "As cartas das escalas completas não saem do jogo para sempre. Quando restam 10 cartas ou menos para comprar, elas são embaralhadas e voltam ao monte."
+      },
+      "tips": {
+        "title": "Jogue bem",
+        "pile": "Jogue primeiro do seu monte pessoal. Esvaziá-lo é o único jeito de vencer.",
+        "store": "Nas pilhas laterais, ponha as cartas baixas em cima das altas. As baixas costumam ser jogadas antes.",
+        "opponent": "Olhe a carta de cima do monte pessoal do adversário. Tente não deixar uma escala pronta para ela.",
+        "kings": "Guarde seus Reis para quando ajudarem você a jogar uma carta do seu monte pessoal."
       }
     },
     "lessons": {
@@ -496,27 +503,36 @@
         "last": "E o 8, a última carta da sua mão.",
         "end": "Mão vazia, cinco cartas novas. Ainda é a sua vez!"
       },
-      "kings": {
-        "title": "Os Reis",
-        "gap": "Um Rei pode ser qualquer carta. Aqui ele fica no lugar do 4.",
-        "try": "Agora tente pôr o outro Rei em cima.",
-        "between": "Dois Reis não podem se tocar. Ponha o 5 primeiro.",
-        "again": "Agora o outro Rei serve, como se fosse o 6.",
-        "end": "Um Rei preenche vazios, mas só um Ás abre escalas."
-      },
       "side": {
         "title": "Pilhas laterais",
-        "draw": "Vamos jogar um turno inteiro. Primeiro compre, como sempre.",
-        "store": "Nada serve. Guarde o 6 em uma pilha lateral: isso encerra sua vez.",
-        "watch": "Minha vez! Veja o que eu faço.",
-        "again": "Sua vez de novo. Compre!",
-        "use": "Meu 5 ajuda você: jogue o 6 que guardou.",
-        "end": "Só dá para jogar a carta de cima de cada pilha."
+        "draw": "Primeiro compre. Depois usaremos suas pilhas laterais.",
+        "store": "Nada serve. Guarde o J na pilha que brilha e encerre sua vez.",
+        "watch": "Minha vez. Olhe a escala!",
+        "again": "Joguei um 5. Sua vez: compre!",
+        "use": "Agora o 6 que você guardou serve. Jogue!",
+        "under": "O 7 estava embaixo. Agora está livre, jogue também!",
+        "end": "Jogar cartas guardadas não encerra sua vez."
+      },
+      "kings": {
+        "title": "Os Reis",
+        "gap": "Esta escala precisa de um 4. Seu Rei pode ocupar o lugar dele.",
+        "try": "Agora tente pôr o outro Rei bem em cima dele.",
+        "between": "Não pode: nunca dois Reis seguidos. Jogue o 5 primeiro.",
+        "again": "Agora há uma carta entre eles. Seu Rei serve como o 6!",
+        "pile": "Seu monte mostra um Rei. Mova-o para uma pilha lateral.",
+        "end": "Sua vez continua. Só os Reis podem fazer isso!"
       },
       "win": {
-        "title": "Vença o jogo",
-        "play": "Para vencer, esvazie o monte e guarde sua última carta. Sem dicas!",
-        "end": "Você venceu! Agora jogue comigo para valer.",
+        "title": "Como vencer",
+        "pile": "Resta uma carta no seu monte. Jogue!",
+        "hand": "Seu monte está vazio! Agora fique com uma carta só. Jogue o 5.",
+        "last": "É a sua última carta. Ponha em uma pilha lateral para vencer!",
+        "end": "Você venceu! Só falta uma lição."
+      },
+      "tips": {
+        "title": "Jogue bem",
+        "play": "Agora é com você. Termine esta partida e vença!",
+        "end": "Você já sabe jogar! Agora jogue comigo para valer.",
         "again": "Isso encerrou sua vez. Você ainda pode vencer, ou recomeçar."
       }
     },

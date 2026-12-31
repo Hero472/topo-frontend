@@ -118,7 +118,7 @@ function Playing({ lesson, intro, onRestart, onExit, state, game, over }: Readon
   useGameFeedback(false, Infinity);
 
   let text = t(step?.say ?? lesson.end);
-  if (step?.do === "win" && passed) text = t("learn.lessons.win.again");
+  if (step?.do === "win" && passed) text = t("learn.lessons.tips.again");
   if (refusal) text = fill(t(refusal.say), { card: refusal.card, below: refusal.below });
 
   return (

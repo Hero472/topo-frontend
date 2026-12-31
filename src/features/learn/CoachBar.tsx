@@ -40,8 +40,8 @@ export function CoachBar({ lesson, at, text, refusing, onNext, after, onReadRule
     >
       <div className="flex items-center gap-2">
         <IconButton aria-label={t("learn.exit")} icon={<CloseIcon />} onClick={onExit} className="-ml-1 flat:order-last" />
-        <h1 className="min-w-0 truncate font-display text-lg text-foreground-primary flat:hidden">{t(lesson.title)}</h1>
-        <div className="ml-auto flex items-center gap-1.5 flat:ml-0" role="img" aria-label={fill(t("learn.step"), { step: Math.min(at + 1, steps), steps })}>
+        <h1 className="min-w-0 truncate font-display text-base text-foreground-primary sm:text-lg flat:hidden">{t(lesson.title)}</h1>
+        <div className="ml-auto flex items-center gap-1 sm:gap-1.5 flat:ml-0" role="img" aria-label={fill(t("learn.step"), { step: Math.min(at + 1, steps), steps })}>
           {lesson.steps.map((step, i) => (
             <span
               key={step.say}
@@ -54,11 +54,12 @@ export function CoachBar({ lesson, at, text, refusing, onNext, after, onReadRule
             />
           ))}
         </div>
+        {/* On phones the title needs its room until the star is earned. */}
         <span
           role="img"
           aria-label={done ? t("learn.star") : undefined}
           aria-hidden={!done}
-          className={cn("text-xl", done ? "animate-star text-brand-primary motion-reduce:animate-none" : "text-border-secondary")}
+          className={cn("text-xl", done ? "animate-star text-brand-primary motion-reduce:animate-none" : "text-border-secondary max-sm:hidden")}
         >
           <StarIcon earned={done} />
         </span>
