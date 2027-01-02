@@ -5,13 +5,14 @@ import { paths } from "../../../app/paths";
 import type { ProfileStats } from "../../../net";
 import { t, useLanguage } from "../../../shared/i18n";
 import { Alert, Button, buttonClasses, Spinner } from "../../../shared/ui";
+import { DaysPlayed } from "./DaysPlayed";
 import { playTime, winRate } from "./format";
 import { Rivals } from "./Rivals";
 import { useLoad } from "./useLoad";
 
 const loadStats = () => profile.stats(Intl.DateTimeFormat().resolvedOptions().timeZone);
 
-/** Your results, time and rivals, counted by the server from every finished game. */
+/** Your results, time, days and rivals, counted by the server from every finished game. */
 export function MyStats() {
   useLanguage();
   const [stats, retry] = useLoad(loadStats);
@@ -75,6 +76,7 @@ function Stats({ stats }: Readonly<{ stats: ProfileStats }>) {
           <Figure label={t("account.stats.best")} value={streak.best} />
         </dl>
       </Section>
+      <DaysPlayed days={stats.days} />
       <Rivals />
       <MemberSince at={stats.member_since} />
     </>

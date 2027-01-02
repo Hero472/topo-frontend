@@ -78,7 +78,7 @@
       "draws": "Empates",
       "winRate": "Aproveitamento",
       "time": "Tempo jogado",
-      "botsHint": "Partidas contra bots só contam para o tempo jogado.",
+      "botsHint": "Partidas contra bots só contam para o tempo e os dias jogados.",
       "winStreak": "Vitórias seguidas",
       "current": "Agora",
       "best": "Melhor",
@@ -95,7 +95,13 @@
       "emptyTitle": "Ainda não há partidas",
       "emptyText": "Termine uma partida e aqui você verá seus resultados, seu tempo jogado e seus rivais.",
       "play": "Jogar",
-      "failed": "Não foi possível carregar suas estatísticas."
+      "failed": "Não foi possível carregar suas estatísticas.",
+      "daysTitle": "Dias jogados",
+      "daysInARow": "Dias seguidos",
+      "daysTotal": "Dias no total",
+      "calendar": "Dias jogados no último ano",
+      "less": "Menos",
+      "moreGames": "Mais"
     },
     "errors": {
       "wrongLogin": "Usuário, e-mail ou senha incorretos.",

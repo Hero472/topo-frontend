@@ -78,7 +78,7 @@
       "draws": "Draws",
       "winRate": "Win rate",
       "time": "Time played",
-      "botsHint": "Games against bots only count for the time played.",
+      "botsHint": "Games against bots only count for the time and the days played.",
       "winStreak": "Wins in a row",
       "current": "Now",
       "best": "Best",
@@ -95,7 +95,13 @@
       "emptyTitle": "No games yet",
       "emptyText": "Finish a game and your results, time played and rivals show here.",
       "play": "Play",
-      "failed": "Your statistics could not be loaded."
+      "failed": "Your statistics could not be loaded.",
+      "daysTitle": "Days played",
+      "daysInARow": "Days in a row",
+      "daysTotal": "Days in total",
+      "calendar": "Days played in the last year",
+      "less": "Less",
+      "moreGames": "More"
     },
     "errors": {
       "wrongLogin": "Wrong username, email or password.",
