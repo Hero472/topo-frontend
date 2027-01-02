@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { paths } from "../../app/paths";
 import type { User } from "../../net";
+import { usePageTitle } from "../../shared/hooks/usePageTitle";
 import { t, useLanguage } from "../../shared/i18n";
-import { Alert, Button, buttonClasses } from "../../shared/ui";
+import { Alert, Button, buttonClasses, Card, CardHeader, Page } from "../../shared/ui";
 import { NameEditor } from "../player/NameEditor";
 import { account, useAccount } from "./account";
 import { AccountSettings } from "./AccountSettings";
@@ -14,6 +15,7 @@ import { afterGoogle, googleError, googleResult, type GoogleResult } from "./goo
 import { GoogleButton } from "./GoogleButton";
 import { PickUsername } from "./PickUsername";
 import { SeatWarning } from "./SeatWarning";
+import { MyStats } from "./stats/MyStats";
 import { VerifyCode } from "./VerifyCode";
 import { useSubmit } from "./useSubmit";
 
@@ -59,6 +61,7 @@ function GuestProfile({ result }: Readonly<{ result: GoogleResult | null }>) {
 
 function Profile({ user, result, onLeave }: Readonly<{ user: User; result: GoogleResult | null; onLeave: () => void }>) {
   useLanguage();
+  usePageTitle(t("nav.profile"));
   const { busy, error, submit } = useSubmit();
   const leave = (logout: () => Promise<void>) => {
     onLeave();
@@ -66,30 +69,38 @@ function Profile({ user, result, onLeave }: Readonly<{ user: User; result: Googl
   };
 
   return (
-    <AccountCard title={t("nav.profile")}>
-      {result?.status === "connected" && <Alert tone="success">{t("account.google.connected")}</Alert>}
-      {result?.status === "error" && <Alert tone="error">{t(googleError(result.code))}</Alert>}
-      <PlayName />
-      <dl className="flex flex-col gap-3">
-        {user.username && <Fact label={t("account.username")} value={user.username} />}
-        {user.email && <Fact label={t("account.email")} value={user.email} />}
-      </dl>
-      {needsToVerify(user) && (
-        <section className="flex flex-col gap-4 rounded-xl border border-border-primary p-4">
-          <p className="text-sm leading-relaxed">{t("account.emails.verifyWhy")}</p>
-          <VerifyCode />
-        </section>
-      )}
-      <SeatWarning />
-      {error && <Alert tone="error">{t(error)}</Alert>}
-      <Button variant="secondary" fullWidth disabled={busy} onClick={() => leave(account.logout)}>
-        {t("account.logout")}
-      </Button>
-      <Button fullWidth disabled={busy} onClick={() => leave(account.logoutEverywhere)}>
-        {t("account.logoutEverywhere")}
-      </Button>
-      <AccountSettings user={user} />
-    </AccountCard>
+    <Page>
+      <Card padding="lg">
+        <CardHeader title={t("nav.profile")} />
+        <div className="flex flex-col gap-6">
+          {result?.status === "connected" && <Alert tone="success">{t("account.google.connected")}</Alert>}
+          {result?.status === "error" && <Alert tone="error">{t(googleError(result.code))}</Alert>}
+          <PlayName />
+          <MyStats key={user.id} />
+        </div>
+      </Card>
+      <Card padding="lg" className="gap-4">
+        <dl className="flex flex-col gap-3">
+          {user.username && <Fact label={t("account.username")} value={user.username} />}
+          {user.email && <Fact label={t("account.email")} value={user.email} />}
+        </dl>
+        {needsToVerify(user) && (
+          <section className="flex flex-col gap-4 rounded-xl border border-border-primary p-4">
+            <p className="text-sm leading-relaxed">{t("account.emails.verifyWhy")}</p>
+            <VerifyCode />
+          </section>
+        )}
+        <SeatWarning />
+        {error && <Alert tone="error">{t(error)}</Alert>}
+        <Button variant="secondary" fullWidth disabled={busy} onClick={() => leave(account.logout)}>
+          {t("account.logout")}
+        </Button>
+        <Button fullWidth disabled={busy} onClick={() => leave(account.logoutEverywhere)}>
+          {t("account.logoutEverywhere")}
+        </Button>
+        <AccountSettings user={user} />
+      </Card>
+    </Page>
   );
 }
 
